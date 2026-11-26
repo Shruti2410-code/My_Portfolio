@@ -1,0 +1,296 @@
+# PROJECT_SPEC.md: Shruti's IDE-style portfolio
+
+Read this whole file before every task. It is the source of truth. If something here conflicts with your own idea, follow this file. If something is missing, ask me instead of guessing.
+
+---
+
+## 1. Goal
+
+A unique portfolio website for Shruti, a Java and Spring Boot backend developer and competitive programmer (B.Tech CSE 2027) who is looking for SDE roles.
+
+- It must look like a Windows-style coding environment (an IDE), so a visitor instantly knows this is a coder who loves problem solving and Java.
+- It must still be understandable to non-programmers: plain-English labels, clear numbers, no commands to type.
+- Every part should feel personal and creative, never like a generic template.
+- Shared on LinkedIn, resumes, and with recruiters.
+
+---
+
+## 2. Working rules for the AI tool
+
+- Work on ONE phase at a time (see section 9). Show a short plan first, then build.
+- Do not add any package or library without asking me first.
+- Keep all text, numbers, and links in `src/data/`. No personal content typed directly inside components.
+- Keep all colors in CSS variables in `src/styles/theme.css`. No hard-coded colors elsewhere.
+- Commit to Git after each working step with a clear message.
+- Explain any non-obvious code in short comments. I must be able to explain every part in an interview.
+- Do not invent content. If a detail is marked TODO, leave a clearly visible placeholder and tell me.
+- No extra effects beyond this spec: no sound, no confetti, no additional tickers, no picture emojis.
+
+---
+
+## 3. Tech stack
+
+- React + Vite, JavaScript (not TypeScript), plain CSS (CSS variables, no CSS framework).
+- Phases 1 to 4 build the COMPLETE website: every screen and animation in this spec, as a front-end site. It runs in the browser and needs no server of its own, because all content lives in `src/data/`. Deploy on Vercel or GitHub Pages.
+- A custom window manager (drag, minimize, maximize, close). Ask before adding a drag library.
+- Phase 5 (after the full site works) adds a small Spring Boot backend in a separate `backend/` folder for live LeetCode stats. The front-end must always keep working from `contest.js` as a fallback if the backend is down.
+
+---
+
+## 4. Design tokens (put in `theme.css` as CSS variables)
+
+| Token | Value | Use |
+|---|---|---|
+| `--bg-page` | `#0d0e12` | Page and intro background |
+| `--bg-window` | `#1e1f26` | Window body |
+| `--bg-panel` | `#191a20` | Sidebars, cards |
+| `--bg-titlebar` | `#16171c` | Title bars, tab strip |
+| `--bg-taskbar` | `#101114` | Taskbar, ticker |
+| `--border` | `#333640` | Hairlines |
+| `--border-strong` | `#4b5060` | Buttons, chips |
+| `--text` | `#c9d1d9` | Main text |
+| `--text-muted` | `#8b93a1` | Secondary text |
+| `--text-dim` | `#6b7280` | Comments, captions |
+| `--white` | `#ffffff` | Headings |
+| `--accent` | `#e5c07b` | Gold: main accent, matches LinkedIn banner |
+| `--keyword` | `#c678dd` | Code keywords |
+| `--string` | `#98c379` | Code strings, success, BUILD SUCCESS |
+| `--number` | `#d19a66` | Code numbers |
+| `--danger` | `#c42b1c` | Window close button, LIVE BUILD label |
+| `--run` | `#2cbb5d` | Run button |
+
+Fonts: JetBrains Mono (code, labels, windows) and a clean sans-serif (large headings, plain-English text). Self-host or use a font service only after asking me.
+
+Style rules: flat design, no gradients, no heavy shadows. The only glow is on the profile photo.
+
+---
+
+## 5. App shell (Windows look)
+
+- **Title bar** (32px): small icon + window title on the left; minimize, maximize, close on the RIGHT (Windows style, not Mac). Close button turns red (`--danger`) on hover.
+- **Left activity strip + explorer** with these items: About me, Skills, Projects, Contests, Contact, Resume.pdf (downloads the PDF).
+- **Taskbar** at the bottom: Windows icon on the left, one button per open window, clock on the right.
+- **Window manager:** click an explorer item to open a window. Windows can be dragged by the title bar, minimized to the taskbar, maximized, closed. Clicking a window brings it to the front.
+- **Mobile (under about 700px):** no dragging. Windows open full screen, the explorer becomes a simple menu, and the taskbar is a simple bottom bar.
+
+---
+
+## 6. Boot intro (plays before the homepage)
+
+Total length about 3.5 seconds. Always show a **Skip intro** button in the top-right corner. Play once per visit (use `sessionStorage`).
+
+1. Small header: `building Shruti's world...`
+2. Four lines appear one by one, 450ms apart, each with a gold tag. Under them a thin gold progress bar fills as the lines appear, with the small caption `Learn. Backtrack. Optimize. Repeat.`
+   - `> Backtracking from yesterday's bugs... [fixed]`
+   - `> Optimizing O(n²) into O(n log n)... [faster]`
+   - `> Waking up the API Gateway... [online]`
+   - `> Loading contest rating 1735... [still climbing]` (read the number from `contest.js`)
+3. Then a full-screen end state:
+   - Small green line: `[INFO] BUILD SUCCESS`
+   - Large white text types out `Hello, World.` letter by letter, about 45ms per letter, with a blinking gold cursor.
+   - After it finishes, `I'm Shruti :)` fades in and slides up (from 14px below, 0.5s), in gold.
+   - Then the homepage opens. Nothing else on this screen: no subtitle, no tagline.
+4. Use only the text smiley `:)`. No picture emojis anywhere.
+5. If the visitor prefers reduced motion, skip the typing and the slide and show the end state briefly.
+
+---
+
+## 7. Screens
+
+### 7.1 Home (About me)
+
+- **Profile photo:** circle, about 130px, 2px gold border, with a soft pulsing gold glow (about 2.4s loop). Photo file: `public/profile.jpg` (TODO: I will provide).
+- Beside or under it: `Shruti` (large heading) and `Java Backend Developer` in gold.
+- **AboutMe.java code block**, styled like an editor, with a green **Run** button in its header. The Run button pulses gently until it is clicked.
+
+```java
+public class AboutMe {
+    String name = "Shruti";
+    String role = "Java & Spring Boot Developer";
+    String building = "API Gateway";
+    int leetCodeRating = 1735;
+    boolean openToSDE = true;
+
+    public static void main(String[] args) {
+        new AboutMe().introduce();
+    }
+}
+```
+
+- The code must make sense. Show an `introduce()` method too, or keep `main` printing the fields.
+- When Run is clicked, a "RUN OUTPUT" panel types lines one by one (500ms apart). The button changes to `Running...` and then `Run again`:
+  - `> Running AboutMe.main()...`
+  - `Name       : Shruti`
+  - `Role       : Java & Spring Boot Developer`
+  - `Building   : API Gateway`
+  - `LeetCode   : 1735 rating | Top 11.84%`
+  - `Status     : Open to SDE roles`
+  - `Process finished with exit code 0`
+- Numbers come from `src/data/`, never typed in the component.
+
+### 7.2 Skills (`Skills.java`)
+
+Each skill is a plain-English sentence, then a grey arrow, then the value in gold. It reads like English to a non-programmer and looks like code to a programmer. Header comment: `// what I work with`.
+
+- I write code in → Java
+- I build servers with → Spring Boot
+- I keep logins safe with → Spring Security (JWT)
+- I connect apps using → REST APIs
+- I store data in → MySQL
+- I organize databases with → Flyway
+
+No ticker in this window. Only list skills that appear in `src/data/profile.js`. I will confirm any change.
+
+### 7.3 Projects
+
+Window title: `Projects`. Explorer inside the window lists the projects as files: `Gatekeeper.md`, `Eventify.md`. Do NOT use the traditional heading, description, tech-stack layout. Use this layout:
+
+1. **Ticker strip at the top**: a red `LIVE BUILD` label on the left, then the project's tech stack scrolling right-to-left like a news ticker: `Java // Spring Boot // MySQL // Flyway //`. About 16 seconds per loop, pauses on hover. Respect reduced motion (show static text).
+2. **Project name** (large, white) plus a small status badge (`in progress` in gold on a dark gold background).
+3. **Three envelopes in a row**: `What it is`, `How it's built`, `Tech stack`.
+   - Each is a dark envelope with a triangular flap. On click the flap opens (rotateX 180deg, about 0.45s), and a paper slides up from inside the envelope.
+   - The paper is cream-coloured and must NEVER be blank. It shows a short handwritten-style note in dark brown with a gold-brown first line:
+     - What it is: `Dear visitor,` / `here's what this is.`
+     - How it's built: `Psst...` / `here's how it works.`
+     - Tech stack: `Ingredients:` / `what I cooked it with.`
+   - The selected envelope gets a gold border and a gold label.
+4. **A letter panel** below the envelopes. Initially it says `Click an envelope to open it` (with a gentle bounce). On click it shows that envelope's content, sliding up with a 0.4s fade:
+   - **What it is** (Gatekeeper): "A control room for APIs. It lets you define which routes exist, which methods and headers are allowed, keeps versions of every configuration, and records who changed what."
+   - **How it's built:** three services: `api-management` (routes, roles, audit log), `smart-gateway` (the gateway itself), `analytics` (usage insights).
+   - **Tech stack:** gold-outlined chips: Java, Spring Boot, MySQL, Flyway.
+5. **Buttons:** `View code` (GitHub link, TODO) and optionally `What I learned` (2 to 3 short honest points, TODO from me).
+
+**Honesty rules:**
+- Gatekeeper's status is `in progress`. Never present it as finished.
+- The one-line roles of smart-gateway and analytics are guesses. Mark them TODO until I confirm.
+- Eventify uses the same layout. Its content is TODO. Do not invent it.
+
+### 7.4 Contests
+
+Window title: `Contests.exe`. All numbers come from `src/data/contest.js`.
+
+- Big gold-white number: **1735** with a green `rising` indicator.
+- Line under it: `Top 11.84% of LeetCode contest participants`, then `Global rank 103,981 of 894,294`.
+- Rating line graph (SVG) from March 2026 to now. Use the real contest history in `contest.js` (TODO: I will provide the points). No fake axis numbers.
+- Four stat cards: contests attended **16**, problems solved **403**, active days this year **244**, longest streak **61 days**.
+- Difficulty bars: Easy **161**, Medium **224**, Hard **18**.
+- Bottom status line: `> build passed: 16 contests | status: still climbing`
+- Optional later: a small badge shelf (6 badges) and a mini submission heatmap.
+
+### 7.5 Contact (`Contact.java`)
+
+Keep it simple. No console, no commands.
+
+- A short line: `Open to SDE roles`.
+- Three clickable lines, each with a **Copy** button: Email, LinkedIn (`linkedin.com/in/shrutipjp`), GitHub (`github.com/Shruti2410-code`). Optionally LeetCode (`Shruti_2410`).
+- **No phone number on the site.** The phone number goes only on the PDF resume.
+- Do not write the email as plain text in the page source. Assemble it in JavaScript at runtime to reduce scraping. Email address: TODO.
+- A **Download resume** button (file: `public/resume.pdf`, TODO). This public copy must NOT contain my phone number. I will provide a web version of my resume; the version with my phone number is only for sending directly to recruiters.
+
+### 7.6 404 page
+
+Styled as a crash window titled `404.exe`:
+
+```
+Exception in thread "main" java.lang.NullPointerException:
+  this page doesn't exist (yet).
+    at Portfolio.render(404.java:1)
+    at Visitor.wrongTurn(Link.java:42)
+```
+
+Below it, in gold: `Don't worry, no bugs were harmed. Let's get you back.` and a `Back to home` button.
+
+### 7.7 Link preview (Open Graph)
+
+So the link looks good when pasted on LinkedIn, WhatsApp, or messages:
+
+- Add Open Graph and Twitter card tags in `index.html`: title `Shruti | Java Backend Developer Portfolio`, description `Java & Spring Boot backend developer. LeetCode 1735. Press Run to meet me.` and a 1200x630 image.
+- Preview image: dark background, small green `[INFO] BUILD SUCCESS`, large `Hello, World. I'm Shruti :)`, and `Java & Spring Boot Backend Developer` in gold. Save as `public/og-image.png`.
+- Add a favicon (a simple gold coffee-cup or `S` mark).
+
+---
+
+## 8. Folder structure
+
+```
+shruti-portfolio/
+  PROJECT_SPEC.md
+  README.md
+  index.html
+  public/            profile.jpg, resume.pdf, og-image.png, favicon
+  src/
+    components/
+      boot/          BootIntro
+      shell/         WindowFrame, Taskbar, Explorer
+      home/          ProfileGlow, RunCodeBlock
+      windows/       SkillsWindow, ProjectsWindow (EnvelopeCard, Ticker),
+                     ContestsWindow, ContactWindow, NotFound
+    data/            profile.js, projects.js, contest.js
+    hooks/           useTypewriter, useWindowManager
+    styles/          theme.css, animations.css
+    App.jsx
+    main.jsx
+  docs/              screenshots of the design mockups
+  backend/           Phase 5 only: Spring Boot service (do not create before Phase 5)
+```
+
+`profile.js`: name, role, links, skills. `projects.js`: each project's status, summary, services, stack, links. `contest.js`: rating, rank, percent, counts, history points.
+
+---
+
+## 9. Build phases (four phases, after each: I test, then we commit)
+
+### Phase 1: Foundation and shell
+- Vite + React setup, `theme.css` with the tokens above, empty `data/` files.
+- Windows frame, explorer, taskbar, and the full window manager.
+- **Done when:** windows open from the explorer, drag, minimize, maximize, close, and come to the front. The layout works on a phone with full-screen windows.
+
+### Phase 2: Intro and home
+- Boot intro (section 6) and the Home screen (section 7.1).
+- **Done when:** the intro plays once per visit and Skip works; the photo glows; Run types the output; Run again works; reduced-motion is respected.
+
+### Phase 3: Content windows
+- Skills, Projects (with ticker and envelopes), Contests, and Contact, all reading from `data/`.
+- **Done when:** every number and text comes from the data files; all links and Copy buttons work; envelopes open and show note paper text; nothing is blank.
+
+### Phase 4: Polish and launch
+- 404 page, Open Graph tags and image, favicon, accessibility pass, speed check, deploy, and a README.
+- **Done when:** keyboard navigation works, text contrast is good, the page loads fast, the link preview shows correctly on LinkedIn, and the live link works.
+
+### Phase 5: Spring Boot backend (starts only after Phase 4 is finished and deployed)
+- A small Spring Boot service (Java, REST) in the `backend/` folder.
+- One endpoint, `GET /api/leetcode/stats`, returns rating, top percent, global rank, contests attended, solved count by difficulty, and longest streak. It reads LeetCode's public data on the server and caches the result (refresh every few hours). LeetCode has no official public API for this, so handle failures and format changes gracefully.
+- CORS allows only my portfolio domain. No secrets or keys in the repository.
+- The Contests window calls this endpoint. If it fails or is slow, it falls back to `contest.js` with no visible error.
+- Optional later: an endpoint for a contact form.
+- Ask me before choosing a host for the backend.
+- **Done when:** the Contests window shows live numbers, the fallback works when the backend is turned off, and the backend is deployed.
+
+---
+
+## 10. Content honesty
+
+- Only claim what I can defend in an interview. Gatekeeper is in progress, and that must be visible.
+- Skills are limited to the list in section 7.2.
+- Numbers (rating, solved, streak) are updated by editing `contest.js` only.
+
+---
+
+## 11. Not doing (for now)
+
+- No Run button on projects. Projects are not complete enough to run.
+- No hire-me console or terminal commands.
+- No sound, confetti, or extra tickers. The only ticker is in the Projects window.
+- No phone number on the site.
+- No backend during Phases 1 to 4. The Spring Boot service is Phase 5 only, after the full site is finished and working.
+
+---
+
+## 12. Open items I still need to provide
+
+- Profile photo, web version of my resume PDF (without my phone number), email address, and the final domain for the site.
+- Real contest history points for the rating graph.
+- GitHub repository links for Gatekeeper and Eventify.
+- Confirmation of the smart-gateway and analytics descriptions.
+- Eventify content (summary, services, stack).
+- Short "What I learned" points for each project.
