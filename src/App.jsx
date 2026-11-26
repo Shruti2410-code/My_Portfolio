@@ -1,13 +1,15 @@
 import Explorer from './components/shell/Explorer';
 import Taskbar from './components/shell/Taskbar';
 import WindowFrame from './components/shell/WindowFrame';
+import { useMediaQuery } from './hooks/useMediaQuery';
+import { useWindowManager } from './hooks/useWindowManager';
 
 const WINDOW_DEFS = [
-  { id: 'about', title: 'About me', body: 'About me window - coming in Phase 2' },
-  { id: 'skills', title: 'Skills.java', body: 'Skills window - coming in Phase 3' },
-  { id: 'projects', title: 'Projects', body: 'Projects window - coming in Phase 3' },
-  { id: 'contests', title: 'Contests.exe', body: 'Contests window - coming in Phase 3' },
-  { id: 'contact', title: 'Contact.java', body: 'Contact window - coming in Phase 3' },
+  { id: 'about', title: 'About me', body: 'About me window - coming in Phase 2', width: 760, height: 520 },
+  { id: 'skills', title: 'Skills.java', body: 'Skills window - coming in Phase 3', width: 640, height: 420 },
+  { id: 'projects', title: 'Projects', body: 'Projects window - coming in Phase 3', width: 640, height: 420 },
+  { id: 'contests', title: 'Contests.exe', body: 'Contests window - coming in Phase 3', width: 640, height: 420 },
+  { id: 'contact', title: 'Contact.java', body: 'Contact window - coming in Phase 3', width: 640, height: 420 },
 ];
 
 const EXPLORER_ITEMS = [
@@ -19,29 +21,47 @@ const EXPLORER_ITEMS = [
   { id: 'resume', label: 'Resume.pdf', disabled: true, tooltip: 'Resume coming soon' },
 ];
 
-// Static state for the shell markup step. The real window manager arrives in step 4.
-const ABOUT_WINDOW = {
-  id: 'about',
-  open: true,
-  minimized: false,
-  maximized: false,
-  rect: { x: 80, y: 60, width: 760, height: 520 },
-  z: 1,
-};
-
-const WINDOWS = { about: ABOUT_WINDOW };
+// Windows opened on first load. Later phases will open these after the boot intro.
+const INITIALLY_OPEN = ['about'];
 
 export default function App() {
+  const {
+    windows,
+    activeId,
+    openWindow,
+    focusWindow,
+    minimizeWindow,
+    maximizeWindow,
+    closeWindow,
+    moveWindow,
+  } = useWindowManager(WINDOW_DEFS, INITIALLY_OPEN);
+  const isMobile = useMediaQuery('(max-width: 700px)');
+  const openDefs = WINDOW_DEFS.filter((def) => windows[def.id]?.open);
+
   return (
     <div className="shell">
       <div className="activity-strip" aria-hidden="true">
         <span className="activity-strip__mark">S</span>
       </div>
-      <Explorer items={EXPLORER_ITEMS} activeId="about" onOpen={() => {}} />
+      <Explorer items={EXPLORER_ITEMS} activeId={activeId} onOpen={openWindow} />
       <main className="desktop">
-        <WindowFrame def={WINDOW_DEFS[0]} win={ABOUT_WINDOW} isActive />
+        {openDefs.length === 0 && <p className="desktop__hint">Open a file from the explorer</p>}
+        {openDefs.map((def) => (
+          <WindowFrame
+            key={def.id}
+            def={def}
+            win={windows[def.id]}
+            isActive={activeId === def.id}
+            isMobile={isMobile}
+            onFocus={focusWindow}
+            onMinimize={minimizeWindow}
+            onMaximize={maximizeWindow}
+            onClose={closeWindow}
+            onMove={moveWindow}
+          />
+        ))}
       </main>
-      <Taskbar defs={WINDOW_DEFS} windows={WINDOWS} activeId="about" onSelect={() => {}} />
+      <Taskbar defs={WINDOW_DEFS} windows={windows} activeId={activeId} onSelect={openWindow} />
     </div>
   );
 }

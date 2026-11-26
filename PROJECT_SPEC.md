@@ -71,6 +71,7 @@ Style rules: flat design, no gradients, no heavy shadows. The only glow is on th
 - **Left activity strip + explorer** with these items: About me, Skills, Projects, Contests, Contact, Resume.pdf (downloads the PDF).
 - **Taskbar** at the bottom: Windows icon on the left, one button per open window, clock on the right.
 - **Window manager:** click an explorer item to open a window. Windows can be dragged by the title bar, minimized to the taskbar, maximized, closed. Clicking a window brings it to the front.
+- On first load, the About me window opens automatically (configurable in the window manager).
 - **Mobile (under about 700px):** no dragging. Windows open full screen, the explorer becomes a simple menu, and the taskbar is a simple bottom bar.
 
 ---
