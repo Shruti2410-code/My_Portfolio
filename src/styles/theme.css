@@ -1,0 +1,30 @@
+/* Design tokens from PROJECT_SPEC.md section 4. */
+:root {
+  --bg-page: #0d0e12;
+  --bg-window: #1e1f26;
+  --bg-panel: #191a20;
+  --bg-titlebar: #16171c;
+  --bg-taskbar: #101114;
+  --border: #333640;
+  --border-strong: #4b5060;
+  --text: #c9d1d9;
+  --text-muted: #8b93a1;
+  --text-dim: #6b7280;
+  --white: #ffffff;
+  --accent: #e5c07b;
+  --keyword: #c678dd;
+  --string: #98c379;
+  --number: #d19a66;
+  --danger: #c42b1c;
+  --run: #2cbb5d;
+
+  /* Self-hosted JetBrains Mono, system sans-serif stack. */
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Shell layout. Keep in sync with LAYOUT in useWindowManager.js. */
+  --titlebar-h: 32px;
+  --taskbar-h: 40px;
+  --activity-w: 48px;
+  --explorer-w: 240px;
+}
