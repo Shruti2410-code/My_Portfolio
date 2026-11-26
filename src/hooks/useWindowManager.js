@@ -5,7 +5,7 @@ export const LAYOUT = {
   titlebarHeight: 32,
   taskbarHeight: 40,
   activityWidth: 48,
-  explorerWidth: 240,
+  explorerWidth: 180,
   mobileBreakpoint: 700,
   cascadeOffset: 32,
   originX: 80,

@@ -1,5 +1,33 @@
 import { useRef } from 'react';
 
+const WINDOW_ICONS = {
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
+  bolt: <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />,
+  folder: (
+    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+  ),
+  trophy: (
+    <>
+      <path d="M8 21h8" />
+      <path d="M12 17v4" />
+      <path d="M7 4h10v4a5 5 0 0 1-10 0V4Z" />
+      <path d="M7 6H4v2a3 3 0 0 0 3 3" />
+      <path d="M17 6h3v2a3 3 0 0 1-3 3" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </>
+  ),
+};
+
 export default function WindowFrame({
   def,
   win,
@@ -79,7 +107,18 @@ export default function WindowFrame({
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
       >
-        <span className="window__icon" aria-hidden="true" />
+        <svg
+          className="window__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          {WINDOW_ICONS[def.icon] ?? WINDOW_ICONS.folder}
+        </svg>
         <span className="window__title">{def.title}</span>
         <div className="window__controls">
           <button
