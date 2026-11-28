@@ -59,7 +59,12 @@ function LetterContent({ project, selected }) {
   }
 
   if (selected === 'what') {
-    return <p className="projects-letter__text">{project.summary}</p>;
+    return (
+      <>
+        <p className="projects-letter__label">// what it is</p>
+        <p className="projects-letter__text">{project.summary}</p>
+      </>
+    );
   }
 
   if (selected === 'how') {

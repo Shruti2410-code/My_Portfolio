@@ -7,7 +7,7 @@ export const projects = [
     file: 'Gatekeeper.md',
     status: 'in progress',
     summary:
-      'A microservices-based API Gateway and Management Platform built using Java and Spring Boot.',
+      'Gatekeeper is a microservices-based API gateway and management platform built with Java and Spring Boot. It is split into three services: a gateway that handles and forwards live client requests, a management service for users, routes and gateway policies, and an analytics service that processes access events and provides request statistics. Data is stored in an 8-table MySQL schema with foreign keys and unique constraints, with changes managed through version-controlled Flyway migrations.',
     services: [
       { name: 'smart-gateway', role: 'handles and forwards live client requests' },
       { name: 'api-management', role: 'manages users, routes and gateway policies' },
@@ -28,7 +28,7 @@ export const projects = [
     file: 'Eventify.md',
     status: 'in progress',
     summary:
-      'College event management platform: create events, book venues, track QR-based attendance, and issue verifiable certificates.',
+      'Eventify is a college event management platform. Organizers can create events and book venues, attendance is tracked with QR codes, and verifiable certificates can be issued to participants. The backend is a Spring Boot 3 service (Java 21, Maven) with a MySQL 8 database, and the frontend is built in Angular.',
     services: [
       { name: 'backend', role: 'Spring Boot 3, Java 21, Maven' },
       { name: 'frontend', role: 'Angular' },

@@ -162,11 +162,11 @@ Window title: `Projects`. Explorer inside the window lists the projects as files
      - How it's built: `Psst...` / `here's how it works.`
      - Tech stack: `Ingredients:` / `what I cooked it with.`
    - The selected envelope gets a gold border and a gold label.
-4. **A letter panel** below the envelopes. Initially it says `Click an envelope to open it` (with a gentle bounce). On click it shows that envelope's content, sliding up with a 0.4s fade:
-   - **Gatekeeper - What it is:** "A microservices-based API Gateway and Management Platform built using Java and Spring Boot."
+4. **A letter panel** below the envelopes. Initially it says `Click an envelope to open it` (with a gentle bounce). On click it shows that envelope's content, sliding up with a 0.4s fade. For "What it is", keep a `// what it is` label on top; description text is about 15px with line-height about 1.7; the panel grows to fit (no clipped text, no inner scrollbar on desktop).
+   - **Gatekeeper - What it is:** "Gatekeeper is a microservices-based API gateway and management platform built with Java and Spring Boot. It is split into three services: a gateway that handles and forwards live client requests, a management service for users, routes and gateway policies, and an analytics service that processes access events and provides request statistics. Data is stored in an 8-table MySQL schema with foreign keys and unique constraints, with changes managed through version-controlled Flyway migrations."
    - **Gatekeeper - How it's built:** three services: `smart-gateway` (handles and forwards live client requests), `api-management` (manages users, routes and gateway policies), `analytics` (processes access events and provides request statistics).
    - **Gatekeeper - Tech stack:** gold-outlined chips: Java, Spring Boot, MySQL, Flyway.
-   - **Eventify - What it is:** "College event management platform: create events, book venues, track QR-based attendance, and issue verifiable certificates."
+   - **Eventify - What it is:** "Eventify is a college event management platform. Organizers can create events and book venues, attendance is tracked with QR codes, and verifiable certificates can be issued to participants. The backend is a Spring Boot 3 service (Java 21, Maven) with a MySQL 8 database, and the frontend is built in Angular."
    - **Eventify - How it's built:** three parts: `backend` (Spring Boot 3, Java 21, Maven), `frontend` (Angular), `database` (MySQL 8).
    - **Eventify - Tech stack:** gold-outlined chips: Java, Spring Boot, Angular, MySQL.
 5. **Buttons:** `View code` (GitHub link) and optionally `What I learned` (2 to 3 short honest points, TODO from me).
