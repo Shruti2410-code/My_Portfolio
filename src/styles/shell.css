@@ -220,7 +220,8 @@ button {
 .window__body {
   flex: 1;
   min-height: 0;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 18px;
 }
 
