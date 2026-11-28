@@ -356,6 +356,133 @@
   background: var(--bg-panel);
 }
 
+/* ---------- Contests window ---------- */
+
+.contests-window {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contests-window__rating-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contests-window__rating {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: clamp(42px, 7vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.contests-window__rising {
+  padding: 4px 8px;
+  border: 1px solid rgba(152, 195, 121, 0.35);
+  color: var(--string);
+  font-size: 12px;
+  text-transform: lowercase;
+}
+
+.contests-window__meta {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.contests-graph {
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  padding: 8px;
+}
+
+.contests-graph__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contests-window__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contests-stat {
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.contests-stat__value {
+  margin: 0;
+  color: var(--white);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.contests-stat__label {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.contests-window__difficulty {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contests-difficulty {
+  display: grid;
+  grid-template-columns: 64px 1fr 44px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.contests-difficulty__label {
+  color: var(--text-muted);
+}
+
+.contests-difficulty__bar {
+  height: 8px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.contests-difficulty__fill {
+  height: 100%;
+}
+
+.contests-difficulty__fill--easy {
+  background: var(--string);
+}
+
+.contests-difficulty__fill--medium {
+  background: var(--accent);
+}
+
+.contests-difficulty__fill--hard {
+  background: var(--danger);
+}
+
+.contests-difficulty__value {
+  color: var(--text);
+  text-align: right;
+}
+
+.contests-window__status {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
 @media (max-width: 700px) {
   .projects-window__envelopes {
     grid-template-columns: 1fr;
@@ -363,5 +490,13 @@
 
   .envelope__body {
     height: 110px;
+  }
+
+  .contests-window__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contests-difficulty {
+    grid-template-columns: 56px 1fr 36px;
   }
 }
