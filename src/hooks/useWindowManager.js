@@ -30,13 +30,23 @@ function desktopArea() {
   };
 }
 
+function defaultSizeForDef(def) {
+  const area = desktopArea();
+  const share = def?.id === 'about' ? 0.9 : 0.8;
+  const maxWidth = Math.max(0, area.width - 16);
+  const maxHeight = Math.max(0, area.height - 16);
+  const width = Math.min(maxWidth, Math.max(Math.min(640, maxWidth), Math.floor(area.width * share)));
+  const height = Math.min(maxHeight, Math.max(Math.min(420, maxHeight), Math.floor(area.height * share)));
+  return { width, height };
+}
+
 function clampSize(width, height) {
   const area = desktopArea();
-  const maxWidth = Math.max(0, Math.min(area.width - 16, Math.floor(area.width * 0.9)));
-  const maxHeight = Math.max(0, Math.min(area.height - 16, Math.floor(area.height * 0.85)));
+  const maxWidth = Math.max(0, area.width - 16);
+  const maxHeight = Math.max(0, area.height - 16);
   return {
-    width: Math.min(width, maxWidth),
-    height: Math.min(height, maxHeight),
+    width: Math.min(Math.max(0, width), maxWidth),
+    height: Math.min(Math.max(0, height), maxHeight),
   };
 }
 
@@ -80,7 +90,7 @@ export function createInitialState(defs, initiallyOpen = []) {
   for (const id of initiallyOpen) {
     const def = defs.find((item) => item.id === id);
     if (!def || windows[id].open) continue;
-    const size = clampSize(def.width, def.height);
+    const size = defaultSizeForDef(def);
     const offset = cascade * LAYOUT.cascadeOffset;
     windows[id] = {
       ...windows[id],
@@ -112,7 +122,7 @@ export function windowManagerReducer(state, action) {
       const def = action.def;
       if (!def) return state;
 
-      const size = clampSize(def.width, def.height);
+      const size = defaultSizeForDef(def);
       const offset = state.cascade * LAYOUT.cascadeOffset;
       const rect = clampRect({ x: LAYOUT.originX + offset, y: LAYOUT.originY + offset, ...size });
 

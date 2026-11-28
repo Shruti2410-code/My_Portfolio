@@ -16,12 +16,12 @@ export const profile = {
     leetcode: 'https://leetcode.com/u/Shruti_2410/',
   },
   skills: [
-    { sentence: 'I write code in', value: 'Java' },
-    { sentence: 'I build servers with', value: 'Spring Boot' },
-    { sentence: 'I keep logins safe with', value: 'Spring Security (JWT)' },
-    { sentence: 'I connect apps using', value: 'REST APIs' },
-    { sentence: 'I store data in', value: 'MySQL' },
-    { sentence: 'I organize databases with', value: 'Flyway' },
+    { sentence: 'I write code in', value: 'Java', proof: '396 LeetCode problems solved in Java' },
+    { sentence: 'I build servers with', value: 'Spring Boot', proof: 'used in: Gatekeeper, Eventify' },
+    { sentence: 'I keep logins safe with', value: 'Spring Security (JWT)', proof: '' },
+    { sentence: 'I connect apps using', value: 'REST APIs', proof: 'used in: Gatekeeper, Eventify' },
+    { sentence: 'I store data in', value: 'MySQL', proof: 'used in: Gatekeeper, Eventify' },
+    { sentence: 'I organize databases with', value: 'Flyway', proof: 'used in: Gatekeeper' },
   ],
   boot: {
     header: "building Shruti's world...",

@@ -70,9 +70,9 @@ Style rules: flat design, no gradients, no heavy shadows. The only glow is on th
 - **Title bar** (32px): small icon + window title on the left; minimize, maximize, close on the RIGHT (Windows style, not Mac). Close button turns red (`--danger`) on hover.
 - **Left activity strip + explorer** with these items: About me, Skills, Projects, Contests, Contact, Resume.pdf (downloads the PDF).
 - **Taskbar** at the bottom: Windows icon on the left, one button per open window, clock on the right.
-- **Window manager:** click an explorer item to open a window. Windows can be dragged by the title bar, minimized to the taskbar, maximized, closed. Clicking a window brings it to the front.
+- **Window manager:** click an explorer item to open a window. Windows can be dragged by the title bar, minimized to the taskbar, maximized, closed. Clicking a window brings it to the front. Default window size is a share of the desktop area (the area above the taskbar): About me about 90% of width and height, all other windows about 80%, with a minimum of 640x420 and always clamped to the desktop area. Keep the 32px cascade, but keep windows fully on screen. Maximize and un-maximize keep working.
 - On first load, the About me window opens automatically (configurable in the window manager).
-- **Mobile (under about 700px):** no dragging. Windows open full screen, the explorer becomes a simple menu, and the taskbar is a simple bottom bar.
+- **Mobile (under about 700px):** no dragging. Windows stay full screen, the explorer becomes a simple menu, and the taskbar is a simple bottom bar.
 
 ---
 
@@ -136,16 +136,16 @@ public class AboutMe {
 
 ### 7.2 Skills (`Skills.java`)
 
-Each skill is a plain-English sentence, then a grey arrow, then the value in gold. It reads like English to a non-programmer and looks like code to a programmer. Header comment: `// what I work with`.
+Keep the sentence + grey arrow + gold value style and these six skills only. All text comes from `src/data/profile.js`.
 
-- I write code in → Java
-- I build servers with → Spring Boot
-- I keep logins safe with → Spring Security (JWT)
-- I connect apps using → REST APIs
-- I store data in → MySQL
-- I organize databases with → Flyway
-
-No ticker in this window. Only list skills that appear in `src/data/profile.js`. I will confirm any change.
+- Add a line-number gutter (1 to 8) in dim color.
+- Line 1 is the comment `// what I work with. Hover a line for proof.`
+- On open, rows slide in from the left one after another (about 150ms apart, 0.45s each). Each gold value then pops in as a small pill with a quick gold glow. A blinking gold cursor is on the last line.
+- Hover or keyboard focus on a row: dark highlight, 2px gold left bar, arrow shifts about 5px to the right, and a dim comment line slides open under the row with its proof text.
+- Proof comments come from `src/data/profile.js` (a `proof` field per skill): Java: "396 LeetCode problems solved in Java"; Spring Boot: "used in: Gatekeeper, Eventify"; REST APIs: "used in: Gatekeeper, Eventify"; MySQL: "used in: Gatekeeper, Eventify"; Flyway: "used in: Gatekeeper"; Spring Security (JWT): leave the proof empty for now (no comment shown).
+- On touch screens, tapping a row toggles its comment. Rows are keyboard-focusable.
+- Reduced motion: no slide or pop, everything visible at once, comments still open on hover or tap.
+- No ticker in this window. Only list these six skills from `src/data/profile.js`.
 
 ### 7.3 Projects
 
