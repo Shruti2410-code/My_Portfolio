@@ -483,6 +483,86 @@
   font-size: 12px;
 }
 
+/* ---------- Contact window ---------- */
+
+.contact-window {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-window__intro {
+  margin: 0;
+  color: var(--white);
+  font-size: 16px;
+}
+
+.contact-window__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-row__label {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.contact-row__value {
+  color: var(--text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.contact-row__link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.contact-row__link:hover {
+  text-decoration: underline;
+}
+
+.contact-row__value--todo,
+.contact-window__resume--todo {
+  color: var(--text-dim);
+}
+
+.contact-row__copy,
+.contact-window__resume {
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.contact-row__copy:hover,
+.contact-window__resume:hover {
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.contact-window__resume {
+  align-self: flex-start;
+}
+
+.contact-window__resume--todo {
+  cursor: default;
+}
+
 @media (max-width: 700px) {
   .projects-window__envelopes {
     grid-template-columns: 1fr;
@@ -498,5 +578,24 @@
 
   .contests-difficulty {
     grid-template-columns: 56px 1fr 36px;
+  }
+
+  .contact-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "label copy"
+      "value value";
+  }
+
+  .contact-row__label {
+    grid-area: label;
+  }
+
+  .contact-row__value {
+    grid-area: value;
+  }
+
+  .contact-row__copy {
+    grid-area: copy;
   }
 }

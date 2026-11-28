@@ -5,6 +5,7 @@ import RunCodeBlock from './components/home/RunCodeBlock';
 import Explorer from './components/shell/Explorer';
 import Taskbar from './components/shell/Taskbar';
 import WindowFrame from './components/shell/WindowFrame';
+import ContactWindow from './components/windows/ContactWindow';
 import ContestsWindow from './components/windows/ContestsWindow';
 import ProjectsWindow from './components/windows/ProjectsWindow';
 import SkillsWindow from './components/windows/SkillsWindow';
@@ -16,7 +17,7 @@ const WINDOW_DEFS = [
   { id: 'skills', title: 'Skills.java', icon: 'bolt', width: 640, height: 420 },
   { id: 'projects', title: 'Projects', icon: 'folder', width: 760, height: 540 },
   { id: 'contests', title: 'Contests.exe', icon: 'trophy', width: 760, height: 540 },
-  { id: 'contact', title: 'Contact.java', icon: 'mail', body: 'Contact window - coming in Phase 3', width: 640, height: 420 },
+  { id: 'contact', title: 'Contact.java', icon: 'mail', width: 640, height: 420 },
 ];
 
 const EXPLORER_ITEMS = [
@@ -43,6 +44,7 @@ function windowContent(id) {
   if (id === 'skills') return <SkillsWindow />;
   if (id === 'projects') return <ProjectsWindow />;
   if (id === 'contests') return <ContestsWindow />;
+  if (id === 'contact') return <ContactWindow />;
   return null;
 }
 
