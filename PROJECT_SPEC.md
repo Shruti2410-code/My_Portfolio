@@ -161,15 +161,17 @@ Window title: `Projects`. Explorer inside the window lists the projects as files
      - Tech stack: `Ingredients:` / `what I cooked it with.`
    - The selected envelope gets a gold border and a gold label.
 4. **A letter panel** below the envelopes. Initially it says `Click an envelope to open it` (with a gentle bounce). On click it shows that envelope's content, sliding up with a 0.4s fade:
-   - **What it is** (Gatekeeper): "A control room for APIs. It lets you define which routes exist, which methods and headers are allowed, keeps versions of every configuration, and records who changed what."
-   - **How it's built:** three services: `api-management` (routes, roles, audit log), `smart-gateway` (the gateway itself), `analytics` (usage insights).
-   - **Tech stack:** gold-outlined chips: Java, Spring Boot, MySQL, Flyway.
-5. **Buttons:** `View code` (GitHub link, TODO) and optionally `What I learned` (2 to 3 short honest points, TODO from me).
+   - **Gatekeeper - What it is:** "A microservices-based API Gateway and Management Platform built using Java and Spring Boot."
+   - **Gatekeeper - How it's built:** three services: `smart-gateway` (handles and forwards live client requests), `api-management` (manages users, routes and gateway policies), `analytics` (processes access events and provides request statistics).
+   - **Gatekeeper - Tech stack:** gold-outlined chips: Java, Spring Boot, MySQL, Flyway.
+   - **Eventify - What it is:** "College event management platform: create events, book venues, track QR-based attendance, and issue verifiable certificates."
+   - **Eventify - How it's built:** three parts: `backend` (Spring Boot 3, Java 21, Maven), `frontend` (Angular), `database` (MySQL 8).
+   - **Eventify - Tech stack:** gold-outlined chips: Java, Spring Boot, Angular, MySQL.
+5. **Buttons:** `View code` (GitHub link) and optionally `What I learned` (2 to 3 short honest points, TODO from me).
 
 **Honesty rules:**
-- Gatekeeper's status is `in progress`. Never present it as finished.
-- The one-line roles of smart-gateway and analytics are guesses. Mark them TODO until I confirm.
-- Eventify uses the same layout. Its content is TODO. Do not invent it.
+- Gatekeeper and Eventify status are `in progress`. Never present them as finished.
+- Keep project links and content in `src/data/projects.js`.
 
 ### 7.4 Contests
 
@@ -177,7 +179,7 @@ Window title: `Contests.exe`. All numbers come from `src/data/contest.js`.
 
 - Big gold-white number: **1735** with a green `rising` indicator.
 - Line under it: `Top 11.84% of LeetCode contest participants`, then `Global rank 103,981 of 894,294`.
-- Rating line graph (SVG) from March 2026 to now. Use the real contest history in `contest.js` (TODO: I will provide the points). No fake axis numbers.
+- Rating line graph (SVG) from March 2026 to now. Draw it from the rating history array in `src/data/contest.js`, scaled automatically. Keep labels `Mar 2026` and `Nov 2026`, no axis numbers, and label the final point with `contest.rating`.
 - Four stat cards: contests attended **16**, problems solved **403**, active days this year **244**, longest streak **61 days**.
 - Difficulty bars: Easy **161**, Medium **224**, Hard **18**.
 - Bottom status line: `> build passed: 16 contests | status: still climbing`
@@ -190,7 +192,7 @@ Keep it simple. No console, no commands.
 - A short line: `Open to SDE roles`.
 - Three clickable lines, each with a **Copy** button: Email, LinkedIn (`linkedin.com/in/shrutipjp`), GitHub (`github.com/Shruti2410-code`). Optionally LeetCode (`Shruti_2410`).
 - **No phone number on the site.** The phone number goes only on the PDF resume.
-- Do not write the email as plain text in the page source. Assemble it in JavaScript at runtime to reduce scraping. Email address: TODO.
+- Do not write the email as plain text in the page source. Assemble it in JavaScript at runtime from parts in `src/data/profile.js`.
 - A **Download resume** button (file: `public/resume.pdf`, TODO). This public copy must NOT contain my phone number. I will provide a web version of my resume; the version with my phone number is only for sending directly to recruiters.
 
 ### 7.6 404 page
@@ -294,9 +296,5 @@ shruti-portfolio/
 
 ## 12. Open items I still need to provide
 
-- Profile photo, web version of my resume PDF (without my phone number), email address, and the final domain for the site.
-- Real contest history points for the rating graph.
-- GitHub repository links for Gatekeeper and Eventify.
-- Confirmation of the smart-gateway and analytics descriptions.
-- Eventify content (summary, services, stack).
+- Profile photo, web version of my resume PDF (without my phone number), and the final domain for the site.
 - Short "What I learned" points for each project.

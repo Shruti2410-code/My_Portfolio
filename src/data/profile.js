@@ -9,8 +9,8 @@ export const profile = {
   codeRole: 'Java & Spring Boot Developer',
   building: 'API Gateway',
   openToSDE: true,
-  // Assembled at runtime to reduce scraping. Keep as visible TODO until provided.
-  emailParts: ['TODO', 'provide', 'email'],
+  // Assembled at runtime to reduce scraping; not stored as a single plain email string.
+  emailParts: ['shrutiprajapati104', 'gmail.com'],
   resume: 'TODO: provide public/resume.pdf',
   links: {
     linkedin: 'https://www.linkedin.com/in/shrutipjp/',
