@@ -1,17 +1,20 @@
 export default function NotFound() {
   return (
-    <div className="not-found-overlay" role="dialog" aria-label="404.exe">
-      <section className="not-found-window">
-        <header className="not-found-window__titlebar">
-          <span className="not-found-window__title">404.exe</span>
-          <span className="not-found-window__close" aria-hidden="true">
-            &times;
+    <div className="crash-404" role="dialog" aria-label="404.java — page not found">
+      <section className="crash-404__card">
+        <header className="crash-404__tabbar">
+          <span className="crash-404__dots" aria-hidden="true">
+            <span className="crash-404__dot crash-404__dot--red" />
+            <span className="crash-404__dot crash-404__dot--amber" />
+            <span className="crash-404__dot crash-404__dot--green" />
           </span>
+          <span className="crash-404__tab">404.java</span>
         </header>
-        <div className="not-found-window__body">
-          <pre className="not-found-window__trace">
+
+        <div className="crash-404__body">
+          <pre className="crash-404__trace">
             <code>
-              <span className="not-found-window__exception">
+              <span className="crash-404__exception">
                 Exception in thread &quot;main&quot; java.lang.NullPointerException:
               </span>
               {'\n'}
@@ -20,11 +23,11 @@ export default function NotFound() {
               {'    at Visitor.wrongTurn(Link.java:42)'}
             </code>
           </pre>
-          <p className="not-found-window__message">
+          <p className="crash-404__message">
             Don&apos;t worry, no bugs were harmed. Let&apos;s get you back.
           </p>
-          <a className="not-found-window__home" href="/">
-            Back to home
+          <a className="crash-404__cta" href="/">
+            Back to Workspace
           </a>
         </div>
       </section>

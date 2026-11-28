@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react';
+import contest from '../../data/contest';
+import { BranchIcon } from './Explorer';
+
+const BRANCH_LABEL = 'main';
+const STACK_LABEL = 'Java 21 · Spring Boot 3';
+const ENCODING_LABEL = 'UTF-8';
 
 function formatTime(date) {
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return date.toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
 }
 
-export default function Taskbar({ defs, windows, activeId, onSelect }) {
+export default function Taskbar({ activeTab, onOpenTab }) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -12,32 +22,36 @@ export default function Taskbar({ defs, windows, activeId, onSelect }) {
     return () => clearInterval(timer);
   }, []);
 
-  const openDefs = defs.filter((def) => windows[def.id]?.open);
-
   return (
-    <footer className="taskbar">
-      <div className="taskbar__logo" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
+    <footer
+      className="taskbar"
+      aria-label={activeTab ? `IDE status bar, current file ${activeTab.title}` : 'IDE status bar'}
+    >
+      <div className="taskbar__left">
+        <span className="taskbar__branch">
+          <BranchIcon />
+          <span>{BRANCH_LABEL}</span>
+        </span>
+        <span className="taskbar__stack">{STACK_LABEL}</span>
       </div>
-      <div className="taskbar__windows">
-        {openDefs.map((def) => (
-          <button
-            key={def.id}
-            type="button"
-            className={`taskbar__button${activeId === def.id ? ' taskbar__button--active' : ''}`}
-            onClick={() => onSelect?.(def.id)}
-            title={def.title}
-          >
-            {def.title}
-          </button>
-        ))}
+
+      <div className="taskbar__right">
+        <button
+          type="button"
+          className="taskbar__lc"
+          onClick={() => onOpenTab?.('contests')}
+          title="Contests.json"
+        >
+          <span className="taskbar__lc-dot" aria-hidden="true" />
+          <span>
+            LC {contest.rating} · Top {contest.topPercent}%
+          </span>
+        </button>
+        <span className="taskbar__encoding">{ENCODING_LABEL}</span>
+        <time className="taskbar__clock" dateTime={now.toISOString()}>
+          {formatTime(now)}
+        </time>
       </div>
-      <time className="taskbar__clock" dateTime={now.toISOString()}>
-        {formatTime(now)}
-      </time>
     </footer>
   );
 }
