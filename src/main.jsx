@@ -6,6 +6,7 @@ import './styles/theme.css';
 import './styles/shell.css';
 import './styles/home.css';
 import './styles/phase3.css';
+import './styles/phase4.css';
 import './styles/animations.css';
 import App from './App.jsx';
 

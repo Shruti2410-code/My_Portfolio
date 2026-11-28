@@ -7,6 +7,7 @@ import Taskbar from './components/shell/Taskbar';
 import WindowFrame from './components/shell/WindowFrame';
 import ContactWindow from './components/windows/ContactWindow';
 import ContestsWindow from './components/windows/ContestsWindow';
+import NotFound from './components/windows/NotFound';
 import ProjectsWindow from './components/windows/ProjectsWindow';
 import SkillsWindow from './components/windows/SkillsWindow';
 import { useMediaQuery } from './hooks/useMediaQuery';
@@ -50,6 +51,7 @@ function windowContent(id) {
 
 export default function App() {
   const [introDone, setIntroDone] = useState(() => hasSeenIntro());
+  const isNotFound = !['/', '/index.html'].includes(window.location.pathname);
   const {
     windows,
     activeId,
@@ -59,11 +61,11 @@ export default function App() {
     maximizeWindow,
     closeWindow,
     moveWindow,
-  } = useWindowManager(WINDOW_DEFS, INITIALLY_OPEN);
+  } = useWindowManager(WINDOW_DEFS, isNotFound ? [] : INITIALLY_OPEN);
   const isMobile = useMediaQuery('(max-width: 700px)');
   const openDefs = WINDOW_DEFS.filter((def) => windows[def.id]?.open);
 
-  if (!introDone) {
+  if (!isNotFound && !introDone) {
     return <BootIntro onComplete={() => setIntroDone(true)} />;
   }
 
@@ -74,7 +76,7 @@ export default function App() {
       </div>
       <Explorer items={EXPLORER_ITEMS} activeId={activeId} onOpen={openWindow} />
       <main className="desktop">
-        {openDefs.length === 0 && <p className="desktop__hint">Open a file from the explorer</p>}
+        {!isNotFound && openDefs.length === 0 && <p className="desktop__hint">Open a file from the explorer</p>}
         {openDefs.map((def) => (
           <WindowFrame
             key={def.id}
@@ -91,6 +93,7 @@ export default function App() {
             {windowContent(def.id)}
           </WindowFrame>
         ))}
+        {isNotFound && <NotFound />}
       </main>
       <Taskbar defs={WINDOW_DEFS} windows={windows} activeId={activeId} onSelect={openWindow} />
     </div>
