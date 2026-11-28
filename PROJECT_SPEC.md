@@ -157,7 +157,7 @@ Window title: `Projects`. Explorer inside the window lists the projects as files
 2. **Project name** (large, white) plus a small status badge (`in progress` in gold on a dark gold background).
 3. **Three envelopes in a row**: `What it is`, `How it's built`, `Tech stack`.
    - Each is a dark envelope with a triangular flap. On click the flap opens (rotateX 180deg, about 0.45s), and a paper slides up from inside the envelope.
-   - The paper is cream-coloured and must NEVER be blank. It shows a short handwritten-style note in dark brown with a gold-brown first line:
+   - The paper uses theme vars (`--paper-bg`, `--paper-border`, `--paper-ink`, `--paper-accent`) and must NEVER be blank. First line is bold (700) in `--paper-accent`; second line is regular in `--paper-ink`; paper text has at least 7:1 contrast. Keep JetBrains Mono.
      - What it is: `Dear visitor,` / `here's what this is.`
      - How it's built: `Psst...` / `here's how it works.`
      - Tech stack: `Ingredients:` / `what I cooked it with.`

@@ -364,9 +364,9 @@
   bottom: 8px;
   height: 74px;
   padding: 10px;
-  background: #f3e7c9;
-  color: #5b4636;
-  border: 1px solid #d8c79f;
+  background: var(--paper-bg);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-border);
   transform: translateY(52px);
   transition: transform 450ms ease;
   z-index: 1;
@@ -380,8 +380,14 @@
 }
 
 .envelope__paper-greeting {
-  color: #9a6b2f;
+  color: var(--paper-accent);
+  font-weight: 700;
   margin-bottom: 4px;
+}
+
+.envelope__paper-line {
+  color: var(--paper-ink);
+  font-weight: 400;
 }
 
 .envelope--open .envelope__flap {

@@ -18,6 +18,10 @@
   --danger: #f06a63;
   --danger-bg: #c42b1c;
   --run: #2cbb5d;
+  --paper-bg: #f3e7c9;
+  --paper-border: #d8c79f;
+  --paper-ink: #1e1f26;
+  --paper-accent: #5c4208;
 
   /* Self-hosted JetBrains Mono, system sans-serif stack. */
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
