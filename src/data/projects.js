@@ -43,6 +43,35 @@ export const projects = [
       tech: { label: 'Tech stack', greeting: 'Ingredients:', line: 'what I cooked it with.' },
     },
   },
+  {
+    id: 'sorting-visualizer',
+    name: 'Sorting Visualizer',
+    file: 'SortingVisualizer.md',
+    status: 'completed',
+    summary:
+      'Sorting Visualizer is a Java desktop app that shows how popular sorting algorithms work in real time. Bubble, Selection, Insertion and Merge Sort are drawn as color-coded bars that rearrange as the algorithm runs, with colors changing for comparisons and swaps. You can randomize the data, choose the array size (5 to 150 bars), adjust the animation speed, and pick the algorithm. Built with Java Swing and AWT.',
+    services: [
+      { name: 'visualizer panel', role: 'draws the bars and their colors' },
+      { name: 'control panel', role: 'controls for algorithm, array size and speed' },
+      {
+        name: 'sorting algorithms',
+        role: 'one class per algorithm behind a common SortAlgorithm interface (OOP)',
+      },
+    ],
+    stack: ['Java', 'Swing', 'AWT', 'OOP', 'Multithreading'],
+    links: { code: 'https://github.com/Shruti2410-code/Sorting_Visualizer' },
+    learned: [
+      'How to turn a sorting algorithm into a real-time visual, with bars that change color on every comparison and swap.',
+      'How animation works in a Java Swing app: update the data step by step, then repaint the screen.',
+      'How to run the sorting on a background thread (multithreading), so the window never freezes while it runs.',
+      'How to give the user control by adjusting the animation speed and the array size.',
+    ],
+    envelopes: {
+      what: { label: 'What it is', greeting: 'Dear visitor,', line: "here's what this is." },
+      how: { label: "How it's built", greeting: 'Psst...', line: "here's how it works." },
+      tech: { label: 'Tech stack', greeting: 'Ingredients:', line: 'what I cooked it with.' },
+    },
+  },
 ];
 
 export default projects;

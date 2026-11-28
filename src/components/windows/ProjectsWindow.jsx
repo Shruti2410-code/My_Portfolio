@@ -4,12 +4,16 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 
 const ENVELOPE_ORDER = ['what', 'how', 'tech'];
 
-function Ticker({ items, reducedMotion }) {
+function Ticker({ items, reducedMotion, status }) {
   const text = items.length ? items.join(' // ') + ' // ' : 'TODO: provide stack // ';
+  const isLiveBuild = status === 'in progress';
+  const label = isLiveBuild ? 'LIVE BUILD' : 'TECH STACK';
+  const labelClass = `projects-ticker__label${isLiveBuild ? '' : ' projects-ticker__label--stack'}`;
+
   if (reducedMotion) {
     return (
       <div className="projects-ticker" aria-label="Project tech stack">
-        <span className="projects-ticker__label">LIVE BUILD</span>
+        <span className={labelClass}>{label}</span>
         <div className="projects-ticker__static">
           <span className="projects-ticker__text">{text}</span>
         </div>
@@ -19,7 +23,7 @@ function Ticker({ items, reducedMotion }) {
 
   return (
     <div className="projects-ticker" aria-label="Project tech stack">
-      <span className="projects-ticker__label">LIVE BUILD</span>
+      <span className={labelClass}>{label}</span>
       <div className="projects-ticker__track-wrap">
         <div className="projects-ticker__track">
           <span className="projects-ticker__text">{text}</span>
@@ -135,11 +139,15 @@ export default function ProjectsWindow() {
         ))}
       </div>
 
-      <Ticker items={project.stack} reducedMotion={reducedMotion} />
+      <Ticker items={project.stack} reducedMotion={reducedMotion} status={project.status} />
 
       <div className="projects-window__heading">
         <h2 className="projects-window__name">{project.name}</h2>
-        <span className="projects-window__status">{project.status}</span>
+        <span
+          className={`projects-window__status${project.status === 'completed' ? ' projects-window__status--completed' : ''}`}
+        >
+          {project.status}
+        </span>
       </div>
 
       <div className="projects-window__envelopes">
@@ -186,7 +194,19 @@ export default function ProjectsWindow() {
           What I learned
         </button>
       </div>
-      {showLearned && <p className="projects-window__learned">{project.learned}</p>}
+      {showLearned && (
+        Array.isArray(project.learned) ? (
+          <ul className="projects-window__learned-list">
+            {project.learned.map((point, index) => (
+              <li key={index} className="projects-window__learned-item">
+                {point}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="projects-window__learned">{project.learned}</p>
+        )
+      )}
     </div>
   );
 }

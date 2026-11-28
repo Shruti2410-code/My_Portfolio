@@ -255,6 +255,11 @@
   white-space: nowrap;
 }
 
+.projects-ticker__label--stack {
+  background: var(--accent);
+  color: var(--bg-page);
+}
+
 .projects-ticker__track-wrap,
 .projects-ticker__static {
   min-width: 0;
@@ -317,6 +322,12 @@
   background: rgba(229, 192, 123, 0.12);
   color: var(--accent);
   font-size: 12px;
+}
+
+.projects-window__status--completed {
+  border-color: rgba(152, 195, 121, 0.35);
+  background: rgba(152, 195, 121, 0.12);
+  color: var(--string);
 }
 
 .projects-window__envelopes {
@@ -537,6 +548,20 @@
   padding: 10px 12px;
   border: 1px solid var(--border);
   background: var(--bg-panel);
+}
+
+.projects-window__learned-list {
+  margin: 0;
+  padding: 10px 12px 10px 28px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.projects-window__learned-item + .projects-window__learned-item {
+  margin-top: 6px;
 }
 
 /* ---------- Contests window ---------- */

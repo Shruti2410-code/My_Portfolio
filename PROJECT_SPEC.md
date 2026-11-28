@@ -151,10 +151,10 @@ Keep the sentence + grey arrow + gold value style and these six skills only. All
 
 ### 7.3 Projects
 
-Window title: `Projects`. Explorer inside the window lists the projects as files: `Gatekeeper.md`, `Eventify.md`. Do NOT use the traditional heading, description, tech-stack layout. Use this layout:
+Window title: `Projects`. Explorer inside the window lists the projects as files: `Gatekeeper.md`, `Eventify.md`, `SortingVisualizer.md`. Works with any number of projects (file list, selected state, envelopes reset on switch). Do NOT use the traditional heading, description, tech-stack layout. Use this layout:
 
-1. **Ticker strip at the top**: a red `LIVE BUILD` label on the left, then the project's tech stack scrolling right-to-left like a news ticker: `Java // Spring Boot // MySQL // Flyway //`. About 16 seconds per loop, pauses on hover. Respect reduced motion (show static text).
-2. **Project name** (large, white) plus a small status badge (`in progress` in gold on a dark gold background).
+1. **Ticker strip at the top**: for projects with status `in progress`, a red `LIVE BUILD` label on the left; for completed projects, a `TECH STACK` label in the same style but using `--accent` instead of red. Then the project's tech stack scrolls right-to-left like a news ticker. About 16 seconds per loop, pauses on hover. Respect reduced motion (show static text).
+2. **Project name** (large, white) plus a small status badge (`in progress` in gold on a dark gold background; `completed` in a quiet green-tinted badge using `--string`).
 3. **Three envelopes in a row**: `What it is`, `How it's built`, `Tech stack`.
    - Each is a dark envelope with a triangular flap. On click the flap opens (rotateX 180deg, about 0.45s), and a paper slides up from inside the envelope.
    - The paper uses theme vars (`--paper-bg`, `--paper-border`, `--paper-ink`, `--paper-accent`) and must NEVER be blank. First line is bold (700) in `--paper-accent`; second line is regular in `--paper-ink`; paper text has at least 7:1 contrast. Keep JetBrains Mono.
@@ -169,7 +169,10 @@ Window title: `Projects`. Explorer inside the window lists the projects as files
    - **Eventify - What it is:** "Eventify is a college event management platform. Organizers can create events and book venues, attendance is tracked with QR codes, and verifiable certificates can be issued to participants. The backend is a Spring Boot 3 service (Java 21, Maven) with a MySQL 8 database, and the frontend is built in Angular."
    - **Eventify - How it's built:** three parts: `backend` (Spring Boot 3, Java 21, Maven), `frontend` (Angular), `database` (MySQL 8).
    - **Eventify - Tech stack:** gold-outlined chips: Java, Spring Boot, Angular, MySQL.
-5. **Buttons:** `View code` (GitHub link) and optionally `What I learned` (2 to 3 short honest points, TODO from me).
+   - **Sorting Visualizer - What it is:** "Sorting Visualizer is a Java desktop app that shows how popular sorting algorithms work in real time. Bubble, Selection, Insertion and Merge Sort are drawn as color-coded bars that rearrange as the algorithm runs, with colors changing for comparisons and swaps. You can randomize the data, choose the array size (5 to 150 bars), adjust the animation speed, and pick the algorithm. Built with Java Swing and AWT."
+   - **Sorting Visualizer - How it's built:** three parts: `visualizer panel` (draws the bars and their colors), `control panel` (controls for algorithm, array size and speed), `sorting algorithms` (one class per algorithm behind a common SortAlgorithm interface (OOP)).
+   - **Sorting Visualizer - Tech stack:** gold-outlined chips: Java, Swing, AWT, OOP, Multithreading.
+5. **Buttons:** `View code` (GitHub link) and optionally `What I learned`. Sorting Visualizer learned points: 1) turn a sorting algorithm into a real-time visual, with bars that change color on every comparison and swap; 2) animation in Java Swing: update data step by step, then repaint the screen; 3) run sorting on a background thread (multithreading) so the window never freezes; 4) give user control by adjusting animation speed and array size. Gatekeeper/Eventify learned points remain TODO.
 
 **Honesty rules:**
 - Gatekeeper and Eventify status are `in progress`. Never present them as finished.
