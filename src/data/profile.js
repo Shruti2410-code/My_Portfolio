@@ -1,3 +1,5 @@
+import contest from './contest';
+
 // Personal content for the portfolio. Values marked TODO are visible placeholders
 // until Shruti supplies the real content (PROJECT_SPEC.md section 12).
 export const profile = {
@@ -16,7 +18,11 @@ export const profile = {
     leetcode: 'https://leetcode.com/u/Shruti_2410/',
   },
   skills: [
-    { sentence: 'I write code in', value: 'Java', proof: '396 LeetCode problems solved in Java' },
+    {
+      sentence: 'I write code in',
+      value: 'Java',
+      proof: `${Math.floor(contest.problemsSolved / 100) * 100}+ LeetCode problems solved, ${contest.javaSolved} in Java`,
+    },
     { sentence: 'I build servers with', value: 'Spring Boot', proof: 'used in: Gatekeeper, Eventify' },
     { sentence: 'I keep logins safe with', value: 'Spring Security (JWT)', proof: '' },
     { sentence: 'I connect apps using', value: 'REST APIs', proof: 'used in: Gatekeeper, Eventify' },

@@ -56,9 +56,7 @@ export default function SkillsWindow() {
               <span className="skills-java__ln">{lineNumber}</span>
               <span className="skills-java__code">
                 <span className="skills-java__sentence">{skill.sentence}</span>
-                <span className="skills-java__arrow" aria-hidden="true">
-                  {' -> '}
-                </span>
+                <span className="skills-java__arrow" aria-hidden="true">-&gt;</span>
                 <span className="skills-java__value">{skill.value}</span>
               </span>
             </button>

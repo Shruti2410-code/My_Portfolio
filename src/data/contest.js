@@ -8,6 +8,7 @@ export const contest = {
   totalParticipants: 894294,
   contestsAttended: 16,
   problemsSolved: 403,
+  javaSolved: 396,
   activeDaysThisYear: 244,
   longestStreakDays: 61,
   difficulty: { easy: 161, medium: 224, hard: 18 },

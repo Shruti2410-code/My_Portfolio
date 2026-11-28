@@ -142,7 +142,7 @@ Keep the sentence + grey arrow + gold value style and these six skills only. All
 - Line 1 is the comment `// what I work with. Hover a line for proof.`
 - On open, rows slide in from the left one after another (about 150ms apart, 0.45s each). Each gold value then pops in as a small pill with a quick gold glow. A blinking gold cursor is on the last line.
 - Hover or keyboard focus on a row: dark highlight, 2px gold left bar, arrow shifts about 5px to the right, and a dim comment line slides open under the row with its proof text.
-- Proof comments come from `src/data/profile.js` (a `proof` field per skill): Java: "396 LeetCode problems solved in Java"; Spring Boot: "used in: Gatekeeper, Eventify"; REST APIs: "used in: Gatekeeper, Eventify"; MySQL: "used in: Gatekeeper, Eventify"; Flyway: "used in: Gatekeeper"; Spring Security (JWT): leave the proof empty for now (no comment shown).
+- Proof comments come from `src/data/profile.js` (a `proof` field per skill). Java proof is built from `src/data/contest.js` (`problemsSolved` rounded down to hundreds + `javaSolved`): "400+ LeetCode problems solved, 396 in Java"; Spring Boot: "used in: Gatekeeper, Eventify"; REST APIs: "used in: Gatekeeper, Eventify"; MySQL: "used in: Gatekeeper, Eventify"; Flyway: "used in: Gatekeeper"; Spring Security (JWT): leave the proof empty for now (no comment shown).
 - On touch screens, tapping a row toggles its comment. Rows are keyboard-focusable.
 - Reduced motion: no slide or pop, everything visible at once, comments still open on hover or tap.
 - No ticker in this window. Only list these six skills from `src/data/profile.js`.
