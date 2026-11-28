@@ -11,7 +11,7 @@ export const profile = {
   openToSDE: true,
   // Assembled at runtime to reduce scraping; not stored as a single plain email string.
   emailParts: ['shrutiprajapati104', 'gmail.com'],
-  resume: 'TODO: provide public/resume.pdf',
+  resume: '/resume.pdf',
   links: {
     linkedin: 'https://www.linkedin.com/in/shrutipjp/',
     github: 'https://github.com/Shruti2410-code',

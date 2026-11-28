@@ -27,7 +27,7 @@ const EXPLORER_ITEMS = [
   { id: 'projects', label: 'Projects' },
   { id: 'contests', label: 'Contests' },
   { id: 'contact', label: 'Contact' },
-  { id: 'resume', label: 'Resume.pdf', disabled: true, tooltip: 'Resume coming soon' },
+  { id: 'resume', label: 'Resume.pdf', href: '/resume.pdf', external: true },
 ];
 
 // Reuse Phase 1 auto-open mechanism. The shell mounts after intro, so About me opens once.

@@ -92,7 +92,7 @@ export default function ContactWindow() {
           Download resume ({profile.resume})
         </span>
       ) : (
-        <a className="contact-window__resume" href={profile.resume} download>
+        <a className="contact-window__resume" href={profile.resume} download="Shruti_Prajapati_Resume.pdf">
           Download resume
         </a>
       )}
