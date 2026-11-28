@@ -4,35 +4,18 @@ import profile from '../../data/profile';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
 const LINE_DELAY = 100;
-const FLASH_MS = 300;
+const AUTO_RUN_MS = 400;
 
-function buildOutputLines() {
-  return [
-    '> Running AboutMe.main()...',
-    `Name       : ${profile.name}`,
-    `Role       : ${profile.codeRole}`,
-    `Building   : ${profile.building}`,
-    `LeetCode   : ${contest.rating} rating | Top ${contest.topPercent}%`,
-    `Status     : ${profile.openToSDE ? 'Open to SDE roles' : 'Not looking for SDE roles'}`,
-    'Process finished with exit code 0',
-  ];
-}
-
-function buildJavaCode() {
-  return [
-    'public class AboutMe {',
-    `    String name = "${profile.name}";`,
-    `    String role = "${profile.codeRole}";`,
-    `    String building = "${profile.building}";`,
-    `    int leetCodeRating = ${contest.rating};`,
-    `    boolean openToSDE = ${profile.openToSDE};`,
-    '',
-    '    public static void main(String[] args) {',
-    '        new AboutMe().introduce();',
-    '    }',
-    '}',
-  ];
-}
+const FILE_NAME = 'AboutMe.java';
+const JAVA_BADGE = 'Java 21';
+const CONSOLE_TITLE = 'CONSOLE · JVM OUTPUT';
+const QUICK_INSPECT_LABEL = 'Quick inspect:';
+const BOOTING_TEXT = '> starting JVM...';
+const QUICK_COMMANDS = [
+  { label: '> open projects', tab: 'projects' },
+  { label: '> show skills', tab: 'skills' },
+  { label: '> view contests', tab: 'contests' },
+];
 
 const KEYWORDS = new Set([
   'public',
@@ -44,20 +27,52 @@ const KEYWORDS = new Set([
   'boolean',
   'true',
   'false',
+  'final',
 ]);
 
-const TYPES = new Set(['String']);
+const TYPES = new Set(['String', 'List', 'AboutMe']);
 
-function tokenClass(token) {
-  if (KEYWORDS.has(token)) return 'code-token--keyword';
-  if (TYPES.has(token)) return 'code-token--keyword';
-  if (/^-?\d+(?:\.\d+)?$/.test(token)) return 'code-token--number';
-  return null;
+function buildJavaCode() {
+  return [
+    '// AboutMe.java — Java 21',
+    'public class AboutMe {',
+    `    final String name = "${profile.name}";`,
+    `    String role = "${profile.codeRole}";`,
+    `    String building = "${profile.building}";`,
+    `    int leetCodeRating = ${contest.rating};`,
+    `    boolean openToSDE = ${profile.openToSDE};`,
+    '    List<String> focus = List.of("Java", "Spring Boot");',
+    '',
+    '    public static void main(String[] args) {',
+    '        new AboutMe().introduce(); // keep building',
+    '    }',
+    '}',
+  ];
+}
+
+function buildOutputLines() {
+  return [
+    { kind: 'jvm', text: '[JVM] executing AboutMe.main()' },
+    { kind: 'pair', key: 'Name', value: profile.name },
+    { kind: 'pair', key: 'Role', value: profile.codeRole },
+    { kind: 'pair', key: 'Building', value: profile.building },
+    {
+      kind: 'pair',
+      key: 'LeetCode',
+      value: `${contest.rating} rating | Top ${contest.topPercent}%`,
+    },
+    {
+      kind: 'pair',
+      key: 'Status',
+      value: profile.openToSDE ? 'Open to SDE roles' : 'Not looking for SDE roles',
+      tone: 'run',
+    },
+    { kind: 'done', text: 'Process finished with exit code 0' },
+  ];
 }
 
 function renderJavaLine(line, lineIndex) {
   const parts = [];
-  let i = 0;
   let key = 0;
 
   const push = (text, className) => {
@@ -74,8 +89,14 @@ function renderJavaLine(line, lineIndex) {
     );
   };
 
+  let i = 0;
   while (i < line.length) {
     const ch = line[i];
+
+    if (ch === '/' && line[i + 1] === '/') {
+      push(line.slice(i), 'code-token--comment');
+      break;
+    }
 
     if (ch === '"') {
       let j = i + 1;
@@ -90,7 +111,10 @@ function renderJavaLine(line, lineIndex) {
       let j = i + 1;
       while (j < line.length && /[A-Za-z_0-9]/.test(line[j])) j += 1;
       const word = line.slice(i, j);
-      push(word, tokenClass(word));
+      let className = null;
+      if (KEYWORDS.has(word)) className = 'code-token--keyword';
+      else if (TYPES.has(word)) className = 'code-token--type';
+      push(word, className);
       i = j;
       continue;
     }
@@ -98,8 +122,7 @@ function renderJavaLine(line, lineIndex) {
     if (/[0-9]/.test(ch)) {
       let j = i + 1;
       while (j < line.length && /[0-9.]/.test(line[j])) j += 1;
-      const num = line.slice(i, j);
-      push(num, tokenClass(num));
+      push(line.slice(i, j), 'code-token--number');
       i = j;
       continue;
     }
@@ -111,48 +134,31 @@ function renderJavaLine(line, lineIndex) {
   return parts;
 }
 
-export default function RunCodeBlock() {
+export default function RunCodeBlock({ onNavigate }) {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const isMobile = useMediaQuery('(max-width: 700px)');
-  const outputLines = useMemo(() => buildOutputLines(), []);
   const javaLines = useMemo(() => buildJavaCode(), []);
+  const outputLines = useMemo(() => buildOutputLines(), []);
   const [status, setStatus] = useState('idle'); // idle | running | done
   const [visibleCount, setVisibleCount] = useState(0);
-  const [flash, setFlash] = useState(false);
   const timers = useRef([]);
-  const outputRef = useRef(null);
+  const statusRef = useRef('idle');
+  const runRef = useRef(() => {});
 
   const clearTimers = useCallback(() => {
     for (const timer of timers.current) window.clearTimeout(timer);
     timers.current = [];
   }, []);
 
-  useEffect(() => () => clearTimers(), [clearTimers]);
-
   const run = useCallback(() => {
-    if (status === 'running') return;
+    if (statusRef.current === 'running') return;
     clearTimers();
-    setVisibleCount(0);
+    statusRef.current = 'running';
     setStatus('running');
-
-    if (!reducedMotion) {
-      setFlash(true);
-      timers.current.push(window.setTimeout(() => setFlash(false), FLASH_MS));
-    } else {
-      setFlash(false);
-    }
-
-    if (isMobile && outputRef.current) {
-      window.requestAnimationFrame(() => {
-        outputRef.current?.scrollIntoView({
-          behavior: reducedMotion ? 'auto' : 'smooth',
-          block: 'nearest',
-        });
-      });
-    }
+    setVisibleCount(0);
 
     if (reducedMotion) {
       setVisibleCount(outputLines.length);
+      statusRef.current = 'done';
       setStatus('done');
       return;
     }
@@ -162,12 +168,25 @@ export default function RunCodeBlock() {
         window.setTimeout(() => {
           setVisibleCount(index + 1);
           if (index === outputLines.length - 1) {
+            statusRef.current = 'done';
             setStatus('done');
           }
         }, LINE_DELAY * (index + 1)),
       );
     });
-  }, [clearTimers, isMobile, outputLines, reducedMotion, status]);
+  }, [clearTimers, outputLines, reducedMotion]);
+
+  useEffect(() => {
+    runRef.current = run;
+  }, [run]);
+
+  useEffect(() => {
+    const autoTimer = window.setTimeout(() => runRef.current(), AUTO_RUN_MS);
+    timers.current.push(autoTimer);
+    return () => window.clearTimeout(autoTimer);
+  }, []);
+
+  useEffect(() => () => clearTimers(), [clearTimers]);
 
   const buttonLabel =
     status === 'running'
@@ -176,13 +195,14 @@ export default function RunCodeBlock() {
         ? profile.home.runAgainLabel
         : profile.home.runLabel;
 
-  const showHint = status === 'idle' && visibleCount === 0;
-
   return (
     <div className="run-code">
       <div className="run-code__editor">
         <div className="run-code__header">
-          <span className="run-code__file">AboutMe.java</span>
+          <div className="run-code__file-group">
+            <span className="run-code__file">{FILE_NAME}</span>
+            <span className="run-code__badge">{JAVA_BADGE}</span>
+          </div>
           <button
             type="button"
             className={`run-code__run${status === 'idle' ? ' run-code__run--pulse' : ''}`}
@@ -210,27 +230,60 @@ export default function RunCodeBlock() {
         </pre>
       </div>
 
-      <div className={`run-code__output${flash ? ' run-code__output--flash' : ''}`} ref={outputRef}>
-        <p className="run-code__output-title">{profile.home.outputTitle}</p>
-        <div className="run-code__output-body">
-          <div className="run-code__output-spacer" aria-hidden="true">
-            {outputLines.map((line, index) => (
-              <p key={`spacer-${index}-${line}`} className="run-code__output-line">
-                {line}
-              </p>
+      <div className="run-code__output">
+        <div className="run-code__output-header">
+          <span className="run-code__output-title">{CONSOLE_TITLE}</span>
+          <button
+            type="button"
+            className="run-code__replay"
+            onClick={run}
+            disabled={status === 'running'}
+          >
+            {status === 'running' ? profile.home.runningLabel : profile.home.runAgainLabel}
+          </button>
+        </div>
+
+        <div className="run-code__output-body" aria-live="polite">
+          {visibleCount === 0 && (
+            <p className="run-code__output-placeholder">{BOOTING_TEXT}</p>
+          )}
+          {outputLines.slice(0, visibleCount).map((line, index) => (
+            <p
+              key={`${index}-${line.kind}`}
+              className={`run-code__output-line run-code__output-line--${line.kind}`}
+            >
+              {line.kind === 'pair' ? (
+                <>
+                  <span className="run-code__output-key">{line.key} :</span>
+                  <span
+                    className={`run-code__output-value${
+                      line.tone === 'run' ? ' run-code__output-value--run' : ''
+                    }`}
+                  >
+                    {line.value}
+                  </span>
+                </>
+              ) : (
+                <span>{line.text}</span>
+              )}
+            </p>
+          ))}
+        </div>
+
+        <div className="run-code__quick">
+          <span className="run-code__quick-label">{QUICK_INSPECT_LABEL}</span>
+          <div className="run-code__quick-chips">
+            {QUICK_COMMANDS.map((command) => (
+              <button
+                key={command.tab}
+                type="button"
+                className="run-code__chip"
+                onClick={() => onNavigate?.(command.tab)}
+              >
+                {command.label}
+              </button>
             ))}
           </div>
-          {showHint ? (
-            <p className="run-code__output-hint">{profile.home.outputHint}</p>
-          ) : (
-            <div className="run-code__output-live" aria-live="polite">
-              {outputLines.slice(0, visibleCount).map((line, index) => (
-                <p key={`live-${index}-${line}`} className="run-code__output-line run-code__output-line--visible">
-                  {line}
-                </p>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     </div>

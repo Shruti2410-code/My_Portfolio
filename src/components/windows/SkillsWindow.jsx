@@ -1,82 +1,87 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import profile from '../../data/profile';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
-export default function SkillsWindow() {
+const CATEGORIES = ['All', 'Core', 'Backend', 'Database'];
+
+function lineNumber(index) {
+  return String(index + 1).padStart(2, '0');
+}
+
+export default function SkillsWindow({ onNavigate }) {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const [entered, setEntered] = useState(reducedMotion);
-  const [toggled, setToggled] = useState({});
-  const [active, setActive] = useState({});
+  const [category, setCategory] = useState('All');
 
-  useEffect(() => {
-    if (reducedMotion) {
-      setEntered(true);
-      return undefined;
-    }
-    const timer = window.setTimeout(() => setEntered(true), 30);
-    return () => window.clearTimeout(timer);
-  }, [reducedMotion]);
-
-  const setRowActive = (index, value) => {
-    setActive((current) => ({ ...current, [index]: value }));
-  };
-
-  const toggleProof = (index) => {
-    setToggled((current) => ({ ...current, [index]: !current[index] }));
-  };
+  const skills = Array.isArray(profile.skills) ? profile.skills : [];
+  const visible = skills
+    .map((skill, index) => ({ skill, index }))
+    .filter(({ skill }) => category === 'All' || skill.category === category);
 
   return (
-    <div className={`skills-java${entered ? ' skills-java--entered' : ''}${reducedMotion ? ' skills-java--reduced' : ''}`}>
-      {profile.skills.map((skill, index) => {
-        const lineNumber = index + 1;
-        const hasProof = Boolean(skill.proof);
-        const isOpen = hasProof && Boolean(toggled[index] || active[index]);
-        return (
-          <div
-            key={`${skill.sentence}-${skill.value}`}
-            className={`skills-java__entry${isOpen ? ' skills-java__entry--open' : ''}`}
-            style={{ '--i': index }}
-            onMouseEnter={() => hasProof && setRowActive(index, true)}
-            onMouseLeave={() => hasProof && setRowActive(index, false)}
-          >
+    <div className="skills-view">
+      <div className="skills-view__header">
+        <div className="skills-view__file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 3h7l5 5v13H7z" />
+            <path d="M14 3v5h5" />
+            <path d="m10 13 2 2-2 2M15 17h2" />
+          </svg>
+          <span>Skills.java</span>
+        </div>
+        <div className="skills-view__filters" role="group" aria-label="Filter skills by category">
+          {CATEGORIES.map((item) => (
             <button
+              key={item}
               type="button"
-              className="skills-java__row skills-java__row--skill"
-              onClick={() => hasProof && toggleProof(index)}
-              onFocus={() => hasProof && setRowActive(index, true)}
-              onBlur={() => hasProof && setRowActive(index, false)}
-              aria-expanded={hasProof ? isOpen : undefined}
-              aria-controls={hasProof ? `skill-proof-${index}` : undefined}
+              className={`skills-view__filter${category === item ? ' skills-view__filter--active' : ''}`}
+              aria-pressed={category === item}
+              onClick={() => setCategory(item)}
             >
-              <span className="skills-java__ln">{lineNumber}</span>
-              <span className="skills-java__code">
-                <span className="skills-java__sentence">{skill.sentence}</span>
-                <span className="skills-java__arrow" aria-hidden="true">-&gt;</span>
-                <span className="skills-java__value">{skill.value}</span>
-              </span>
+              {item}
             </button>
-            {hasProof && (
-              <div
-                id={`skill-proof-${index}`}
-                className="skills-java__proof"
-                aria-hidden={!isOpen}
-              >
-                <span className="skills-java__ln" aria-hidden="true" />
-                <span className="skills-java__code skills-java__proof-code">// {skill.proof}</span>
-              </div>
-            )}
-          </div>
-        );
-      })}
-
-      <div className="skills-java__row skills-java__row--cursor" style={{ '--i': profile.skills.length }}>
-        <span className="skills-java__ln">{profile.skills.length + 1}</span>
-        <span className="skills-java__code">
-          <span className="skills-java__cursor" aria-hidden="true">
-            |
-          </span>
-        </span>
+          ))}
+        </div>
       </div>
+
+      <div
+        className={`skills-view__editor${reducedMotion ? '' : ' skills-view__editor--animated'}`}
+      >
+        {visible.length === 0 && <p className="skills-view__empty">// no skills in this category</p>}
+
+        {visible.map(({ skill, index }, rowIndex) => (
+          <div
+            key={`${skill.value}-${index}`}
+            className="skills-view__entry"
+            style={{ '--i': rowIndex }}
+            tabIndex={0}
+            aria-label={`${skill.sentence} ${skill.value}. ${skill.proof}`}
+          >
+            <div className="skills-view__row">
+              <span className="skills-view__ln" aria-hidden="true">{lineNumber(index)}</span>
+              <span className="skills-view__code">
+                <span className="skills-view__sentence">{skill.sentence}</span>
+                <span className="skills-view__arrow" aria-hidden="true">-&gt;</span>
+                <span className="skills-view__value">[{skill.value}]</span>
+              </span>
+            </div>
+            <div className="skills-view__proof">
+              <span className="skills-view__ln" aria-hidden="true" />
+              <span className="skills-view__code skills-view__proof-code">// {skill.proof}</span>
+            </div>
+          </div>
+        ))}
+
+        <div className="skills-view__row skills-view__row--cursor">
+          <span className="skills-view__ln" aria-hidden="true">{lineNumber(skills.length)}</span>
+          <span className="skills-view__code">
+            <span className="skills-view__cursor" aria-hidden="true">|</span>
+          </span>
+        </div>
+      </div>
+
+      <p className="skills-view__footer">
+        // {visible.length} of {skills.length} skills · proofs visible
+      </p>
     </div>
   );
 }
