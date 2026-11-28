@@ -2,38 +2,37 @@
 
 .skills-java {
   font-family: var(--font-mono);
-  font-size: clamp(17px, 1.9vw, 24px);
+  font-size: clamp(14px, 0.9vw + 8px, 17px);
   line-height: 1.4;
 }
 
 .skills-java__row,
 .skills-java__proof {
   display: grid;
-  grid-template-columns: 2.4em minmax(0, 1fr);
+  grid-template-columns: 2.6em minmax(0, 1fr);
   align-items: center;
-  min-height: 56px;
+}
+
+.skills-java__row {
+  min-height: 40px;
 }
 
 .skills-java__ln {
   color: var(--text-dim);
   text-align: right;
-  padding: 0 0.75em 0 0;
+  padding: 0 0.8em 0 0;
   user-select: none;
-  line-height: 1.4;
+  line-height: 40px;
 }
 
 .skills-java__code {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  padding: 10px 12px;
   min-width: 0;
-  min-height: 56px;
+  min-height: 40px;
+  padding: 0 10px;
   line-height: 1.4;
-}
-
-.skills-java__code--comment {
-  color: var(--text-dim);
 }
 
 .skills-java__entry {
@@ -66,7 +65,7 @@
 .skills-java__arrow {
   display: inline-block;
   color: var(--text-dim);
-  margin: 0 14px;
+  margin: 0 12px;
   transition: transform 180ms ease;
 }
 
@@ -82,7 +81,7 @@
   color: var(--accent);
   background: rgba(229, 192, 123, 0.08);
   border: 1px solid rgba(229, 192, 123, 0.25);
-  padding: 0.15em 0.6em;
+  padding: 0.1em 0.55em;
   border-radius: 999px;
   line-height: 1.3;
 }
@@ -138,23 +137,45 @@
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: max-height 220ms ease, opacity 220ms ease;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transition: max-height 250ms ease, opacity 250ms ease;
 }
 
 .skills-java__proof .skills-java__ln,
 .skills-java__proof .skills-java__code {
   min-height: 0;
+  height: 0;
+  margin: 0;
   padding-top: 0;
-  padding-bottom: 10px;
+  padding-bottom: 0;
+  border: 0;
+  line-height: 0;
+  overflow: hidden;
 }
 
 .skills-java__entry--open .skills-java__proof {
-  max-height: 72px;
+  max-height: 24px;
   opacity: 1;
 }
 
+.skills-java__entry--open .skills-java__proof .skills-java__ln,
+.skills-java__entry--open .skills-java__proof .skills-java__code {
+  height: 24px;
+  min-height: 24px;
+  line-height: 24px;
+  padding-bottom: 0;
+}
+
+.skills-java__proof-code {
+  color: var(--text-dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
 .skills-java__row--cursor .skills-java__code {
-  min-height: 56px;
+  min-height: 40px;
 }
 
 .skills-java__cursor {
@@ -165,12 +186,16 @@
 
 @media (max-width: 700px) {
   .skills-java {
-    font-size: clamp(16px, 4.4vw, 20px);
+    font-size: clamp(14px, 3.8vw, 16px);
   }
 
   .skills-java__row,
   .skills-java__proof {
-    grid-template-columns: 2em minmax(0, 1fr);
+    grid-template-columns: 2.2em minmax(0, 1fr);
+  }
+
+  .skills-java__proof-code {
+    white-space: normal;
   }
 }
 
