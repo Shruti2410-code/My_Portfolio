@@ -5,14 +5,15 @@ import RunCodeBlock from './components/home/RunCodeBlock';
 import Explorer from './components/shell/Explorer';
 import Taskbar from './components/shell/Taskbar';
 import WindowFrame from './components/shell/WindowFrame';
+import SkillsWindow from './components/windows/SkillsWindow';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { useWindowManager } from './hooks/useWindowManager';
 
 const WINDOW_DEFS = [
   { id: 'about', title: 'About me', icon: 'user', width: 1000, height: 580 },
-  { id: 'skills', title: 'Skills.java', icon: 'bolt', body: 'Skills window - coming in Phase 3', width: 640, height: 420 },
-  { id: 'projects', title: 'Projects', icon: 'folder', body: 'Projects window - coming in Phase 3', width: 640, height: 420 },
-  { id: 'contests', title: 'Contests.exe', icon: 'trophy', body: 'Contests window - coming in Phase 3', width: 640, height: 420 },
+  { id: 'skills', title: 'Skills.java', icon: 'bolt', width: 640, height: 420 },
+  { id: 'projects', title: 'Projects', icon: 'folder', body: 'Projects window - coming in Phase 3', width: 760, height: 540 },
+  { id: 'contests', title: 'Contests.exe', icon: 'trophy', body: 'Contests window - coming in Phase 3', width: 760, height: 540 },
   { id: 'contact', title: 'Contact.java', icon: 'mail', body: 'Contact window - coming in Phase 3', width: 640, height: 420 },
 ];
 
@@ -37,6 +38,7 @@ function windowContent(id) {
       </>
     );
   }
+  if (id === 'skills') return <SkillsWindow />;
   return null;
 }
 

@@ -5,6 +5,7 @@ import '@fontsource/jetbrains-mono/latin-700.css';
 import './styles/theme.css';
 import './styles/shell.css';
 import './styles/home.css';
+import './styles/phase3.css';
 import './styles/animations.css';
 import App from './App.jsx';
 

@@ -1,0 +1,36 @@
+/* ---------- Skills window ---------- */
+
+.skills-window__comment {
+  margin: 0 0 14px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.skills-window__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-window__item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.skills-window__item:last-child {
+  border-bottom: 0;
+}
+
+.skills-window__sentence {
+  color: var(--text);
+}
+
+.skills-window__arrow {
+  color: var(--text-dim);
+}
+
+.skills-window__value {
+  color: var(--accent);
+}
