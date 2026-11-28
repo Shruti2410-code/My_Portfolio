@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import BootIntro, { hasSeenIntro } from './components/boot/BootIntro';
+import ProfileGlow from './components/home/ProfileGlow';
+import RunCodeBlock from './components/home/RunCodeBlock';
 import Explorer from './components/shell/Explorer';
 import Taskbar from './components/shell/Taskbar';
 import WindowFrame from './components/shell/WindowFrame';
@@ -7,7 +9,7 @@ import { useMediaQuery } from './hooks/useMediaQuery';
 import { useWindowManager } from './hooks/useWindowManager';
 
 const WINDOW_DEFS = [
-  { id: 'about', title: 'About me', icon: 'user', body: 'About me window - coming in Phase 2', width: 760, height: 520 },
+  { id: 'about', title: 'About me', icon: 'user', width: 760, height: 520 },
   { id: 'skills', title: 'Skills.java', icon: 'bolt', body: 'Skills window - coming in Phase 3', width: 640, height: 420 },
   { id: 'projects', title: 'Projects', icon: 'folder', body: 'Projects window - coming in Phase 3', width: 640, height: 420 },
   { id: 'contests', title: 'Contests.exe', icon: 'trophy', body: 'Contests window - coming in Phase 3', width: 640, height: 420 },
@@ -25,6 +27,18 @@ const EXPLORER_ITEMS = [
 
 // Reuse Phase 1 auto-open mechanism. The shell mounts after intro, so About me opens once.
 const INITIALLY_OPEN = ['about'];
+
+function windowContent(id) {
+  if (id === 'about') {
+    return (
+      <>
+        <ProfileGlow />
+        <RunCodeBlock />
+      </>
+    );
+  }
+  return null;
+}
 
 export default function App() {
   const [introDone, setIntroDone] = useState(() => hasSeenIntro());
@@ -65,7 +79,9 @@ export default function App() {
             onMaximize={maximizeWindow}
             onClose={closeWindow}
             onMove={moveWindow}
-          />
+          >
+            {windowContent(def.id)}
+          </WindowFrame>
         ))}
       </main>
       <Taskbar defs={WINDOW_DEFS} windows={windows} activeId={activeId} onSelect={openWindow} />
