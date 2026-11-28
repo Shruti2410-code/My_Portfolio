@@ -1,69 +1,98 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import BootIntro, { hasSeenIntro } from './components/boot/BootIntro';
 import ProfileGlow from './components/home/ProfileGlow';
 import RunCodeBlock from './components/home/RunCodeBlock';
 import Explorer from './components/shell/Explorer';
+import TopBar from './components/shell/TopBar';
+import EditorTabs from './components/shell/EditorTabs';
 import Taskbar from './components/shell/Taskbar';
-import WindowFrame from './components/shell/WindowFrame';
+import CommandPalette from './components/shell/CommandPalette';
 import ContactWindow from './components/windows/ContactWindow';
 import ContestsWindow from './components/windows/ContestsWindow';
 import NotFound from './components/windows/NotFound';
 import ProjectsWindow from './components/windows/ProjectsWindow';
 import SkillsWindow from './components/windows/SkillsWindow';
-import { useMediaQuery } from './hooks/useMediaQuery';
-import { useWindowManager } from './hooks/useWindowManager';
+import { useWorkspaceTabs } from './hooks/useWorkspaceTabs';
 
-const WINDOW_DEFS = [
-  { id: 'about', title: 'About me', icon: 'user', width: 1000, height: 580 },
-  { id: 'skills', title: 'Skills.java', icon: 'bolt', width: 640, height: 420 },
-  { id: 'projects', title: 'Projects', icon: 'folder', width: 760, height: 540 },
-  { id: 'contests', title: 'Contests.exe', icon: 'trophy', width: 760, height: 540 },
-  { id: 'contact', title: 'Contact.java', icon: 'mail', width: 640, height: 420 },
-];
+const isNotFound = !['/', '/index.html'].includes(window.location.pathname);
 
-const EXPLORER_ITEMS = [
-  { id: 'about', label: 'About me' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contests', label: 'Contests' },
-  { id: 'contact', label: 'Contact' },
-  { id: 'resume', label: 'Resume.pdf', href: '/resume.pdf', external: true },
-];
+function EmptyWorkspace({ onOpen, onSearch }) {
+  return (
+    <div className="workspace-empty">
+      <span className="workspace-empty__watermark" aria-hidden="true">S</span>
+      <h2 className="workspace-empty__title">No file open</h2>
+      <p className="workspace-empty__hint">Pick a file from the Explorer to start exploring.</p>
+      <div className="workspace-empty__actions">
+        <button type="button" className="workspace-empty__action" onClick={() => onOpen('about')}>
+          Open AboutMe.java
+        </button>
+        <button type="button" className="workspace-empty__action" onClick={() => onOpen('projects')}>
+          Browse Projects.md
+        </button>
+        <button type="button" className="workspace-empty__action" onClick={onSearch}>
+          Press Ctrl+K to search
+        </button>
+      </div>
+    </div>
+  );
+}
 
-// Reuse Phase 1 auto-open mechanism. The shell mounts after intro, so About me opens once.
-const INITIALLY_OPEN = ['about'];
-
-function windowContent(id) {
-  if (id === 'about') {
-    return (
-      <>
-        <ProfileGlow />
-        <RunCodeBlock />
-      </>
-    );
+function activeView(id, onNavigate) {
+  switch (id) {
+    case 'about':
+      return (
+        <>
+          <ProfileGlow onNavigate={onNavigate} />
+          <RunCodeBlock onNavigate={onNavigate} />
+        </>
+      );
+    case 'projects':
+      return <ProjectsWindow onNavigate={onNavigate} />;
+    case 'skills':
+      return <SkillsWindow onNavigate={onNavigate} />;
+    case 'contests':
+      return <ContestsWindow onNavigate={onNavigate} />;
+    case 'contact':
+      return <ContactWindow onNavigate={onNavigate} />;
+    default:
+      return null;
   }
-  if (id === 'skills') return <SkillsWindow />;
-  if (id === 'projects') return <ProjectsWindow />;
-  if (id === 'contests') return <ContestsWindow />;
-  if (id === 'contact') return <ContactWindow />;
-  return null;
 }
 
 export default function App() {
   const [introDone, setIntroDone] = useState(() => hasSeenIntro());
-  const isNotFound = !['/', '/index.html'].includes(window.location.pathname);
-  const {
-    windows,
-    activeId,
-    openWindow,
-    focusWindow,
-    minimizeWindow,
-    maximizeWindow,
-    closeWindow,
-    moveWindow,
-  } = useWindowManager(WINDOW_DEFS, isNotFound ? [] : INITIALLY_OPEN);
-  const isMobile = useMediaQuery('(max-width: 700px)');
-  const openDefs = WINDOW_DEFS.filter((def) => windows[def.id]?.open);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { tabs, openIds, activeId, openTab, closeTab, selectTab } = useWorkspaceTabs(
+    ['about', 'projects'],
+    'about',
+  );
+
+  // Ctrl+K / Cmd+K opens the quick-jump palette; Escape also closes the mobile drawer.
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+      } else if (event.key === 'Escape') {
+        setPaletteOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleNavigate = useCallback(
+    (id) => {
+      selectTab(id);
+      setMobileMenuOpen(false);
+      setPaletteOpen(false);
+    },
+    [selectTab],
+  );
+
+  const activeTab = useMemo(() => tabs.find((tab) => tab.id === activeId) ?? null, [tabs, activeId]);
 
   if (!isNotFound && !introDone) {
     return <BootIntro onComplete={() => setIntroDone(true)} />;
@@ -71,31 +100,46 @@ export default function App() {
 
   return (
     <div className="shell">
-      <div className="activity-strip" aria-hidden="true">
-        <span className="activity-strip__mark">S</span>
-      </div>
-      <Explorer items={EXPLORER_ITEMS} activeId={activeId} onOpen={openWindow} />
-      <main className="desktop">
-        {!isNotFound && openDefs.length === 0 && <p className="desktop__hint">Open a file from the explorer</p>}
-        {openDefs.map((def) => (
-          <WindowFrame
-            key={def.id}
-            def={def}
-            win={windows[def.id]}
-            isActive={activeId === def.id}
-            isMobile={isMobile}
-            onFocus={focusWindow}
-            onMinimize={minimizeWindow}
-            onMaximize={maximizeWindow}
-            onClose={closeWindow}
-            onMove={moveWindow}
-          >
-            {windowContent(def.id)}
-          </WindowFrame>
-        ))}
-        {isNotFound && <NotFound />}
+      <TopBar
+        onMenuToggle={() => setMobileMenuOpen((open) => !open)}
+        mobileOpen={mobileMenuOpen}
+        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenTab={handleNavigate}
+        activeTab={activeTab}
+      />
+      <Explorer
+        tabs={tabs}
+        activeId={activeId}
+        openIds={openIds}
+        onSelect={handleNavigate}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+      />
+      <main className="workspace">
+        <EditorTabs
+          tabs={tabs}
+          openIds={openIds}
+          activeId={activeId}
+          onSelect={handleNavigate}
+          onClose={closeTab}
+        />
+        <div className="editor-canvas">
+          {isNotFound ? (
+            <NotFound />
+          ) : activeId ? (
+            activeView(activeId, handleNavigate)
+          ) : (
+            <EmptyWorkspace onOpen={openTab} onSearch={() => setPaletteOpen(true)} />
+          )}
+        </div>
       </main>
-      <Taskbar defs={WINDOW_DEFS} windows={windows} activeId={activeId} onSelect={openWindow} />
+      <Taskbar activeTab={activeTab} onOpenTab={handleNavigate} />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        tabs={tabs}
+        onSelect={handleNavigate}
+      />
     </div>
   );
 }
