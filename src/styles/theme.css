@@ -1,35 +1,66 @@
-/* Design tokens from PROJECT_SPEC.md section 4. */
 :root {
-  --bg-page: #0d0e12;
-  --bg-window: #1e1f26;
-  --bg-panel: #191a20;
-  --bg-titlebar: #16171c;
-  --bg-taskbar: #101114;
-  --border: #333640;
-  --border-strong: #4b5060;
-  --text: #c9d1d9;
-  --text-muted: #8b93a1;
-  --text-dim: #949ca9;
-  --white: #ffffff;
-  --accent: #e5c07b;
-  --keyword: #c678dd;
-  --string: #98c379;
-  --number: #d19a66;
-  --danger: #f06a63;
-  --danger-bg: #c42b1c;
-  --run: #2cbb5d;
-  --paper-bg: #f3e7c9;
-  --paper-border: #d8c79f;
-  --paper-ink: #1e1f26;
-  --paper-accent: #5c4208;
+  /* Core Surfaces — distinct elevation ladder (never muddy/identical) */
+  --bg-page: #090b10;          /* Deepest obsidian canvas */
+  --bg-sidebar: #0e121b;       /* Explorer sidebar & top bar */
+  --bg-editor: #121723;        /* Main editor workspace background */
+  --bg-surface: #171e2e;       /* Cards, panels, code editor */
+  --bg-surface-hover: #1e273b; /* Interactive hover surface */
+  --bg-terminal: #0b0e15;      /* Terminal / run output background */
+  --bg-titlebar: #0c1018;      /* Top command bar & tab strip */
+  --bg-statusbar: #0c1018;     /* Bottom IDE status bar */
 
-  /* Self-hosted JetBrains Mono, system sans-serif stack. */
+  /* Borders */
+  --border: #222b3e;
+  --border-strong: #33415c;
+  --border-accent: rgba(245, 185, 66, 0.45);
+
+  /* Text Hierarchy — strictly ordered from brightest to dimmest */
+  --white: #f8fafc;            /* Headings, active items, hero numbers */
+  --text: #cbd5e1;             /* Primary readable body text */
+  --text-muted: #94a3b8;       /* Secondary labels, descriptions */
+  --text-dim: #64748b;         /* Line numbers, comments, hints (ALWAYS dimmer than muted) */
+
+  /* Vibrant IDE Accents (Java Gold + Spring Emerald + Sky Blue) */
+  --accent: #f5b942;           /* Crisp warm IDE gold */
+  --accent-soft: rgba(245, 185, 66, 0.12);
+  --accent-glow: rgba(245, 185, 66, 0.28);
+  --run: #22c55e;              /* Spring Boot emerald green */
+  --run-soft: rgba(34, 197, 94, 0.14);
+  --info: #38bdf8;             /* Crisp sky blue for secondary highlights & links */
+  --info-soft: rgba(56, 189, 248, 0.12);
+
+  /* Code Syntax Tokens */
+  --keyword: #c084fc;          /* Vibrant violet */
+  --type: #38bdf8;             /* Sky blue for classes/types */
+  --string: #4ade80;           /* Bright emerald string */
+  --number: #fb923c;           /* Crisp orange number */
+  --danger: #f87171;           /* Coral red */
+  --danger-bg: #dc2626;
+
+  /* Envelope & Letter Stationery Tokens (Dark-mode harmonious warm parchment) */
+  --env-body: #1a2234;
+  --env-flap: #232d45;
+  --paper-bg: #f6efe0;
+  --paper-border: #d9c8a3;
+  --paper-ink: #171c28;
+  --paper-muted: #4b5563;
+  --paper-accent: #8a5a08;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-  /* Shell layout. Keep in sync with LAYOUT in useWindowManager.js. */
-  --titlebar-h: 32px;
-  --taskbar-h: 40px;
-  --activity-w: 48px;
-  --explorer-w: 180px;
+  /* IDE Shell Dimensions */
+  --topbar-h: 40px;
+  --tabs-h: 38px;
+  --statusbar-h: 28px;
+  --sidebar-w: 236px;
 }
