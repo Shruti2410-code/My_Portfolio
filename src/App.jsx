@@ -9,7 +9,7 @@ import { useMediaQuery } from './hooks/useMediaQuery';
 import { useWindowManager } from './hooks/useWindowManager';
 
 const WINDOW_DEFS = [
-  { id: 'about', title: 'About me', icon: 'user', width: 760, height: 520 },
+  { id: 'about', title: 'About me', icon: 'user', width: 1000, height: 580 },
   { id: 'skills', title: 'Skills.java', icon: 'bolt', body: 'Skills window - coming in Phase 3', width: 640, height: 420 },
   { id: 'projects', title: 'Projects', icon: 'folder', body: 'Projects window - coming in Phase 3', width: 640, height: 420 },
   { id: 'contests', title: 'Contests.exe', icon: 'trophy', body: 'Contests window - coming in Phase 3', width: 640, height: 420 },

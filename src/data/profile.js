@@ -1,8 +1,9 @@
 // Personal content for the portfolio. Values marked TODO are visible placeholders
 // until Shruti supplies the real content (PROJECT_SPEC.md section 12).
 export const profile = {
-  name: 'Shruti',
+  name: 'Shruti Prajapati',
   role: 'Java Backend Developer',
+  roles: ['Java Backend Developer', 'Spring Boot Developer', 'Competitive Programmer'],
   codeRole: 'Java & Spring Boot Developer',
   building: 'API Gateway',
   openToSDE: true,
@@ -40,6 +41,7 @@ export const profile = {
     runningLabel: 'Running...',
     runAgainLabel: 'Run again',
     outputTitle: 'RUN OUTPUT',
+    outputHint: 'Press Run to execute AboutMe.main()',
   },
 };
 

@@ -3,7 +3,8 @@ import contest from '../../data/contest';
 import profile from '../../data/profile';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
-const LINE_DELAY = 500;
+const LINE_DELAY = 100;
+const FLASH_MS = 300;
 
 function buildOutputLines() {
   return [
@@ -25,16 +26,6 @@ function buildJavaCode() {
     `    String building = "${profile.building}";`,
     `    int leetCodeRating = ${contest.rating};`,
     `    boolean openToSDE = ${profile.openToSDE};`,
-    '',
-    '    void introduce() {',
-    '        System.out.println("Name       : " + name);',
-    '        System.out.println("Role       : " + role);',
-    '        System.out.println("Building   : " + building);',
-    '        System.out.println("LeetCode   : " + leetCodeRating + " rating | Top ' +
-      contest.topPercent +
-      '%");',
-    '        System.out.println("Status     : " + (openToSDE ? "Open to SDE roles" : "Not looking"));',
-    '    }',
     '',
     '    public static void main(String[] args) {',
     '        new AboutMe().introduce();',
@@ -122,11 +113,14 @@ function renderJavaLine(line, lineIndex) {
 
 export default function RunCodeBlock() {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const isMobile = useMediaQuery('(max-width: 700px)');
   const outputLines = useMemo(() => buildOutputLines(), []);
   const javaLines = useMemo(() => buildJavaCode(), []);
   const [status, setStatus] = useState('idle'); // idle | running | done
   const [visibleCount, setVisibleCount] = useState(0);
+  const [flash, setFlash] = useState(false);
   const timers = useRef([]);
+  const outputRef = useRef(null);
 
   const clearTimers = useCallback(() => {
     for (const timer of timers.current) window.clearTimeout(timer);
@@ -140,6 +134,22 @@ export default function RunCodeBlock() {
     clearTimers();
     setVisibleCount(0);
     setStatus('running');
+
+    if (!reducedMotion) {
+      setFlash(true);
+      timers.current.push(window.setTimeout(() => setFlash(false), FLASH_MS));
+    } else {
+      setFlash(false);
+    }
+
+    if (isMobile && outputRef.current) {
+      window.requestAnimationFrame(() => {
+        outputRef.current?.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'nearest',
+        });
+      });
+    }
 
     if (reducedMotion) {
       setVisibleCount(outputLines.length);
@@ -157,7 +167,7 @@ export default function RunCodeBlock() {
         }, LINE_DELAY * (index + 1)),
       );
     });
-  }, [clearTimers, outputLines, reducedMotion, status]);
+  }, [clearTimers, isMobile, outputLines, reducedMotion, status]);
 
   const buttonLabel =
     status === 'running'
@@ -165,6 +175,8 @@ export default function RunCodeBlock() {
       : status === 'done'
         ? profile.home.runAgainLabel
         : profile.home.runLabel;
+
+  const showHint = status === 'idle' && visibleCount === 0;
 
   return (
     <div className="run-code">
@@ -198,7 +210,7 @@ export default function RunCodeBlock() {
         </pre>
       </div>
 
-      <div className="run-code__output">
+      <div className={`run-code__output${flash ? ' run-code__output--flash' : ''}`} ref={outputRef}>
         <p className="run-code__output-title">{profile.home.outputTitle}</p>
         <div className="run-code__output-body">
           <div className="run-code__output-spacer" aria-hidden="true">
@@ -208,13 +220,17 @@ export default function RunCodeBlock() {
               </p>
             ))}
           </div>
-          <div className="run-code__output-live" aria-live="polite">
-            {outputLines.slice(0, visibleCount).map((line, index) => (
-              <p key={`live-${index}-${line}`} className="run-code__output-line run-code__output-line--visible">
-                {line}
-              </p>
-            ))}
-          </div>
+          {showHint ? (
+            <p className="run-code__output-hint">{profile.home.outputHint}</p>
+          ) : (
+            <div className="run-code__output-live" aria-live="polite">
+              {outputLines.slice(0, visibleCount).map((line, index) => (
+                <p key={`live-${index}-${line}`} className="run-code__output-line run-code__output-line--visible">
+                  {line}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

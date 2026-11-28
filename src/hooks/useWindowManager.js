@@ -32,9 +32,11 @@ function desktopArea() {
 
 function clampSize(width, height) {
   const area = desktopArea();
+  const maxWidth = Math.max(0, Math.min(area.width - 16, Math.floor(area.width * 0.9)));
+  const maxHeight = Math.max(0, Math.min(area.height - 16, Math.floor(area.height * 0.85)));
   return {
-    width: Math.min(width, Math.max(0, area.width - 16)),
-    height: Math.min(height, Math.max(0, area.height - 16)),
+    width: Math.min(width, maxWidth),
+    height: Math.min(height, maxHeight),
   };
 }
 

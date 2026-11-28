@@ -100,13 +100,17 @@ Total length about 3.5 seconds. Always show a **Skip intro** button in the top-r
 
 ### 7.1 Home (About me)
 
-- **Profile photo:** circle, about 130px, 2px gold border, with a soft pulsing gold glow (about 2.4s loop). Photo file: `public/profile.jpg` (TODO: I will provide).
-- Beside or under it: `Shruti` (large heading) and `Java Backend Developer` in gold.
-- **AboutMe.java code block**, styled like an editor, with a green **Run** button in its header. The Run button pulses gently until it is clicked.
+- **Window:** default size 1000x580 on desktop, always clamped to the desktop area (at most about 90% width and 85% height). If the window is smaller, the window body scrolls.
+- **Header row:** profile photo on the left, name and animated role on the right.
+  - **Profile photo:** circle, about 130px, 2px gold border, with a soft pulsing gold glow (about 2.4s loop). Photo file: `public/profile.jpg` (TODO: I will provide).
+  - **Name:** `Shruti Prajapati` (large heading).
+  - **Animated role line:** under the name, a typewriter loop that types a role, holds about 1.4s, erases it, then types the next, repeating forever. Roles come from `src/data/profile.js`: `Java Backend Developer`, `Spring Boot Developer`, `Competitive Programmer`. Type about 70ms per character, erase about 40ms per character, with a blinking gold cursor. Start only after the intro has finished. Clean up timers on unmount. Reduced motion: show the first role as static text. Screen readers read one static label (`Java Backend Developer`) and the animated text is `aria-hidden`.
+- **Two columns below the header:** code on the left, Run output on the right, like an IDE run pane. Both panels reserve their height so nothing jumps. The content should fit without scrolling at the default size.
+- **AboutMe.java code block**, styled like an editor, with a green **Run** button in its header. The Run button pulses gently until it is clicked. The code shows only the fields and `main` (the `introduce()` method body is not displayed):
 
 ```java
 public class AboutMe {
-    String name = "Shruti";
+    String name = "Shruti Prajapati";
     String role = "Java & Spring Boot Developer";
     String building = "API Gateway";
     int leetCodeRating = 1735;
@@ -118,16 +122,17 @@ public class AboutMe {
 }
 ```
 
-- The code must make sense. Show an `introduce()` method too, or keep `main` printing the fields.
-- When Run is clicked, a "RUN OUTPUT" panel types lines one by one (500ms apart). The button changes to `Running...` and then `Run again`:
+- Values still come from `src/data/`.
+- **Run behaviour:** clicking Run makes the output panel flash (a brief gold border/glow, about 300ms), then the lines appear quickly, about 100ms apart. Keep the `Running...` and `Run again` states and timer cleanup. Before the first run, the output panel shows a dim hint: `Press Run to execute AboutMe.main()`. Reduced motion: no flash, output appears at once.
+- **Run output** still prints the five fields plus the final exit-code line:
   - `> Running AboutMe.main()...`
-  - `Name       : Shruti`
+  - `Name       : Shruti Prajapati`
   - `Role       : Java & Spring Boot Developer`
   - `Building   : API Gateway`
   - `LeetCode   : 1735 rating | Top 11.84%`
   - `Status     : Open to SDE roles`
   - `Process finished with exit code 0`
-- Numbers come from `src/data/`, never typed in the component.
+- **700px and below:** stacked layout (photo, code, then output). When Run is clicked, smoothly scroll the output into view.
 
 ### 7.2 Skills (`Skills.java`)
 
