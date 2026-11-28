@@ -50,13 +50,14 @@ A unique portfolio website for Shruti, a Java and Spring Boot backend developer 
 | `--border-strong` | `#4b5060` | Buttons, chips |
 | `--text` | `#c9d1d9` | Main text |
 | `--text-muted` | `#8b93a1` | Secondary text |
-| `--text-dim` | `#6b7280` | Comments, captions |
+| `--text-dim` | `#949ca9` | Comments, captions |
 | `--white` | `#ffffff` | Headings |
 | `--accent` | `#e5c07b` | Gold: main accent, matches LinkedIn banner |
 | `--keyword` | `#c678dd` | Code keywords |
 | `--string` | `#98c379` | Code strings, success, BUILD SUCCESS |
 | `--number` | `#d19a66` | Code numbers |
-| `--danger` | `#c42b1c` | Window close button, LIVE BUILD label |
+| `--danger` | `#f06a63` | LIVE BUILD label, error text |
+| `--danger-bg` | `#c42b1c` | Window close hover background |
 | `--run` | `#2cbb5d` | Run button |
 
 Fonts: JetBrains Mono (code, labels, windows) and a clean sans-serif (large headings, plain-English text). Self-host or use a font service only after asking me.

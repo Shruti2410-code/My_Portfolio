@@ -25,6 +25,12 @@ button {
 
 :focus-visible {
   outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.window__control:focus-visible,
+.taskbar__button:focus-visible,
+.explorer__item:focus-visible {
   outline-offset: -2px;
 }
 
@@ -214,8 +220,9 @@ button {
   color: var(--white);
 }
 
-.window__control--close:hover {
-  background: var(--danger);
+.window__control--close:hover,
+.window__control--close:focus-visible {
+  background: var(--danger-bg);
   color: var(--white);
 }
 

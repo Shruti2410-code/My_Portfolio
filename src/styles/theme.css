@@ -9,13 +9,14 @@
   --border-strong: #4b5060;
   --text: #c9d1d9;
   --text-muted: #8b93a1;
-  --text-dim: #6b7280;
+  --text-dim: #949ca9;
   --white: #ffffff;
   --accent: #e5c07b;
   --keyword: #c678dd;
   --string: #98c379;
   --number: #d19a66;
-  --danger: #c42b1c;
+  --danger: #f06a63;
+  --danger-bg: #c42b1c;
   --run: #2cbb5d;
 
   /* Self-hosted JetBrains Mono, system sans-serif stack. */
