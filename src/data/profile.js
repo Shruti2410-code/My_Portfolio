@@ -21,6 +21,26 @@ export const profile = {
     { sentence: 'I store data in', value: 'MySQL' },
     { sentence: 'I organize databases with', value: 'Flyway' },
   ],
+  boot: {
+    header: "building Shruti's world...",
+    caption: 'Learn. Backtrack. Optimize. Repeat.',
+    lines: [
+      { text: "> Backtracking from yesterday's bugs...", tag: 'fixed' },
+      { text: '> Optimizing O(n²) into O(n log n)...', tag: 'faster' },
+      { text: '> Waking up the API Gateway...', tag: 'online' },
+      { text: '> Loading contest rating {rating}...', tag: 'still climbing', usesRating: true },
+    ],
+    buildSuccess: '[INFO] BUILD SUCCESS',
+    hello: 'Hello, World.',
+    imShruti: "I'm Shruti :)",
+    skip: 'Skip intro',
+  },
+  home: {
+    runLabel: 'Run',
+    runningLabel: 'Running...',
+    runAgainLabel: 'Run again',
+    outputTitle: 'RUN OUTPUT',
+  },
 };
 
 export default profile;

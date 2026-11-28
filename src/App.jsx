@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import BootIntro, { hasSeenIntro } from './components/boot/BootIntro';
 import Explorer from './components/shell/Explorer';
 import Taskbar from './components/shell/Taskbar';
 import WindowFrame from './components/shell/WindowFrame';
@@ -21,10 +23,11 @@ const EXPLORER_ITEMS = [
   { id: 'resume', label: 'Resume.pdf', disabled: true, tooltip: 'Resume coming soon' },
 ];
 
-// Windows opened on first load. Later phases will open these after the boot intro.
+// Reuse Phase 1 auto-open mechanism. The shell mounts after intro, so About me opens once.
 const INITIALLY_OPEN = ['about'];
 
 export default function App() {
+  const [introDone, setIntroDone] = useState(() => hasSeenIntro());
   const {
     windows,
     activeId,
@@ -37,6 +40,10 @@ export default function App() {
   } = useWindowManager(WINDOW_DEFS, INITIALLY_OPEN);
   const isMobile = useMediaQuery('(max-width: 700px)');
   const openDefs = WINDOW_DEFS.filter((def) => windows[def.id]?.open);
+
+  if (!introDone) {
+    return <BootIntro onComplete={() => setIntroDone(true)} />;
+  }
 
   return (
     <div className="shell">

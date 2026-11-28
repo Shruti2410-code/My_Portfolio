@@ -38,6 +38,7 @@ export default function WindowFrame({
   onMaximize,
   onClose,
   onMove,
+  children,
 }) {
   const dragRef = useRef(null);
   const style = { zIndex: win.z };
@@ -148,7 +149,7 @@ export default function WindowFrame({
         </div>
       </header>
       <div className="window__body">
-        <p className="window__placeholder">{def.body}</p>
+        {children ?? <p className="window__placeholder">{def.body}</p>}
       </div>
     </section>
   );
