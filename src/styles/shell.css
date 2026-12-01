@@ -157,10 +157,10 @@ a {
   width: 24px;
   height: 24px;
   flex: 0 0 auto;
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--bg-statusbar);
   border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--bg-statusbar);
+  color: var(--statusbar-fg);
   font-size: 13px;
   font-weight: 700;
 }
@@ -204,8 +204,8 @@ a {
   padding: 0 8px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  color: var(--text-muted);
+  background: var(--bg-editor);
+  color: var(--text);
   font-size: 12px;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
@@ -242,10 +242,10 @@ a {
   align-items: center;
   gap: 7px;
   padding: 3px 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--complete-border);
   border-radius: var(--radius-pill);
-  background: var(--run-soft);
-  color: var(--text);
+  background: var(--complete-bg);
+  color: var(--complete-fg);
   font-size: 11px;
   white-space: nowrap;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -261,7 +261,7 @@ a {
   height: 7px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: var(--run);
+  background: var(--complete-border);
   animation: status-ping 2.2s ease-in-out infinite;
 }
 
@@ -383,8 +383,8 @@ a {
 }
 
 .explorer__item--active {
-  border-left-color: var(--accent);
-  background: var(--bg-surface);
+  border-left-color: var(--coral);
+  background: var(--bg-surface-hover);
   color: var(--white);
 }
 
@@ -412,7 +412,7 @@ a {
 }
 
 .explorer__item--active .explorer__item-dot {
-  background: var(--accent);
+  background: var(--coral);
 }
 
 .explorer__item--link {
@@ -509,7 +509,7 @@ a {
   flex: 0 0 auto;
   max-width: 220px;
   padding: 0 8px 0 12px;
-  border-top: 2px solid transparent;
+  border-top: 3px solid transparent;
   border-right: 1px solid var(--border);
   background: var(--bg-titlebar);
   color: var(--text-muted);
@@ -527,7 +527,7 @@ a {
 .editor-tab--active {
   z-index: 1;
   margin-bottom: -1px;
-  border-top-color: var(--accent);
+  border-top-color: var(--coral);
   background: var(--bg-editor);
   box-shadow: 0 1px 0 var(--bg-editor);
   color: var(--white);
@@ -659,8 +659,8 @@ a {
   height: var(--statusbar-h);
   padding: 0 12px;
   background: var(--bg-statusbar);
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
+  border-top: 1px solid var(--statusbar-border);
+  color: var(--statusbar-fg);
   font-family: var(--font-mono);
   font-size: 10.5px;
 }
@@ -677,16 +677,16 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--text);
+  color: var(--statusbar-fg);
   white-space: nowrap;
 }
 
 .taskbar__stack {
   padding: 2px 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--statusbar-border);
   border-radius: var(--radius-pill);
-  background: var(--bg-surface);
-  color: var(--text-muted);
+  background: transparent;
+  color: var(--statusbar-fg);
   white-space: nowrap;
 }
 
@@ -695,10 +695,10 @@ a {
   align-items: center;
   gap: 6px;
   padding: 2px 8px;
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--statusbar-border);
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--statusbar-pill);
+  color: var(--statusbar-fg);
   font-family: var(--font-mono);
   font-size: 10.5px;
   white-space: nowrap;
@@ -706,8 +706,8 @@ a {
 }
 
 .taskbar__lc:hover {
-  background: var(--bg-surface-hover);
-  color: var(--white);
+  background: var(--statusbar-border);
+  color: var(--statusbar-fg);
 }
 
 .taskbar__lc-dot {
@@ -715,16 +715,16 @@ a {
   height: 5px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: var(--run);
+  background: var(--complete-border);
 }
 
 .taskbar__encoding {
-  color: var(--text-dim);
+  color: var(--statusbar-fg);
   white-space: nowrap;
 }
 
 .taskbar__clock {
-  color: var(--text-muted);
+  color: var(--statusbar-fg);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

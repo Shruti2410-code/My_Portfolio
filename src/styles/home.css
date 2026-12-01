@@ -151,7 +151,7 @@
 .hero__cta--primary {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--bg-page);
+  color: var(--on-accent);
   font-weight: 700;
 }
 
@@ -161,14 +161,11 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.hero__cta--secondary {
-  background: var(--bg-surface-hover);
-}
-
+.hero__cta--secondary,
 .hero__cta--ghost {
-  border-color: var(--border);
+  border-color: var(--border-strong);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--accent);
 }
 
 .hero__cta--ghost:hover {

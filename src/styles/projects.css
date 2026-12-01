@@ -98,6 +98,7 @@
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 3;
 }
 
 .pw-card__body {
@@ -133,11 +134,12 @@
 .pw-chip {
   font-family: var(--font-mono);
   font-size: 10px;
+  font-weight: 700;
   padding: 3px 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--coral-border);
   border-radius: var(--radius-pill);
-  background: var(--info-soft);
-  color: var(--info);
+  background: var(--coral-soft);
+  color: var(--coral-deep);
 }
 
 .pw-card__footer {
@@ -149,19 +151,22 @@
 }
 
 .pw-status {
+  position: relative;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--progress-border);
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--progress-bg);
+  color: var(--progress-fg);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.03em;
   white-space: nowrap;
+  box-shadow: 0 1px 0 var(--bg-editor);
 }
 
 .pw-status::before {
@@ -173,9 +178,9 @@
 }
 
 .pw-status--completed {
-  border-color: var(--run);
-  background: var(--run-soft);
-  color: var(--run);
+  border-color: var(--complete-border);
+  background: var(--complete-bg);
+  color: var(--complete-fg);
 }
 
 .pw-btn {
@@ -195,19 +200,22 @@
 
 .pw-btn--primary {
   border-color: var(--accent);
-  background: var(--accent);
-  color: var(--bg-page);
+  background: transparent;
+  color: var(--accent);
 }
 
 .pw-btn--primary:hover {
-  border-color: var(--white);
-  background: var(--white);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .pw-btn--link {
-  border-color: var(--border);
+  padding-left: 0;
+  padding-right: 0;
+  border-color: transparent;
   background: transparent;
-  color: var(--info);
+  color: var(--coral-deep);
 }
 
 .pw-btn--link:hover {
@@ -224,19 +232,19 @@
 }
 
 .pw-art__node--gold {
-  stroke: var(--accent);
+  stroke: var(--coral-deep);
 }
 
 .pw-art__node--sky {
-  stroke: var(--info);
+  stroke: var(--accent);
 }
 
 .pw-art__node--emerald {
-  stroke: var(--run);
+  stroke: var(--complete-border);
 }
 
 .pw-art__node--violet {
-  stroke: var(--keyword);
+  stroke: var(--accent);
 }
 
 .pw-art__label,
@@ -264,15 +272,15 @@
 }
 
 .pw-art__qr-on {
-  fill: var(--info);
+  fill: var(--coral-deep);
 }
 
 .pw-art__qr-off {
-  fill: var(--border-strong);
+  fill: var(--border);
 }
 
 .pw-art__check {
-  stroke: var(--run);
+  stroke: var(--complete-border);
 }
 
 .pw-art__baseline {
@@ -281,23 +289,23 @@
 }
 
 .pw-art__bar--sky {
-  fill: var(--info);
-}
-
-.pw-art__bar--gold {
   fill: var(--accent);
 }
 
+.pw-art__bar--gold {
+  fill: var(--coral-deep);
+}
+
 .pw-art__bar--violet {
-  fill: var(--keyword);
+  fill: var(--accent);
 }
 
 .pw-art__bar--emerald {
-  fill: var(--run);
+  fill: var(--accent);
 }
 
 .pw-art__bar--active {
-  stroke: var(--white);
+  stroke: var(--coral);
   stroke-width: 2;
 }
 
@@ -614,6 +622,13 @@
   color: var(--paper-ink);
   font-family: var(--font-mono);
   font-size: 11px;
+}
+
+.pw-letter__chip {
+  border: 1px solid var(--coral-border);
+  background: var(--coral-soft);
+  color: var(--coral-deep);
+  font-weight: 700;
 }
 
 .pw-letter__footnote {
