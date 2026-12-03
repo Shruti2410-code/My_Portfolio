@@ -71,8 +71,8 @@ export const profile = {
       },
     ],
     buildSuccess: '[INFO] BUILD SUCCESS in 0.42s',
-    hello: "Hello, I'm Shruti.",
-    subline: 'Java & Spring Boot Backend Developer',
+    hello: 'Hello, World.',
+    imShruti: "I'm Shruti :)",
     skip: 'Skip',
   },
   home: {

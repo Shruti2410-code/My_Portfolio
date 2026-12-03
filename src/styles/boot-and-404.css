@@ -181,7 +181,7 @@
   animation: fade-up 480ms ease both;
 }
 
-.boot-intro__subline {
+.boot-intro__im {
   margin: 12px 0 0;
   color: var(--accent);
   font-family: var(--font-sans);
@@ -342,7 +342,7 @@
 /* Belt-and-braces for reduced motion (animations.css also forces this globally). */
 @media (prefers-reduced-motion: reduce) {
   .boot-intro__hello,
-  .boot-intro__subline {
+  .boot-intro__im {
     animation: none;
   }
 
