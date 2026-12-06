@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import contest from '../../data/contest';
+import { useEffect, useRef, useState } from 'react';
+import heroStats from '../../data/stats';
 import profile from '../../data/profile';
-import projects from '../../data/projects';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
 const TYPE_MS = 70;
 const ERASE_MS = 40;
 const HOLD_MS = 1400;
+const COUNT_MS = 1200;
 
 const ROLES = profile.roles?.length ? profile.roles : [profile.role];
 
@@ -15,12 +15,23 @@ const GREETING = '// available for SDE roles';
 const RESUME_LABEL = 'Resume.pdf';
 const VIEW_PROJECTS_LABEL = 'View Projects';
 const CONTACT_LABEL = 'Contact Me';
+const AVAILABLE_LABEL = 'Available for work';
+const AVAILABLE_TOOLTIP = 'Open to SDE roles';
+
+// easeOutCubic: quick at the start, gently settling on the exact final number.
+function easeOutCubic(progress) {
+  return 1 - (1 - progress) ** 3;
+}
 
 export default function ProfileGlow({ onNavigate }) {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [roleIndex, setRoleIndex] = useState(0);
   const [text, setText] = useState(reducedMotion ? ROLES[0] : '');
   const [phase, setPhase] = useState(reducedMotion ? 'static' : 'typing');
+  const [counts, setCounts] = useState(() =>
+    heroStats.map((stat) => (reducedMotion ? stat.value : 0)),
+  );
+  const statsRef = useRef(null);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -54,32 +65,47 @@ export default function ProfileGlow({ onNavigate }) {
     return () => window.clearTimeout(timer);
   }, [phase, reducedMotion, roleIndex, text]);
 
-  const stats = [
-    {
-      id: 'rating',
-      tone: 'gold',
-      value: contest.rating,
-      label: `LeetCode Rating · Top ${contest.topPercent}%`,
-      accessible: `LeetCode rating ${contest.rating}, top ${contest.topPercent} percent`,
-      tab: 'contests',
-    },
-    {
-      id: 'solved',
-      tone: 'run',
-      value: contest.problemsSolved,
-      label: `Problems Solved · ${contest.longestStreakDays}d Streak`,
-      accessible: `${contest.problemsSolved} problems solved, ${contest.longestStreakDays} day streak`,
-      tab: 'contests',
-    },
-    {
-      id: 'builds',
-      tone: 'info',
-      value: projects.length,
-      label: 'Java & Spring Boot Builds',
-      accessible: `${projects.length} Java and Spring Boot builds`,
-      tab: 'projects',
-    },
-  ];
+  // Count each stat up once, the first time the hero becomes visible.
+  useEffect(() => {
+    const finalValues = heroStats.map((stat) => stat.value);
+    if (reducedMotion) {
+      setCounts(finalValues);
+      return undefined;
+    }
+
+    const node = statsRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setCounts(finalValues);
+      return undefined;
+    }
+
+    let frame = 0;
+    let started = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (started || !entries.some((entry) => entry.isIntersecting)) return;
+        started = true;
+        observer.disconnect();
+
+        const start = performance.now();
+        const tick = (now) => {
+          const progress = Math.min((now - start) / COUNT_MS, 1);
+          const eased = easeOutCubic(progress);
+          setCounts(heroStats.map((stat) => Math.round(stat.value * eased)));
+          if (progress < 1) frame = window.requestAnimationFrame(tick);
+          else setCounts(finalValues);
+        };
+        frame = window.requestAnimationFrame(tick);
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+    };
+  }, [reducedMotion]);
 
   return (
     <section className="hero" aria-label="About me">
@@ -89,10 +115,16 @@ export default function ProfileGlow({ onNavigate }) {
             className="hero__avatar"
             src="/profile.jpg"
             alt={`${profile.name} profile photo`}
-            width="104"
-            height="104"
+            width="160"
+            height="160"
           />
-          <span className="hero__status" aria-hidden="true" />
+          <span
+            className="hero__status"
+            role="img"
+            aria-label={AVAILABLE_LABEL}
+            title={AVAILABLE_TOOLTIP}
+            data-tooltip={AVAILABLE_TOOLTIP}
+          />
         </div>
 
         <div className="hero__content">
@@ -102,7 +134,7 @@ export default function ProfileGlow({ onNavigate }) {
             <span className="sr-only">{ROLES.join(', ')}</span>
             <span aria-hidden="true" className="hero__role-animated">
               {text}
-              {!reducedMotion && <span className="hero__cursor">|</span>}
+              <span className="hero__cursor">|</span>
             </span>
           </p>
           <p className="hero__tagline">{profile.tagline}</p>
@@ -134,8 +166,8 @@ export default function ProfileGlow({ onNavigate }) {
         </div>
       </div>
 
-      <div className="hero__stats" aria-label="Highlights">
-        {stats.map((stat) => (
+      <div className="hero__stats" ref={statsRef} aria-label="Highlights">
+        {heroStats.map((stat, index) => (
           <button
             key={stat.id}
             type="button"
@@ -143,7 +175,9 @@ export default function ProfileGlow({ onNavigate }) {
             onClick={() => onNavigate?.(stat.tab)}
             aria-label={`${stat.accessible} — open ${stat.tab}`}
           >
-            <span className="hero__stat__value">{stat.value}</span>
+            <span className="hero__stat__value" aria-label={String(stat.value)}>
+              {counts[index]}
+            </span>
             <span className="hero__stat__label">{stat.label}</span>
           </button>
         ))}
