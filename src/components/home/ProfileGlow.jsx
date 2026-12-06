@@ -80,6 +80,7 @@ export default function ProfileGlow({ onNavigate }) {
     }
 
     let frame = 0;
+    let doneTimer = 0;
     let started = false;
     const observer = new IntersectionObserver(
       (entries) => {
@@ -88,14 +89,20 @@ export default function ProfileGlow({ onNavigate }) {
         observer.disconnect();
 
         const start = performance.now();
+        const finish = () => {
+          window.cancelAnimationFrame(frame);
+          setCounts(finalValues);
+        };
         const tick = (now) => {
-          const progress = Math.min((now - start) / COUNT_MS, 1);
+          const progress = Math.min(Math.max((now - start) / COUNT_MS, 0), 1);
           const eased = easeOutCubic(progress);
           setCounts(heroStats.map((stat) => Math.round(stat.value * eased)));
           if (progress < 1) frame = window.requestAnimationFrame(tick);
-          else setCounts(finalValues);
+          else finish();
         };
         frame = window.requestAnimationFrame(tick);
+        // Safety net for browsers that pause requestAnimationFrame in background tabs.
+        doneTimer = window.setTimeout(finish, COUNT_MS + 150);
       },
       { threshold: 0.2 },
     );
@@ -104,6 +111,7 @@ export default function ProfileGlow({ onNavigate }) {
     return () => {
       observer.disconnect();
       window.cancelAnimationFrame(frame);
+      window.clearTimeout(doneTimer);
     };
   }, [reducedMotion]);
 
