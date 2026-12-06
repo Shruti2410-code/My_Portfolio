@@ -103,13 +103,6 @@ function RatingGraph() {
         role="img"
         aria-label="LeetCode rating history graph"
       >
-        <defs>
-          <linearGradient id="contestAreaGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
         {grid.map((line) => (
           <g key={line.value}>
             <line
@@ -145,7 +138,7 @@ function RatingGraph() {
               onBlur={() => setActive(null)}
             >
               <title>{`Contest #${index + 1} · Rating ${point.value}`}</title>
-              <circle cx={point.x} cy={point.y} r="13" fill="transparent" />
+              <circle className="contests-view__hit" cx={point.x} cy={point.y} r="13" />
               <circle
                 className={`contests-view__dot${isLast ? ' contests-view__dot--last' : ''}${isActive ? ' contests-view__dot--active' : ''}`}
                 cx={point.x}

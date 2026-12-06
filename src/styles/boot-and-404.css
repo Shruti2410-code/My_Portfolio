@@ -10,8 +10,7 @@
   place-items: center;
   padding: 24px;
   overflow-y: auto;
-  background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 55%),
-    radial-gradient(circle at 50% 100%, var(--run-soft), transparent 55%), var(--bg-page);
+  background: var(--bg-editor);
   color: var(--text);
 }
 
@@ -31,7 +30,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--run));
+  background: var(--maroon);
 }
 
 .boot-intro__card--fadeout {
@@ -152,7 +151,7 @@
 .boot-intro__progress-bar {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--accent), var(--run));
+  background: var(--maroon);
   transition: width 220ms ease;
 }
 
@@ -200,7 +199,7 @@
   place-items: center;
   padding: 24px;
   overflow-y: auto;
-  background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 55%), var(--bg-page);
+  background: var(--bg-editor);
   color: var(--text);
 }
 

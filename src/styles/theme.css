@@ -39,6 +39,7 @@
   --green-soft: rgba(46, 158, 91, 0.14);
   --status-soft: rgba(237, 228, 204, 0.09);
   --backdrop: rgba(43, 34, 32, 0.55);
+  --hit-area: transparent; /* invisible SVG hit target, not a visible color */
   --shadow-warm: 0 6px 16px rgba(139, 30, 45, 0.12);
   --shadow-card: 0 6px 18px rgba(43, 34, 32, 0.10);
   --shadow-modal: 0 20px 48px rgba(43, 34, 32, 0.28);

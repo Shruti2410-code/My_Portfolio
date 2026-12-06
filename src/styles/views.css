@@ -225,7 +225,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--run));
+  background: var(--maroon);
 }
 
 .contests-view__eyebrow {
@@ -361,7 +361,11 @@
 }
 
 .contests-view__area {
-  fill: url(#contestAreaGradient);
+  fill: var(--teal-soft);
+}
+
+.contests-view__hit {
+  fill: var(--hit-area);
 }
 
 .contests-view__line {
