@@ -187,7 +187,7 @@
   margin: 16px 0 0;
   padding: 4px 16px 8px;
   border-radius: var(--radius-md);
-  background: var(--maroon);
+  /* background: var(--maroon); */
   color: var(--maroon);
   font-family: var(--font-sans);
   font-size: clamp(2rem, 5.6vw, 2.75rem);
