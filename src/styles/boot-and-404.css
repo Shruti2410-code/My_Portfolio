@@ -180,12 +180,20 @@
   animation: fade-up 480ms ease both;
 }
 
+/* The closing line is the headline of the intro: larger than "Hello, World."
+   and filled with maroon so it reads as the highlight. */
 .boot-intro__im {
-  margin: 12px 0 0;
-  color: var(--accent);
+  display: inline-block;
+  margin: 16px 0 0;
+  padding: 4px 16px 8px;
+  border-radius: var(--radius-md);
+  background: var(--maroon);
+  color: var(--on-maroon);
   font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 500;
+  font-size: clamp(2rem, 5.6vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   animation: fade-up 480ms ease 120ms both;
 }
 
