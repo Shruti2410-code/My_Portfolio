@@ -1,86 +1,110 @@
-/* Light IDE palette — powder blue / navy / coral, matched to Shruti's reference.
-   All colors live here; components only reference these tokens. */
+/* Single source of truth for every color in the portfolio.
+   Canonical tokens first; the aliases below keep existing components on the
+   same palette while they are migrated to the canonical names. */
 :root {
-  /* Core Surfaces — chrome is visibly darker than the white editor */
-  --bg-page: #f7fafc;          /* Canvas behind the editor */
-  --bg-sidebar: #dce8f0;       /* Explorer sidebar */
-  --bg-editor: #ffffff;        /* Editor canvas */
-  --bg-surface: #ffffff;       /* Cards, panels, active tab */
-  --bg-surface-hover: #eaf2f7; /* Interactive hover surface */
-  --bg-terminal: #f4f8fb;      /* Terminal / run output / card art */
-  --bg-titlebar: #d6e4ed;      /* Top command bar & tab strip */
-  --bg-statusbar: #14213d;     /* Deep navy IDE status bar */
+  /* --- Canonical palette (do not change values outside this block) --- */
+  --bg-editor: #EDE4CC;
+  --bg-header: #DDD0AE;
+  --bg-tabs: #D9CBA3;
+  --bg-sidebar: #E6DBBF;
+  --bg-sidebar-active: #D9CDA9;
+  --bg-card: #F6F0DF;
+  --bg-stat: #EFE7D0;
+  --bg-input: #F3ECD8;
+  --border: #C9B98F;
 
-  /* Borders */
-  --border: #b7cbda;
-  --border-strong: #6b8aa1;
-  --border-accent: rgba(30, 58, 82, 0.45);
+  --text: #1A1714;
+  --text-2: #2E281C;
+  --text-3: #3B3426;
+  --text-muted: #6F6547;
+  --text-faint: #A89B73; /* line numbers only */
 
-  /* Text Hierarchy — darkened so small text clears 4.5:1 on light surfaces */
-  --white: #0b2239;            /* Headings, active items, hero numbers */
-  --text: #1e3a52;             /* Primary readable body text */
-  --text-muted: #33536d;       /* Secondary labels, descriptions */
-  --text-dim: #47657d;         /* Line numbers, comments, hints */
+  --maroon: #8B1E2D;
+  --maroon-hover: #741824;
+  --on-maroon: #F7F1E1;
+  --teal: #17595A; /* strings and types in code */
 
-  /* Primary Accent — navy, used for primary fills and links */
-  --accent: #1e3a52;
-  --accent-soft: rgba(30, 58, 82, 0.09);
-  --accent-glow: rgba(30, 58, 82, 0.22);
-  --on-accent: #ffffff;        /* Text on navy/coral filled buttons */
+  --green: #2E9E5B;
+  --green-text: #1B6B3E;
+  --green-bg: #E7EFD8;
 
-  /* Secondary Accent — coral, used for IDE accents and tech tags */
-  --coral: #c25b49;            /* Active tab border, explorer selection */
-  --coral-deep: #b4543f;       /* Tag text and GitHub links */
-  --coral-soft: #fbe3dc;       /* Pale coral tag fill */
-  --coral-border: #e8bdb1;
+  --status-bg: #2B2220;
+  --status-text: #EDE4CC;
+  --status-border: #6B5A4E;
 
-  /* Semantic colors */
-  --run: #1e3a52;              /* "Run" / final graph point */
-  --run-soft: rgba(30, 58, 82, 0.08);
-  --info: #b4543f;             /* Coral highlight for tags and links */
-  --info-soft: #fbe3dc;
-  --progress-fg: #8a5a00;      /* in progress badge */
-  --progress-bg: #fff3d6;
-  --progress-border: #d9a441;
-  --complete-fg: #1f6a5b;      /* completed badge / availability pill */
-  --complete-bg: #dff3ee;
-  --complete-border: #2f7d6e;
-  --statusbar-fg: #e8eef4;     /* Light text on the navy status bar */
-  --statusbar-pill: rgba(255, 255, 255, 0.08);
-  --statusbar-border: rgba(255, 255, 255, 0.25);
+  /* --- Derived values: translucency, elevation, geometry, type --- */
+  --maroon-soft: rgba(139, 30, 45, 0.09);
+  --maroon-glow: rgba(139, 30, 45, 0.22);
+  --teal-soft: rgba(23, 89, 90, 0.10);
+  --green-soft: rgba(46, 158, 91, 0.14);
+  --status-soft: rgba(237, 228, 204, 0.09);
+  --backdrop: rgba(43, 34, 32, 0.55);
+  --shadow-warm: 0 6px 16px rgba(139, 30, 45, 0.12);
+  --shadow-card: 0 6px 18px rgba(43, 34, 32, 0.10);
+  --shadow-modal: 0 20px 48px rgba(43, 34, 32, 0.28);
 
-  /* Code Syntax Tokens */
-  --keyword: #0b2239;
-  --type: #2e6e8e;
-  --string: #0b2239;
-  --number: #b4543f;
-  --danger: #b4543f;
-  --danger-bg: #8a3b2e;
-
-  /* Envelope & Letter Stationery Tokens */
-  --env-body: #dce8f0;
-  --env-flap: #9fc5d9;
-  --paper-bg: #ffffff;
-  --paper-border: #d6e4ed;
-  --paper-ink: #0b2239;
-  --paper-muted: #33536d;
-  --paper-accent: #1e3a52;
-
-  /* Radii & Shadows */
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-lg: 12px;
   --radius-pill: 999px;
-  --shadow-card: 0 10px 30px rgba(14, 42, 66, 0.14);
-  --shadow-modal: 0 24px 64px rgba(14, 42, 66, 0.28);
 
-  /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* IDE Shell Dimensions */
-  --topbar-h: 40px;
-  --tabs-h: 38px;
-  --statusbar-h: 28px;
-  --sidebar-w: 236px;
+  --topbar-h: 44px;
+  --tabs-h: 40px;
+  --statusbar-h: 30px;
+  --sidebar-w: 240px;
+
+  /* --- Compatibility aliases for existing components --- */
+  --bg-page: var(--bg-editor);
+  --bg-window: var(--bg-card);
+  --bg-panel: var(--bg-card);
+  --bg-titlebar: var(--bg-header);
+  --bg-surface: var(--bg-card);
+  --bg-surface-hover: var(--bg-sidebar-active);
+  --bg-terminal: var(--bg-input);
+  --bg-statusbar: var(--status-bg);
+  --border-strong: var(--text-muted);
+  --border-accent: var(--maroon);
+  --white: var(--text);
+  --text-dim: var(--text-muted);
+
+  --accent: var(--maroon);
+  --accent-soft: var(--maroon-soft);
+  --accent-glow: var(--maroon-glow);
+  --on-accent: var(--on-maroon);
+  --coral: var(--maroon);
+  --coral-deep: var(--maroon-hover);
+  --coral-soft: var(--maroon-soft);
+  --coral-border: var(--maroon);
+
+  --run: var(--green);
+  --run-soft: var(--green-bg);
+  --info: var(--teal);
+  --info-soft: var(--teal-soft);
+  --progress-fg: var(--maroon);
+  --progress-bg: var(--bg-stat);
+  --progress-border: var(--maroon);
+  --complete-fg: var(--green-text);
+  --complete-bg: var(--green-bg);
+  --complete-border: var(--green);
+  --statusbar-fg: var(--status-text);
+  --statusbar-pill: var(--status-soft);
+  --statusbar-border: var(--status-border);
+
+  --keyword: var(--maroon);
+  --type: var(--teal);
+  --string: var(--teal);
+  --number: var(--text-2);
+  --danger: var(--maroon);
+  --danger-bg: var(--maroon-hover);
+
+  --env-body: var(--bg-sidebar);
+  --env-flap: var(--bg-sidebar-active);
+  --paper-bg: var(--bg-card);
+  --paper-border: var(--border);
+  --paper-ink: var(--text);
+  --paper-muted: var(--text-2);
+  --paper-accent: var(--maroon);
 }
