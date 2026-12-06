@@ -5,6 +5,8 @@ import { assembleEmail, copyText } from './utils/clipboard';
 import BootIntro, { hasSeenIntro } from './components/boot/BootIntro';
 import ProfileGlow from './components/home/ProfileGlow';
 import RunCodeBlock from './components/home/RunCodeBlock';
+import MobileTicker from './components/mobile/MobileTicker';
+import MobileWorkspace from './components/mobile/MobileWorkspace';
 import Explorer from './components/shell/Explorer';
 import TopBar from './components/shell/TopBar';
 import EditorTabs from './components/shell/EditorTabs';
@@ -15,6 +17,8 @@ import ContestsWindow from './components/windows/ContestsWindow';
 import NotFound from './components/windows/NotFound';
 import ProjectsWindow from './components/windows/ProjectsWindow';
 import SkillsWindow from './components/windows/SkillsWindow';
+import { useMediaQuery } from './hooks/useMediaQuery';
+import { useRevealCards } from './hooks/useRevealCards';
 import { useWorkspaceTabs } from './hooks/useWorkspaceTabs';
 
 const isNotFound = !['/', '/index.html'].includes(window.location.pathname);
@@ -67,11 +71,17 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState('');
+  const [topbarCondensed, setTopbarCondensed] = useState(false);
+  const [activeSection, setActiveSection] = useState('about');
   const toastTimer = useRef(null);
+  const mobileRef = useRef(null);
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const { tabs, openIds, activeId, openTab, closeTab, selectTab } = useWorkspaceTabs(
     ['about', 'projects'],
     'about',
   );
+  useRevealCards(mobileRef);
 
   // Ctrl+K / Cmd+K opens the quick-jump palette; Escape also closes the mobile drawer.
   useEffect(() => {
@@ -88,13 +98,30 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Mobile tabs scroll to a file window instead of swapping a single active view.
+  const scrollToFile = useCallback(
+    (id) => {
+      const target = document.getElementById(`file-${id}`);
+      if (!target) return;
+      setActiveSection(id);
+      const top = target.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? 'auto' : 'smooth' });
+    },
+    [reducedMotion],
+  );
+
   const handleNavigate = useCallback(
     (id) => {
+      if (isMobile) {
+        scrollToFile(id);
+        setPaletteOpen(false);
+        return;
+      }
       selectTab(id);
       setMobileMenuOpen(false);
       setPaletteOpen(false);
     },
-    [selectTab],
+    [isMobile, scrollToFile, selectTab],
   );
 
   const showCopied = useCallback(() => {
@@ -113,6 +140,25 @@ export default function App() {
   }, [showCopied]);
 
   useEffect(() => () => window.clearTimeout(toastTimer.current), []);
+
+  // Condensed header after ~90px and scroll-spy for the sticky file tabs.
+  useEffect(() => {
+    if (!isMobile || isNotFound || !introDone) return undefined;
+    const onScroll = () => {
+      setTopbarCondensed(window.scrollY > 90);
+      const marker = window.scrollY + 120;
+      let current = WORKSPACE_FILES[0].id;
+      for (const file of WORKSPACE_FILES) {
+        const section = document.getElementById(`file-${file.id}`);
+        if (!section) continue;
+        if (section.getBoundingClientRect().top + window.scrollY <= marker) current = file.id;
+      }
+      setActiveSection(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [introDone, isMobile]);
 
   // Number keys jump to files in explorer order, but never while typing or in a modal.
   useEffect(() => {
@@ -140,6 +186,8 @@ export default function App() {
   }, [handleNavigate, introDone, mobileMenuOpen, paletteOpen]);
 
   const activeTab = useMemo(() => tabs.find((tab) => tab.id === activeId) ?? null, [tabs, activeId]);
+  const visibleTabId = isMobile ? activeSection : activeId;
+  const visibleOpenIds = isMobile ? WORKSPACE_FILES.map((file) => file.id) : openIds;
 
   if (!isNotFound && !introDone) {
     return <BootIntro onComplete={() => setIntroDone(true)} />;
@@ -153,11 +201,12 @@ export default function App() {
         onOpenPalette={() => setPaletteOpen(true)}
         onOpenTab={handleNavigate}
         activeTab={activeTab}
+        condensed={topbarCondensed}
       />
       <Explorer
         tabs={tabs}
-        activeId={activeId}
-        openIds={openIds}
+        activeId={visibleTabId}
+        openIds={visibleOpenIds}
         onSelect={handleNavigate}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
@@ -165,22 +214,37 @@ export default function App() {
       <main className="workspace">
         <EditorTabs
           tabs={tabs}
-          openIds={openIds}
-          activeId={activeId}
-          onSelect={handleNavigate}
-          onClose={closeTab}
+          openIds={visibleOpenIds}
+          activeId={visibleTabId}
+          onSelect={isMobile ? scrollToFile : handleNavigate}
+          onClose={isMobile ? undefined : closeTab}
         />
-        <div className="editor-canvas">
-          {isNotFound ? (
-            <NotFound />
-          ) : activeId ? (
-            activeView(activeId, handleNavigate, showCopied)
-          ) : (
-            <EmptyWorkspace onOpen={openTab} onSearch={() => setPaletteOpen(true)} />
-          )}
-        </div>
+        {isMobile ? (
+          <div className="editor-canvas editor-canvas--mobile">
+            {isNotFound ? (
+              <NotFound />
+            ) : (
+              <MobileWorkspace
+                containerRef={mobileRef}
+                onNavigate={handleNavigate}
+                onCopied={showCopied}
+              />
+            )}
+          </div>
+        ) : (
+          <div className="editor-canvas">
+            {isNotFound ? (
+              <NotFound />
+            ) : activeId ? (
+              activeView(activeId, handleNavigate, showCopied)
+            ) : (
+              <EmptyWorkspace onOpen={openTab} onSearch={() => setPaletteOpen(true)} />
+            )}
+          </div>
+        )}
       </main>
       <Taskbar activeTab={activeTab} onOpenTab={handleNavigate} />
+      {isMobile && <MobileTicker />}
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}

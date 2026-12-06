@@ -16,6 +16,7 @@ import './styles/home.css';
 import './styles/projects.css';
 import './styles/views.css';
 import './styles/interactions.css';
+import './styles/mobile.css';
 import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(

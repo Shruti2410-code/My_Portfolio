@@ -65,6 +65,30 @@
   }
 }
 
+@keyframes avatar-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Global accessibility baseline: reduced motion stops all animation/transition. */
 @media (prefers-reduced-motion: reduce) {
   *,

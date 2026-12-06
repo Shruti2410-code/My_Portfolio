@@ -137,6 +137,7 @@ function renderJavaLine(line, lineIndex) {
 
 export default function RunCodeBlock({ onNavigate }) {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const isMobile = useMediaQuery('(max-width: 768px)');
   const javaLines = useMemo(() => buildJavaCode(), []);
   const outputLines = useMemo(() => buildOutputLines(), []);
   const [status, setStatus] = useState('idle'); // idle | running | done
@@ -164,6 +165,7 @@ export default function RunCodeBlock({ onNavigate }) {
       return;
     }
 
+    const delay = isMobile ? 200 : LINE_DELAY;
     outputLines.forEach((_, index) => {
       timers.current.push(
         window.setTimeout(() => {
@@ -172,10 +174,10 @@ export default function RunCodeBlock({ onNavigate }) {
             statusRef.current = 'done';
             setStatus('done');
           }
-        }, LINE_DELAY * (index + 1)),
+        }, delay * (index + 1)),
       );
     });
-  }, [clearTimers, outputLines, reducedMotion]);
+  }, [clearTimers, isMobile, outputLines, reducedMotion]);
 
   useEffect(() => {
     runRef.current = run;

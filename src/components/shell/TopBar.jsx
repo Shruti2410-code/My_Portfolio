@@ -3,11 +3,19 @@ import { FileIcon, MenuIcon, SearchIcon } from './Explorer';
 
 const RESUME_LABEL = 'Resume.pdf';
 const AVAILABILITY_LABEL = 'Open to SDE Roles';
+const MOBILE_AVAILABILITY_LABEL = 'Open to SDE roles';
 const SEARCH_LABEL = 'Search files or jump...';
 const SHORTCUT_LABEL = 'Ctrl+K';
 const workspaceTitle = `${profile.name.split(' ')[0].toLowerCase()}-portfolio`;
 
-export default function TopBar({ onMenuToggle, mobileOpen, onOpenPalette, onOpenTab, activeTab }) {
+export default function TopBar({
+  onMenuToggle,
+  mobileOpen,
+  onOpenPalette,
+  onOpenTab,
+  activeTab,
+  condensed = false,
+}) {
   return (
     <header className="topbar">
       <div className="topbar__left">
@@ -55,6 +63,50 @@ export default function TopBar({ onMenuToggle, mobileOpen, onOpenPalette, onOpen
         <a className="topbar__resume" href={profile.resume} target="_blank" rel="noreferrer">
           <FileIcon icon="pdf" ext="pdf" />
           <span>{RESUME_LABEL}</span>
+        </a>
+      </div>
+
+      {/* Mobile-only states: CSS swaps these at <=768px. */}
+      <div className="topbar__mobile topbar__mobile--initial" aria-hidden={condensed}>
+        <span className="topbar__monogram" aria-hidden="true">{profile.name.charAt(0)}</span>
+        <span className="topbar__workspace">{workspaceTitle}</span>
+        <button
+          type="button"
+          className="topbar__availability topbar__availability--mobile"
+          onClick={() => onOpenTab?.('contact')}
+          tabIndex={condensed ? -1 : 0}
+        >
+          <span className="topbar__status-dot" aria-hidden="true" />
+          <span>{MOBILE_AVAILABILITY_LABEL}</span>
+        </button>
+      </div>
+
+      <div
+        className={`topbar__mobile topbar__mobile--condensed${condensed ? ' is-visible' : ''}`}
+        aria-hidden={!condensed}
+      >
+        <span className="topbar__avatar-wrap">
+          <img
+            className="topbar__avatar"
+            src="/images/profile.webp"
+            alt={profile.name}
+            width="32"
+            height="32"
+          />
+          <span className="topbar__avatar-dot" aria-hidden="true" />
+        </span>
+        <span className="topbar__identity">
+          <span className="topbar__fullname">{profile.name}</span>
+          <span className="topbar__role">{profile.role}</span>
+        </span>
+        <a
+          className="topbar__resume-mobile"
+          href={profile.resume}
+          target="_blank"
+          rel="noreferrer"
+          tabIndex={condensed ? 0 : -1}
+        >
+          Resume
         </a>
       </div>
     </header>

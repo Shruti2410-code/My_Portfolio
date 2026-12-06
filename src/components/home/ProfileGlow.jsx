@@ -25,6 +25,7 @@ function easeOutCubic(progress) {
 
 export default function ProfileGlow({ onNavigate }) {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const isMobile = useMediaQuery('(max-width: 768px)');
   const [roleIndex, setRoleIndex] = useState(0);
   const [text, setText] = useState(reducedMotion ? ROLES[0] : '');
   const [phase, setPhase] = useState(reducedMotion ? 'static' : 'typing');
@@ -79,6 +80,7 @@ export default function ProfileGlow({ onNavigate }) {
       return undefined;
     }
 
+    const duration = isMobile ? 800 : COUNT_MS;
     let frame = 0;
     let doneTimer = 0;
     let started = false;
@@ -94,7 +96,7 @@ export default function ProfileGlow({ onNavigate }) {
           setCounts(finalValues);
         };
         const tick = (now) => {
-          const progress = Math.min(Math.max((now - start) / COUNT_MS, 0), 1);
+          const progress = Math.min(Math.max((now - start) / duration, 0), 1);
           const eased = easeOutCubic(progress);
           setCounts(heroStats.map((stat) => Math.round(stat.value * eased)));
           if (progress < 1) frame = window.requestAnimationFrame(tick);
@@ -102,7 +104,7 @@ export default function ProfileGlow({ onNavigate }) {
         };
         frame = window.requestAnimationFrame(tick);
         // Safety net for browsers that pause requestAnimationFrame in background tabs.
-        doneTimer = window.setTimeout(finish, COUNT_MS + 150);
+        doneTimer = window.setTimeout(finish, duration + 150);
       },
       { threshold: 0.2 },
     );
@@ -113,7 +115,7 @@ export default function ProfileGlow({ onNavigate }) {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(doneTimer);
     };
-  }, [reducedMotion]);
+  }, [isMobile, reducedMotion]);
 
   return (
     <section className="hero" aria-label="About me">
@@ -121,8 +123,8 @@ export default function ProfileGlow({ onNavigate }) {
         <div className="hero__avatar-wrap">
           <img
             className="hero__avatar"
-            src="/profile.jpg"
-            alt={`${profile.name} profile photo`}
+            src="/images/profile.webp"
+            alt={profile.name}
             width="160"
             height="160"
           />

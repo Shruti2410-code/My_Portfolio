@@ -44,6 +44,16 @@
   --shadow-card: 0 6px 18px rgba(43, 34, 32, 0.10);
   --shadow-modal: 0 20px 48px rgba(43, 34, 32, 0.28);
 
+  /* Mobile-only bold treatment (used inside the <=768px media query). */
+  --mobile-ink: #1A120B;
+  --mobile-keyword: #6A1220;
+  --mobile-type: #0E4A4B;
+  --mobile-string: #0E4A4B;
+  --mobile-comment: #4A3B27;
+  --mobile-card-shadow: 4px 4px 0 var(--mobile-ink);
+  --mobile-btn-shadow: 3px 3px 0 var(--mobile-ink);
+  --reveal-delay: 0ms; /* set per card by useRevealCards */
+
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 12px;
