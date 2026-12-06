@@ -3,7 +3,7 @@ import contest from '../../data/contest';
 import profile from '../../data/profile';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
-const LINE_DELAY = 100;
+const LINE_DELAY = 250;
 const AUTO_RUN_MS = 400;
 
 const FILE_NAME = 'AboutMe.java';
@@ -68,6 +68,7 @@ function buildOutputLines() {
       tone: 'run',
     },
     { kind: 'done', text: 'Process finished with exit code 0' },
+    { kind: 'success', text: profile.home.buildSuccessLine },
   ];
 }
 

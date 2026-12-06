@@ -1,0 +1,118 @@
+/* Shared interaction polish: hover lift, focus rings, copy toast.
+   Big hero/window containers are deliberately excluded from the lift. */
+
+.hero__cta,
+.hero__stat,
+.run-code__run,
+.run-code__replay,
+.run-code__chip,
+.skills-view__filter,
+.pw-btn,
+.pw-card,
+.pw-envelope,
+.pw-envelope__body,
+.contact-view__copy,
+.contact-view__copy-email,
+.contact-view__primary,
+.contact-view__secondary,
+.topbar__availability,
+.topbar__resume,
+.explorer__social,
+.workspace-empty__action {
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease,
+    background-color 160ms ease, color 160ms ease;
+}
+
+.hero__cta:hover,
+.hero__stat:hover,
+.run-code__run:hover:not(:disabled),
+.run-code__replay:hover:not(:disabled),
+.run-code__chip:hover,
+.skills-view__filter:hover,
+.pw-btn:hover,
+.pw-card:hover,
+.contact-view__copy:hover,
+.contact-view__copy-email:hover,
+.contact-view__primary:hover,
+.contact-view__secondary:hover,
+.topbar__availability:hover,
+.topbar__resume:hover,
+.explorer__social:hover,
+.workspace-empty__action:hover {
+  transform: translateY(-3px);
+  border-color: var(--maroon);
+  box-shadow: var(--shadow-warm);
+}
+
+.pw-envelope:hover .pw-envelope__body,
+.pw-envelope:focus-visible .pw-envelope__body {
+  transform: translateY(-3px);
+  border-color: var(--maroon);
+  box-shadow: var(--shadow-warm);
+}
+
+/* One visible focus ring for every interactive element. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+.topbar__menu:focus-visible,
+.skills-view__entry:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+.palette__search input:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+.crash-404__cta:focus-visible {
+  outline: 2px solid var(--on-maroon);
+  outline-offset: 2px;
+}
+
+/* Bottom-centre, polite status toast for Copy actions. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--statusbar-h) + 16px);
+  z-index: 1200;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border: 1px solid var(--maroon);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  color: var(--text);
+  box-shadow: var(--shadow-warm);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__cta:hover,
+  .hero__stat:hover,
+  .run-code__run:hover,
+  .run-code__replay:hover,
+  .run-code__chip:hover,
+  .skills-view__filter:hover,
+  .pw-btn:hover,
+  .pw-card:hover,
+  .pw-envelope:hover .pw-envelope__body,
+  .contact-view__copy:hover,
+  .contact-view__copy-email:hover,
+  .contact-view__primary:hover,
+  .contact-view__secondary:hover,
+  .topbar__availability:hover,
+  .topbar__resume:hover,
+  .explorer__social:hover,
+  .workspace-empty__action:hover {
+    transform: none;
+  }
+}

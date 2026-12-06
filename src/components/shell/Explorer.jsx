@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import profile from '../../data/profile';
+import { EXPLORER_GROUPS } from '../../data/workspace';
 
 // Shared inline SVG primitives for the IDE shell — no icon library, no image assets.
 const svg = {
@@ -141,11 +142,7 @@ export function LeetCodeIcon() {
   );
 }
 
-const GROUPS = [
-  { label: 'src', ids: ['about', 'skills', 'contact'] },
-  { label: 'workspace', ids: ['projects'] },
-  { label: 'stats', ids: ['contests'] },
-];
+const GROUPS = EXPLORER_GROUPS;
 
 const SOCIALS = [
   { key: 'github', label: 'GitHub', Icon: GitHubIcon },
@@ -219,6 +216,7 @@ export default function Explorer({ tabs = [], activeId, openIds = [], onSelect, 
                         >
                           <FileIcon icon={tab.icon} ext={tab.ext} />
                           <span className="explorer__item-name">{tab.title}</span>
+                          <kbd className="explorer__key" aria-hidden="true">{tab.number}</kbd>
                           {isOpen && <span className="explorer__item-dot" aria-hidden="true" />}
                         </button>
                       </li>

@@ -77,8 +77,9 @@ export const profile = {
   },
   home: {
     runLabel: 'Run',
-    runningLabel: 'Running...',
+    runningLabel: 'Running…',
     runAgainLabel: 'Run again',
+    buildSuccessLine: '[INFO] BUILD SUCCESS',
     outputTitle: 'RUN OUTPUT',
     outputHint: 'Press Run to execute AboutMe.main()',
   },

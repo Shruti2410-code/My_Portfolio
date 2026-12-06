@@ -410,6 +410,24 @@ a {
   white-space: nowrap;
 }
 
+.explorer__key,
+.palette__key {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-card);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.explorer__item--active .explorer__key {
+  border-color: var(--maroon);
+  color: var(--maroon);
+}
+
 .explorer__item-dot {
   width: 5px;
   height: 5px;

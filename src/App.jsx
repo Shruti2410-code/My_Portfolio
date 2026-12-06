@@ -1,4 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import profile from './data/profile';
+import { WORKSPACE_FILES } from './data/workspace';
+import { assembleEmail, copyText } from './utils/clipboard';
 import BootIntro, { hasSeenIntro } from './components/boot/BootIntro';
 import ProfileGlow from './components/home/ProfileGlow';
 import RunCodeBlock from './components/home/RunCodeBlock';
@@ -37,7 +40,7 @@ function EmptyWorkspace({ onOpen, onSearch }) {
   );
 }
 
-function activeView(id, onNavigate) {
+function activeView(id, onNavigate, onCopied) {
   switch (id) {
     case 'about':
       return (
@@ -53,7 +56,7 @@ function activeView(id, onNavigate) {
     case 'contests':
       return <ContestsWindow onNavigate={onNavigate} />;
     case 'contact':
-      return <ContactWindow onNavigate={onNavigate} />;
+      return <ContactWindow onNavigate={onNavigate} onCopied={onCopied} />;
     default:
       return null;
   }
@@ -63,6 +66,8 @@ export default function App() {
   const [introDone, setIntroDone] = useState(() => hasSeenIntro());
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [toast, setToast] = useState('');
+  const toastTimer = useRef(null);
   const { tabs, openIds, activeId, openTab, closeTab, selectTab } = useWorkspaceTabs(
     ['about', 'projects'],
     'about',
@@ -91,6 +96,48 @@ export default function App() {
     },
     [selectTab],
   );
+
+  const showCopied = useCallback(() => {
+    setToast('Copied');
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(''), 2000);
+  }, []);
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await copyText(assembleEmail(profile.emailParts));
+      showCopied();
+    } catch {
+      // Clipboard can be blocked; the mailto link remains available.
+    }
+  }, [showCopied]);
+
+  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
+
+  // Number keys jump to files in explorer order, but never while typing or in a modal.
+  useEffect(() => {
+    const onNumberKey = (event) => {
+      if (!introDone || !/^[1-9]$/.test(event.key)) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+      ) {
+        return;
+      }
+      if (paletteOpen || mobileMenuOpen || document.querySelector('[aria-modal="true"]')) return;
+
+      const file = WORKSPACE_FILES[Number(event.key) - 1];
+      if (!file) return;
+      event.preventDefault();
+      handleNavigate(file.id);
+    };
+
+    window.addEventListener('keydown', onNumberKey);
+    return () => window.removeEventListener('keydown', onNumberKey);
+  }, [handleNavigate, introDone, mobileMenuOpen, paletteOpen]);
 
   const activeTab = useMemo(() => tabs.find((tab) => tab.id === activeId) ?? null, [tabs, activeId]);
 
@@ -127,7 +174,7 @@ export default function App() {
           {isNotFound ? (
             <NotFound />
           ) : activeId ? (
-            activeView(activeId, handleNavigate)
+            activeView(activeId, handleNavigate, showCopied)
           ) : (
             <EmptyWorkspace onOpen={openTab} onSearch={() => setPaletteOpen(true)} />
           )}
@@ -139,7 +186,13 @@ export default function App() {
         onClose={() => setPaletteOpen(false)}
         tabs={tabs}
         onSelect={handleNavigate}
+        onCopyEmail={handleCopyEmail}
       />
+      {toast && (
+        <div className="toast" role="status" aria-live="polite">
+          {toast}
+        </div>
+      )}
     </div>
   );
 }

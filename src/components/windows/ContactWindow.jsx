@@ -1,32 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import profile from '../../data/profile';
-
-function assembleEmail(parts) {
-  if (!Array.isArray(parts) || parts.length === 0) return '';
-  if (parts.length === 2) return `${parts[0]}@${parts[1]}`;
-  return parts.join(' ');
-}
+import { assembleEmail, copyText } from '../../utils/clipboard';
 
 function displayUrl(url) {
   if (typeof url !== 'string' || !url) return '';
   return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
-}
-
-async function copyText(value) {
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(value);
-    return;
-  }
-
-  const textarea = document.createElement('textarea');
-  textarea.value = value;
-  textarea.setAttribute('readonly', '');
-  textarea.style.position = 'absolute';
-  textarea.style.left = '-9999px';
-  document.body.appendChild(textarea);
-  textarea.select();
-  document.execCommand('copy');
-  document.body.removeChild(textarea);
 }
 
 function ContactIcon({ kind }) {
@@ -75,7 +53,7 @@ function ContactIcon({ kind }) {
   );
 }
 
-function ContactCard({ label, value, href, icon, external }) {
+function ContactCard({ label, value, href, icon, external, onCopied }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef(null);
 
@@ -86,6 +64,7 @@ function ContactCard({ label, value, href, icon, external }) {
     try {
       await copyText(value);
       setCopied(true);
+      onCopied?.();
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setCopied(false), 1500);
     } catch {
@@ -126,9 +105,18 @@ function ContactCard({ label, value, href, icon, external }) {
   );
 }
 
-export default function ContactWindow({ onNavigate }) {
+export default function ContactWindow({ onNavigate, onCopied }) {
   const email = assembleEmail(profile.emailParts);
   const links = profile.links ?? {};
+
+  const copyEmail = async () => {
+    try {
+      await copyText(email);
+      onCopied?.();
+    } catch {
+      // Clipboard can be blocked; the mailto link still works.
+    }
+  };
 
   return (
     <div className="contact-view">
@@ -153,13 +141,43 @@ export default function ContactWindow({ onNavigate }) {
       </section>
 
       <div className="contact-view__grid">
-        <ContactCard label="Email" value={email} href={email ? `mailto:${email}` : null} icon="email" />
-        <ContactCard label="LinkedIn" value={displayUrl(links.linkedin)} href={links.linkedin} icon="linkedin" external />
-        <ContactCard label="GitHub" value={displayUrl(links.github)} href={links.github} icon="github" external />
-        <ContactCard label="LeetCode" value={displayUrl(links.leetcode)} href={links.leetcode} icon="leetcode" external />
+        <ContactCard
+          label="Email"
+          value={email}
+          href={email ? `mailto:${email}` : null}
+          icon="email"
+          onCopied={onCopied}
+        />
+        <ContactCard
+          label="LinkedIn"
+          value={displayUrl(links.linkedin)}
+          href={links.linkedin}
+          icon="linkedin"
+          external
+          onCopied={onCopied}
+        />
+        <ContactCard
+          label="GitHub"
+          value={displayUrl(links.github)}
+          href={links.github}
+          icon="github"
+          external
+          onCopied={onCopied}
+        />
+        <ContactCard
+          label="LeetCode"
+          value={displayUrl(links.leetcode)}
+          href={links.leetcode}
+          icon="leetcode"
+          external
+          onCopied={onCopied}
+        />
       </div>
 
       <footer className="contact-view__actions">
+        <button type="button" className="contact-view__copy-email" onClick={copyEmail}>
+          Copy email
+        </button>
         <a className="contact-view__primary" href={profile.resume} download="Shruti_Prajapati_Resume.pdf">
           Download Resume (PDF)
         </a>

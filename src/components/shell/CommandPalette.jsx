@@ -7,7 +7,8 @@ const SEARCH_LABEL = 'Search files or jump...';
 const QUICK_ACTION_HINT = 'Quick action';
 
 const ACTIONS = [
-  { key: 'action-resume', label: 'Download Resume.pdf', hint: QUICK_ACTION_HINT, icon: 'pdf', ext: 'pdf', href: profile.resume },
+  { key: 'action-copy-email', label: 'Copy email', hint: QUICK_ACTION_HINT, icon: 'mail', ext: 'java', action: 'copy-email' },
+  { key: 'action-resume', label: 'Open Resume.pdf', hint: QUICK_ACTION_HINT, icon: 'pdf', ext: 'pdf', href: profile.resume },
   { key: 'action-github', label: 'Open GitHub', hint: QUICK_ACTION_HINT, icon: 'github', ext: 'link', href: profile.links.github },
   { key: 'action-linkedin', label: 'Open LinkedIn', hint: QUICK_ACTION_HINT, icon: 'linkedin', ext: 'link', href: profile.links.linkedin },
   { key: 'action-leetcode', label: 'Open LeetCode', hint: QUICK_ACTION_HINT, icon: 'leetcode', ext: 'link', href: profile.links.leetcode },
@@ -20,10 +21,12 @@ function ResultIcon({ entry }) {
   return <FileIcon icon={entry.icon} ext={entry.ext} />;
 }
 
-export default function CommandPalette({ open, onClose, tabs, onSelect }) {
+export default function CommandPalette({ open, onClose, tabs, onSelect, onCopyEmail }) {
   const [query, setQuery] = useState('');
   const [highlighted, setHighlighted] = useState(0);
   const inputRef = useRef(null);
+  const dialogRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
   const entries = useMemo(() => {
     const source = Array.isArray(tabs) && tabs.length ? tabs : TAB_DEFS;
@@ -32,6 +35,7 @@ export default function CommandPalette({ open, onClose, tabs, onSelect }) {
       id: tab.id,
       label: tab.title,
       hint: `${tab.folder} / ${tab.ext}`,
+      keyHint: String(tab.number),
       icon: tab.icon,
       ext: tab.ext,
     }));
@@ -45,12 +49,20 @@ export default function CommandPalette({ open, onClose, tabs, onSelect }) {
     return entries.filter((entry) => `${entry.label} ${entry.hint}`.toLowerCase().includes(needle));
   }, [entries, query]);
 
+  // Remember the trigger so focus can be restored when the dialog closes.
   useEffect(() => {
     if (!open) return undefined;
+    previousFocusRef.current = document.activeElement;
     setQuery('');
     setHighlighted(0);
     inputRef.current?.focus();
-    return undefined;
+
+    return () => {
+      const previous = previousFocusRef.current;
+      if (previous && typeof previous.focus === 'function') {
+        window.requestAnimationFrame(() => previous.focus());
+      }
+    };
   }, [open]);
 
   useEffect(() => {
@@ -62,7 +74,9 @@ export default function CommandPalette({ open, onClose, tabs, onSelect }) {
   const activate = (entry) => {
     if (!entry) return;
 
-    if (entry.href) {
+    if (entry.action === 'copy-email') {
+      onCopyEmail?.();
+    } else if (entry.href) {
       window.open(entry.href, '_blank', 'noopener,noreferrer');
     } else {
       onSelect?.(entry.id);
@@ -75,6 +89,24 @@ export default function CommandPalette({ open, onClose, tabs, onSelect }) {
     if (event.key === 'Escape') {
       event.preventDefault();
       onClose?.();
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      // Keep Tab inside the modal until it is dismissed.
+      const focusables = Array.from(
+        dialogRef.current?.querySelectorAll('button, input, [href], [tabindex]:not([tabindex="-1"])') ?? [],
+      ).filter((element) => !element.disabled);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
       return;
     }
 
@@ -108,6 +140,7 @@ export default function CommandPalette({ open, onClose, tabs, onSelect }) {
         role="dialog"
         aria-modal="true"
         aria-label="Quick jump"
+        ref={dialogRef}
         onKeyDown={handleKeyDown}
       >
         <div className="palette__search">
@@ -144,6 +177,7 @@ export default function CommandPalette({ open, onClose, tabs, onSelect }) {
             >
               <ResultIcon entry={entry} />
               <span className="palette__item-label">{entry.label}</span>
+              {entry.keyHint && <kbd className="palette__key" aria-hidden="true">{entry.keyHint}</kbd>}
               <span className="palette__item-hint">{entry.hint}</span>
             </button>
           ))}

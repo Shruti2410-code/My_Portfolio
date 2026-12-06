@@ -120,7 +120,7 @@
 
 .skills-view__ln {
   padding-right: 10px;
-  color: var(--text-dim);
+  color: var(--text-faint);
   text-align: right;
   font-variant-numeric: tabular-nums;
   user-select: none;
@@ -748,6 +748,26 @@ a.contact-view__card-link:hover {
   gap: 12px;
   flex-wrap: wrap;
   padding-top: 4px;
+}
+
+.contact-view__copy-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border: 1px solid var(--maroon);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-view__copy-email:hover {
+  border-color: var(--maroon-hover);
+  background: var(--bg-card);
 }
 
 .contact-view__primary,

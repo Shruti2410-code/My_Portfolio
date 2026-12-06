@@ -26,6 +26,12 @@ export default function EditorTabs({ tabs = [], openIds = [], activeId, onSelect
             tabIndex={isActive ? 0 : -1}
             className={`editor-tab${isActive ? ' editor-tab--active' : ''}`}
             onClick={() => onSelect?.(id)}
+            onAuxClick={(event) => {
+              if (event.button === 1) {
+                event.preventDefault();
+                onClose?.(id);
+              }
+            }}
             onKeyDown={(event) => handleKeyDown(event, id)}
           >
             <FileIcon icon={tab.icon} ext={tab.ext} />

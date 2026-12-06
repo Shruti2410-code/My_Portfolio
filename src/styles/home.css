@@ -327,13 +327,13 @@
   align-items: center;
   gap: 7px;
   padding: 6px 11px;
-  border: 1px solid var(--run);
+  border: 1px solid var(--maroon);
   border-radius: var(--radius-sm);
-  background: var(--run-soft);
-  color: var(--run);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
+  background: var(--maroon-soft);
+  color: var(--maroon);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -362,20 +362,21 @@
   overflow: auto;
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1.6;
 }
 
 .run-code__line {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-columns: 44px minmax(0, 1fr);
   min-width: max-content;
   padding-right: 12px;
 }
 
 .run-code__ln {
   padding-right: 10px;
-  color: var(--text-dim);
+  color: var(--text-faint);
   text-align: right;
   user-select: none;
 }
@@ -385,47 +386,46 @@
 }
 
 .code-token--keyword {
-  color: var(--keyword);
+  color: var(--maroon);
 }
 
-.code-token--type {
-  color: var(--type);
-}
-
+.code-token--type,
 .code-token--string {
-  color: var(--string);
+  color: var(--teal);
 }
 
 .code-token--number {
-  color: var(--number);
+  color: var(--text-2);
 }
 
 .code-token--comment {
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-style: italic;
 }
 
 .run-code__output-title {
-  color: var(--text-muted);
+  color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
 }
 
 .run-code__replay {
-  padding: 3px 8px;
-  border: 1px solid var(--border-strong);
+  padding: 4px 9px;
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--text-dim);
+  background: var(--bg-card);
+  color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .run-code__replay:hover:not(:disabled) {
-  border-color: var(--run);
-  color: var(--run);
+  border-color: var(--maroon);
+  color: var(--maroon);
 }
 
 .run-code__replay:disabled {
@@ -435,11 +435,12 @@
 
 .run-code__output-body {
   flex: 1;
-  min-height: 190px;
+  min-height: 230px;
   padding: 12px 14px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .run-code__output-placeholder {
@@ -455,30 +456,37 @@
 }
 
 .run-code__output-line--jvm {
-  color: var(--info);
+  color: var(--teal);
 }
 
 .run-code__output-line--pair {
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-columns: 104px minmax(0, 1fr);
   gap: 8px;
 }
 
 .run-code__output-key {
-  color: var(--info);
+  color: var(--maroon);
+  font-weight: 700;
 }
 
 .run-code__output-value {
-  color: var(--white);
+  color: var(--text);
 }
 
 .run-code__output-value--run {
-  color: var(--run);
+  color: var(--green-text);
 }
 
 .run-code__output-line--done {
   margin-top: 6px;
-  color: var(--run);
+  color: var(--green-text);
+}
+
+.run-code__output-line--success {
+  margin-top: 2px;
+  color: var(--green-text);
+  font-weight: 700;
 }
 
 .run-code__quick {
@@ -493,9 +501,10 @@
 }
 
 .run-code__quick-label {
-  color: var(--text-dim);
+  color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .run-code__quick-chips {
@@ -506,18 +515,19 @@
 
 .run-code__chip {
   padding: 4px 9px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  color: var(--text-muted);
+  background: var(--bg-card);
+  color: var(--text-2);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .run-code__chip:hover {
-  border-color: var(--info);
-  color: var(--info);
+  border-color: var(--maroon);
+  color: var(--maroon);
 }
 
 /* ---------- Visible focus states ---------- */

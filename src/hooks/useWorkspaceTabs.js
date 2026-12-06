@@ -1,14 +1,8 @@
 import { useCallback, useState } from 'react';
+import { WORKSPACE_FILES } from '../data/workspace';
 
-// Ordered IDE editor definitions. File names and folders are generic UI labels;
-// personal content lives in src/data/.
-export const TAB_DEFS = [
-  { id: 'about', title: 'AboutMe.java', shortTitle: 'About', folder: 'src', ext: 'java', icon: 'java' },
-  { id: 'projects', title: 'Projects.md', shortTitle: 'Projects', folder: 'workspace', ext: 'md', icon: 'folder' },
-  { id: 'skills', title: 'Skills.java', shortTitle: 'Skills', folder: 'src', ext: 'java', icon: 'bolt' },
-  { id: 'contests', title: 'Contests.json', shortTitle: 'Contests', folder: 'stats', ext: 'json', icon: 'trophy' },
-  { id: 'contact', title: 'Contact.java', shortTitle: 'Contact', folder: 'src', ext: 'java', icon: 'mail' },
-];
+// Kept for existing imports; the ordered definitions now live in src/data/.
+export const TAB_DEFS = WORKSPACE_FILES;
 
 export function useWorkspaceTabs(initialOpen = ['about', 'projects'], initialActive = 'about') {
   const [state, setState] = useState(() => {
@@ -28,7 +22,8 @@ export function useWorkspaceTabs(initialOpen = ['about', 'projects'], initialAct
   const closeTab = useCallback((id) => {
     setState((prev) => {
       const index = prev.openIds.indexOf(id);
-      if (index === -1) return prev;
+      // The workspace always keeps at least one file open.
+      if (index === -1 || prev.openIds.length === 1) return prev;
 
       const openIds = prev.openIds.filter((tabId) => tabId !== id);
       let activeId = prev.activeId;
