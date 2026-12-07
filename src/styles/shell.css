@@ -298,6 +298,38 @@ a {
   color: var(--accent-line);
 }
 
+/* Quick light/dark switch. Shares the picker's theme state, not its own. */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-chrome);
+  border-radius: var(--radius-sm);
+  background: var(--bg-chrome-card);
+  color: var(--chrome-text);
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-line);
+  background: var(--bg-sidebar-active);
+  color: var(--accent-line);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
 /* ---------- Explorer ---------- */
 
 .explorer__backdrop {

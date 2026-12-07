@@ -1,5 +1,6 @@
 import profile from '../../data/profile';
 import { FileIcon, MenuIcon, SearchIcon } from './Explorer';
+import ThemeToggle from './ThemeToggle';
 
 const RESUME_LABEL = 'Resume.pdf';
 const AVAILABILITY_LABEL = 'Open to SDE Roles';
@@ -14,6 +15,8 @@ export default function TopBar({
   onOpenPalette,
   onOpenTab,
   activeTab,
+  theme,
+  onThemeChange,
   condensed = false,
 }) {
   return (
@@ -64,6 +67,7 @@ export default function TopBar({
           <FileIcon icon="pdf" ext="pdf" />
           <span>{RESUME_LABEL}</span>
         </a>
+        <ThemeToggle theme={theme} onChange={onThemeChange} />
       </div>
 
       {/* Mobile-only states: CSS swaps these at <=768px. */}
@@ -79,6 +83,12 @@ export default function TopBar({
           <span className="topbar__status-dot" aria-hidden="true" />
           <span>{MOBILE_AVAILABILITY_LABEL}</span>
         </button>
+        <ThemeToggle
+          theme={theme}
+          onChange={onThemeChange}
+          mobile
+          tabIndex={condensed ? -1 : 0}
+        />
       </div>
 
       <div
@@ -108,6 +118,12 @@ export default function TopBar({
         >
           Resume
         </a>
+        <ThemeToggle
+          theme={theme}
+          onChange={onThemeChange}
+          mobile
+          tabIndex={condensed ? 0 : -1}
+        />
       </div>
     </header>
   );

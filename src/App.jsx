@@ -204,6 +204,8 @@ export default function App() {
         onOpenPalette={() => setPaletteOpen(true)}
         onOpenTab={handleNavigate}
         activeTab={activeTab}
+        theme={theme}
+        onThemeChange={setTheme}
         condensed={topbarCondensed}
       />
       <Explorer

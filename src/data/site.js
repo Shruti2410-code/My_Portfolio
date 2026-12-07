@@ -10,6 +10,15 @@ export const THEMES = [
   { id: 'midnight', label: 'Midnight' },
 ];
 
+// The quick top-bar switch reuses the same two IDs as the picker, so both
+// controls always stay in sync and useTheme keeps one persisted value.
+export const LIGHT_THEME_ID = 'parchment';
+export const DARK_THEME_ID = 'midnight';
+export const THEME_TOGGLE_LABEL = {
+  toDark: 'Switch to dark theme',
+  toLight: 'Switch to light theme',
+};
+
 // Gatekeeper "how it's built" request-path diagram. All diagram copy lives here.
 export const GATEKEEPER_DIAGRAM = {
   title: 'Request path',
