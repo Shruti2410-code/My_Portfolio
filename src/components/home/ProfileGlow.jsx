@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import heroStats from '../../data/stats';
-import profile from '../../data/profile';
+import { ABOUT, CONTACT } from '../../data/site';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
 const TYPE_MS = 70;
@@ -8,15 +8,7 @@ const ERASE_MS = 40;
 const HOLD_MS = 1400;
 const COUNT_MS = 1200;
 
-const ROLES = profile.roles?.length ? profile.roles : [profile.role];
-
-// Generic UI chrome lives here; all personal text and numbers come from src/data/.
-const GREETING = '// available for SDE roles';
-const RESUME_LABEL = 'Resume.pdf';
-const VIEW_PROJECTS_LABEL = 'View Projects';
-const CONTACT_LABEL = 'Contact Me';
-const AVAILABLE_LABEL = 'Available for work';
-const AVAILABLE_TOOLTIP = 'Open to SDE roles';
+const ROLES = ABOUT.roles?.length ? ABOUT.roles : [ABOUT.role];
 
 // easeOutCubic: quick at the start, gently settling on the exact final number.
 function easeOutCubic(progress) {
@@ -124,22 +116,22 @@ export default function ProfileGlow({ onNavigate }) {
           <img
             className="hero__avatar"
             src="/images/profile.webp"
-            alt={profile.name}
+            alt={ABOUT.name}
             width="160"
             height="160"
           />
           <span
             className="hero__status"
             role="img"
-            aria-label={AVAILABLE_LABEL}
-            title={AVAILABLE_TOOLTIP}
-            data-tooltip={AVAILABLE_TOOLTIP}
+            aria-label={ABOUT.availableLabel}
+            title={ABOUT.availableTooltip}
+            data-tooltip={ABOUT.availableTooltip}
           />
         </div>
 
         <div className="hero__content">
-          <p className="hero__greeting">{GREETING}</p>
-          <h1 className="hero__name">{profile.name}</h1>
+          <p className="hero__greeting">{ABOUT.greeting}</p>
+          <h1 className="hero__name">{ABOUT.name}</h1>
           <p className="hero__role">
             <span className="sr-only">{ROLES.join(', ')}</span>
             <span aria-hidden="true" className="hero__role-animated">
@@ -147,7 +139,8 @@ export default function ProfileGlow({ onNavigate }) {
               <span className="hero__cursor">|</span>
             </span>
           </p>
-          <p className="hero__tagline">{profile.tagline}</p>
+          <p className="hero__tagline">{ABOUT.summary}</p>
+          <p className="hero__tagline">{ABOUT.educationLine}</p>
 
           <div className="hero__actions">
             <button
@@ -155,22 +148,22 @@ export default function ProfileGlow({ onNavigate }) {
               className="hero__cta hero__cta--primary"
               onClick={() => onNavigate?.('projects')}
             >
-              {VIEW_PROJECTS_LABEL} <span aria-hidden="true">→</span>
+              {ABOUT.viewProjectsLabel} <span aria-hidden="true">→</span>
             </button>
             <a
               className="hero__cta hero__cta--secondary"
-              href={profile.resume}
+              href={CONTACT.resumePath}
               target="_blank"
               rel="noreferrer"
             >
-              {RESUME_LABEL}
+              {ABOUT.resumeLinkLabel}
             </a>
             <button
               type="button"
               className="hero__cta hero__cta--ghost"
               onClick={() => onNavigate?.('contact')}
             >
-              {CONTACT_LABEL}
+              {ABOUT.contactLabel}
             </button>
           </div>
         </div>

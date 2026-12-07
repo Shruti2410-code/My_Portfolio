@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import profile from '../../data/profile';
+import { CONTACT } from '../../data/site';
 import { assembleEmail, copyText } from '../../utils/clipboard';
 
 function displayUrl(url) {
@@ -87,7 +87,7 @@ function ContactCard({ label, value, href, icon, external, onCopied }) {
           onClick={handleCopy}
           aria-label={`Copy ${label}`}
         >
-          {copied ? '✓ Copied' : 'Copy'}
+          {copied ? CONTACT.labels.copied : CONTACT.labels.copy}
         </button>
       </div>
       {href ? (
@@ -106,8 +106,8 @@ function ContactCard({ label, value, href, icon, external, onCopied }) {
 }
 
 export default function ContactWindow({ onNavigate, onCopied }) {
-  const email = assembleEmail(profile.emailParts);
-  const links = profile.links ?? {};
+  const email = assembleEmail(CONTACT.emailParts);
+  const links = CONTACT.links ?? {};
 
   const copyEmail = async () => {
     try {
@@ -127,29 +127,29 @@ export default function ContactWindow({ onNavigate, onCopied }) {
             <path d="M14 3v5h5" />
             <path d="m10 13 2 2-2 2M15 17h2" />
           </svg>
-          <span>Contact.java</span>
+          <span>{CONTACT.file}</span>
         </div>
-        <span className="contact-view__file-note">// say hello</span>
+        <span className="contact-view__file-note">{CONTACT.note}</span>
       </div>
 
       <section className="contact-view__banner">
         <span className="contact-view__banner-dot" aria-hidden="true" />
         <div className="contact-view__banner-text">
-          <p className="contact-view__banner-title">Open to SDE &amp; Java Backend Roles</p>
-          <p className="contact-view__banner-note">Fastest response via Email or LinkedIn.</p>
+          <p className="contact-view__banner-title">{CONTACT.banner.title}</p>
+          <p className="contact-view__banner-note">{CONTACT.banner.note}</p>
         </div>
       </section>
 
       <div className="contact-view__grid">
         <ContactCard
-          label="Email"
+          label={CONTACT.labels.email}
           value={email}
           href={email ? `mailto:${email}` : null}
           icon="email"
           onCopied={onCopied}
         />
         <ContactCard
-          label="LinkedIn"
+          label={CONTACT.labels.linkedin}
           value={displayUrl(links.linkedin)}
           href={links.linkedin}
           icon="linkedin"
@@ -157,7 +157,7 @@ export default function ContactWindow({ onNavigate, onCopied }) {
           onCopied={onCopied}
         />
         <ContactCard
-          label="GitHub"
+          label={CONTACT.labels.github}
           value={displayUrl(links.github)}
           href={links.github}
           icon="github"
@@ -165,7 +165,7 @@ export default function ContactWindow({ onNavigate, onCopied }) {
           onCopied={onCopied}
         />
         <ContactCard
-          label="LeetCode"
+          label={CONTACT.labels.leetcode}
           value={displayUrl(links.leetcode)}
           href={links.leetcode}
           icon="leetcode"
@@ -176,13 +176,17 @@ export default function ContactWindow({ onNavigate, onCopied }) {
 
       <footer className="contact-view__actions">
         <button type="button" className="contact-view__copy-email" onClick={copyEmail}>
-          Copy email
+          {CONTACT.labels.copyEmail}
         </button>
-        <a className="contact-view__primary" href={profile.resume} download="Shruti_Prajapati_Resume.pdf">
-          Download Resume (PDF)
+        <a
+          className="contact-view__primary"
+          href={CONTACT.resumePath}
+          download={CONTACT.resumeFileName}
+        >
+          {CONTACT.labels.resume}
         </a>
         <a className="contact-view__secondary" href={email ? `mailto:${email}` : undefined}>
-          Send Email Directly
+          {CONTACT.labels.sendEmail}
         </a>
       </footer>
     </div>

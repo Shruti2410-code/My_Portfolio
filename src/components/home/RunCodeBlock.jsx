@@ -1,21 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import contest from '../../data/contest';
-import profile from '../../data/profile';
+import { ABOUT, RUN_CODE } from '../../data/site';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
 const LINE_DELAY = 250;
 const AUTO_RUN_MS = 400;
-
-const FILE_NAME = 'AboutMe.java';
-const JAVA_BADGE = 'Java 21';
-const CONSOLE_TITLE = 'CONSOLE · JVM OUTPUT';
-const QUICK_INSPECT_LABEL = 'Quick inspect:';
-const BOOTING_TEXT = '> starting JVM...';
-const QUICK_COMMANDS = [
-  { label: '> open projects', tab: 'projects' },
-  { label: '> show skills', tab: 'skills' },
-  { label: '> view contests', tab: 'contests' },
-];
 
 const KEYWORDS = new Set([
   'public',
@@ -36,11 +25,11 @@ function buildJavaCode() {
   return [
     '// AboutMe.java — Java 21',
     'public class AboutMe {',
-    `    final String name = "${profile.name}";`,
-    `    String role = "${profile.codeRole}";`,
-    `    String building = "${profile.building}";`,
+    `    final String name = "${ABOUT.name}";`,
+    `    String role = "${ABOUT.codeRole}";`,
+    `    String building = "${ABOUT.building}";`,
     `    int leetCodeRating = ${contest.rating};`,
-    `    boolean openToSDE = ${profile.openToSDE};`,
+    `    boolean openToSDE = ${ABOUT.openToSDE};`,
     '    List<String> focus = List.of("Java", "Spring Boot");',
     '',
     '    public static void main(String[] args) {',
@@ -52,23 +41,23 @@ function buildJavaCode() {
 
 function buildOutputLines() {
   return [
-    { kind: 'jvm', text: '[JVM] executing AboutMe.main()' },
-    { kind: 'pair', key: 'Name', value: profile.name },
-    { kind: 'pair', key: 'Role', value: profile.codeRole },
-    { kind: 'pair', key: 'Building', value: profile.building },
+    { kind: 'jvm', text: RUN_CODE.jvm },
+    { kind: 'pair', key: RUN_CODE.keys.name, value: ABOUT.name },
+    { kind: 'pair', key: RUN_CODE.keys.role, value: ABOUT.codeRole },
+    { kind: 'pair', key: RUN_CODE.keys.building, value: ABOUT.building },
     {
       kind: 'pair',
-      key: 'LeetCode',
+      key: RUN_CODE.keys.leetcode,
       value: `${contest.rating} rating | Top ${contest.topPercent}%`,
     },
     {
       kind: 'pair',
-      key: 'Status',
-      value: profile.openToSDE ? 'Open to SDE roles' : 'Not looking for SDE roles',
+      key: RUN_CODE.keys.status,
+      value: ABOUT.openToSDE ? RUN_CODE.statusOn : RUN_CODE.statusOff,
       tone: 'run',
     },
-    { kind: 'done', text: 'Process finished with exit code 0' },
-    { kind: 'success', text: profile.home.buildSuccessLine },
+    { kind: 'done', text: RUN_CODE.done },
+    { kind: 'success', text: RUN_CODE.success },
   ];
 }
 
@@ -193,18 +182,18 @@ export default function RunCodeBlock({ onNavigate }) {
 
   const buttonLabel =
     status === 'running'
-      ? profile.home.runningLabel
+      ? RUN_CODE.run.running
       : status === 'done'
-        ? profile.home.runAgainLabel
-        : profile.home.runLabel;
+        ? RUN_CODE.run.again
+        : RUN_CODE.run.start;
 
   return (
     <div className="run-code">
       <div className="run-code__editor">
         <div className="run-code__header">
           <div className="run-code__file-group">
-            <span className="run-code__file">{FILE_NAME}</span>
-            <span className="run-code__badge">{JAVA_BADGE}</span>
+            <span className="run-code__file">{RUN_CODE.fileName}</span>
+            <span className="run-code__badge">{RUN_CODE.badge}</span>
           </div>
           <button
             type="button"
@@ -235,20 +224,20 @@ export default function RunCodeBlock({ onNavigate }) {
 
       <div className="run-code__output">
         <div className="run-code__output-header">
-          <span className="run-code__output-title">{CONSOLE_TITLE}</span>
+          <span className="run-code__output-title">{RUN_CODE.consoleTitle}</span>
           <button
             type="button"
             className="run-code__replay"
             onClick={run}
             disabled={status === 'running'}
           >
-            {status === 'running' ? profile.home.runningLabel : profile.home.runAgainLabel}
+            {status === 'running' ? RUN_CODE.run.running : RUN_CODE.run.again}
           </button>
         </div>
 
         <div className="run-code__output-body" aria-live="polite">
           {visibleCount === 0 && (
-            <p className="run-code__output-placeholder">{BOOTING_TEXT}</p>
+            <p className="run-code__output-placeholder">{RUN_CODE.booting}</p>
           )}
           {outputLines.slice(0, visibleCount).map((line, index) => (
             <p
@@ -274,9 +263,9 @@ export default function RunCodeBlock({ onNavigate }) {
         </div>
 
         <div className="run-code__quick">
-          <span className="run-code__quick-label">{QUICK_INSPECT_LABEL}</span>
+          <span className="run-code__quick-label">{RUN_CODE.quickLabel}</span>
           <div className="run-code__quick-chips">
-            {QUICK_COMMANDS.map((command) => (
+            {RUN_CODE.quickCommands.map((command) => (
               <button
                 key={command.tab}
                 type="button"

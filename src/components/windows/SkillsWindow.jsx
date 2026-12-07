@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import profile from '../../data/profile';
+import { SKILLS } from '../../data/site';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
-const CATEGORIES = ['All', 'Core', 'Backend', 'Database'];
+const CATEGORIES = [SKILLS.allLabel, ...SKILLS.groups.map((group) => group.category)];
 
 function lineNumber(index) {
   return String(index + 1).padStart(2, '0');
@@ -10,12 +10,15 @@ function lineNumber(index) {
 
 export default function SkillsWindow({ onNavigate }) {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const [category, setCategory] = useState('All');
+  const [category, setCategory] = useState(SKILLS.allLabel);
 
-  const skills = Array.isArray(profile.skills) ? profile.skills : [];
+  const skills = SKILLS.groups;
   const visible = skills
     .map((skill, index) => ({ skill, index }))
-    .filter(({ skill }) => category === 'All' || skill.category === category);
+    .filter(({ skill }) => category === SKILLS.allLabel || skill.category === category);
+  const footer = SKILLS.footerTemplate
+    .replace('{visible}', visible.length)
+    .replace('{total}', skills.length);
 
   return (
     <div className="skills-view">
@@ -26,9 +29,9 @@ export default function SkillsWindow({ onNavigate }) {
             <path d="M14 3v5h5" />
             <path d="m10 13 2 2-2 2M15 17h2" />
           </svg>
-          <span>Skills.java</span>
+          <span>{SKILLS.file}</span>
         </div>
-        <div className="skills-view__filters" role="group" aria-label="Filter skills by category">
+        <div className="skills-view__filters" role="group" aria-label={SKILLS.filterLabel}>
           {CATEGORIES.map((item) => (
             <button
               key={item}
@@ -46,27 +49,25 @@ export default function SkillsWindow({ onNavigate }) {
       <div
         className={`skills-view__editor${reducedMotion ? '' : ' skills-view__editor--animated'}`}
       >
-        {visible.length === 0 && <p className="skills-view__empty">// no skills in this category</p>}
+        {visible.length === 0 && <p className="skills-view__empty">{SKILLS.empty}</p>}
 
         {visible.map(({ skill, index }, rowIndex) => (
           <div
-            key={`${skill.value}-${index}`}
+            key={skill.category}
             className="skills-view__entry"
             style={{ '--i': rowIndex }}
             tabIndex={0}
-            aria-label={`${skill.sentence} ${skill.value}. ${skill.proof}`}
+            aria-label={`${skill.category}: ${skill.values.join(', ')}`}
           >
             <div className="skills-view__row">
               <span className="skills-view__ln" aria-hidden="true">{lineNumber(index)}</span>
               <span className="skills-view__code">
-                <span className="skills-view__sentence">{skill.sentence}</span>
+                <span className="skills-view__sentence">{skill.category}</span>
                 <span className="skills-view__arrow" aria-hidden="true">-&gt;</span>
-                <span className="skills-view__value">[{skill.value}]</span>
+                {skill.values.map((value) => (
+                  <span key={value} className="skills-view__value">[{value}]</span>
+                ))}
               </span>
-            </div>
-            <div className="skills-view__proof">
-              <span className="skills-view__ln" aria-hidden="true" />
-              <span className="skills-view__code skills-view__proof-code">// {skill.proof}</span>
             </div>
           </div>
         ))}
@@ -79,9 +80,7 @@ export default function SkillsWindow({ onNavigate }) {
         </div>
       </div>
 
-      <p className="skills-view__footer">
-        // {visible.length} of {skills.length} skills · proofs visible
-      </p>
+      <p className="skills-view__footer">{footer}</p>
     </div>
   );
 }
