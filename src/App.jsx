@@ -11,6 +11,7 @@ import Explorer from './components/shell/Explorer';
 import TopBar from './components/shell/TopBar';
 import EditorTabs from './components/shell/EditorTabs';
 import Taskbar from './components/shell/Taskbar';
+import ThemePicker from './components/shell/ThemePicker';
 import CommandPalette from './components/shell/CommandPalette';
 import ContactWindow from './components/windows/ContactWindow';
 import ContestsWindow from './components/windows/ContestsWindow';
@@ -19,6 +20,7 @@ import ProjectsWindow from './components/windows/ProjectsWindow';
 import SkillsWindow from './components/windows/SkillsWindow';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { useRevealCards } from './hooks/useRevealCards';
+import { useTheme } from './hooks/useTheme';
 import { useWorkspaceTabs } from './hooks/useWorkspaceTabs';
 
 const isNotFound = !['/', '/index.html'].includes(window.location.pathname);
@@ -67,6 +69,7 @@ function activeView(id, onNavigate, onCopied) {
 }
 
 export default function App() {
+  const [theme, setTheme] = useTheme();
   const [introDone, setIntroDone] = useState(() => hasSeenIntro());
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -224,11 +227,14 @@ export default function App() {
             {isNotFound ? (
               <NotFound />
             ) : (
-              <MobileWorkspace
-                containerRef={mobileRef}
-                onNavigate={handleNavigate}
-                onCopied={showCopied}
-              />
+              <>
+                <ThemePicker theme={theme} onChange={setTheme} variant="inline" />
+                <MobileWorkspace
+                  containerRef={mobileRef}
+                  onNavigate={handleNavigate}
+                  onCopied={showCopied}
+                />
+              </>
             )}
           </div>
         ) : (
@@ -243,7 +249,12 @@ export default function App() {
           </div>
         )}
       </main>
-      <Taskbar activeTab={activeTab} onOpenTab={handleNavigate} />
+      <Taskbar
+        activeTab={activeTab}
+        onOpenTab={handleNavigate}
+        theme={theme}
+        onThemeChange={setTheme}
+      />
       {isMobile && <MobileTicker />}
       <CommandPalette
         open={paletteOpen}

@@ -42,7 +42,7 @@
 .contact-view__file svg {
   width: 16px;
   height: 16px;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .skills-view__filters {
@@ -71,13 +71,13 @@
 
 .skills-view__filter--active,
 .skills-view__filter--active:hover {
-  border-color: var(--border-accent);
+  border-color: var(--accent-ink);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .skills-view__filter:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 
@@ -102,12 +102,12 @@
 
 .skills-view__entry:hover,
 .skills-view__entry:focus-visible {
-  border-left-color: var(--accent);
+  border-left-color: var(--accent-ink);
   background: var(--bg-surface-hover);
 }
 
 .skills-view__entry:focus-visible {
-  outline: 2px solid var(--border-accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: -2px;
 }
 
@@ -148,10 +148,10 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--accent-ink);
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   white-space: nowrap;
 }
 
@@ -181,7 +181,7 @@
 
 .skills-view__cursor {
   display: inline-block;
-  color: var(--accent);
+  color: var(--accent-ink);
   animation: cursor-blink 1s step-end infinite;
 }
 
@@ -227,7 +227,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--maroon);
+  background: var(--accent-ink);
 }
 
 .contests-view__eyebrow {
@@ -284,9 +284,9 @@
 }
 
 .contests-view__pill--gold {
-  border-color: var(--border-accent);
+  border-color: var(--accent-ink);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .contests-view__profile-link {
@@ -304,13 +304,13 @@
 }
 
 .contests-view__profile-link:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
 }
 
 .contests-view__profile-link:focus-visible,
 .contests-view__point:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 
@@ -340,10 +340,10 @@
 
 .contests-view__readout {
   padding: 5px 11px;
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--accent-ink);
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
@@ -372,7 +372,7 @@
 
 .contests-view__line {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--accent-ink);
   stroke-width: 2.5;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -385,7 +385,7 @@
 
 .contests-view__dot {
   fill: var(--bg-surface);
-  stroke: var(--accent);
+  stroke: var(--accent-ink);
   stroke-width: 2;
   transition: r 150ms ease, fill 150ms ease;
 }
@@ -396,7 +396,7 @@
 }
 
 .contests-view__dot--active {
-  fill: var(--accent);
+  fill: var(--accent-ink);
   stroke: var(--white);
 }
 
@@ -433,7 +433,7 @@
   height: 34px;
   border-radius: var(--radius-sm);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .contests-view__stat-icon svg {
@@ -525,7 +525,7 @@
 }
 
 .contests-view__difficulty-label--medium {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .contests-view__difficulty-label--hard {
@@ -601,7 +601,7 @@
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--accent-ink);
   border-radius: var(--radius-lg);
   background: var(--run-soft);
   box-shadow: var(--shadow-card);
@@ -683,7 +683,7 @@
 
 .contact-view__icon--email {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .contact-view__icon--github {
@@ -693,7 +693,7 @@
 
 .contact-view__icon--leetcode {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .contact-view__card-label {
@@ -717,7 +717,7 @@
 }
 
 .contact-view__copy:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   color: var(--white);
 }
 
@@ -737,7 +737,7 @@
 }
 
 a.contact-view__card-link:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: underline;
 }
 
@@ -757,7 +757,7 @@ a.contact-view__card-link:hover {
   align-items: center;
   justify-content: center;
   padding: 11px 18px;
-  border: 1px solid var(--maroon);
+  border: 1px solid var(--accent-ink);
   border-radius: var(--radius-md);
   background: var(--bg-card);
   color: var(--text);
@@ -768,7 +768,7 @@ a.contact-view__card-link:hover {
 }
 
 .contact-view__copy-email:hover {
-  border-color: var(--maroon-hover);
+  border-color: var(--accent-ink);
   background: var(--bg-card);
 }
 
@@ -786,9 +786,9 @@ a.contact-view__card-link:hover {
 }
 
 .contact-view__primary {
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent-ink);
   background: var(--accent);
-  color: var(--bg-page);
+  color: var(--on-accent);
 }
 
 .contact-view__primary:hover {
@@ -810,7 +810,7 @@ a.contact-view__card-link:hover {
 .contact-view__secondary:focus-visible,
 .contact-view__copy:focus-visible,
 .contact-view__card-link:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 

@@ -19,7 +19,7 @@
 .pw a:focus-visible,
 .pw [tabindex]:focus-visible,
 .pw-letter:focus {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
 }
 
@@ -165,7 +165,7 @@
   font-weight: 700;
   letter-spacing: 0.03em;
   white-space: nowrap;
-  box-shadow: 0 1px 0 var(--bg-editor);
+  box-shadow: 0 1px 0 var(--bg-card);
 }
 
 .pw-status::before {
@@ -198,13 +198,13 @@
 }
 
 .pw-btn--primary {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .pw-btn--primary:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -235,7 +235,7 @@
 }
 
 .pw-art__node--sky {
-  stroke: var(--accent);
+  stroke: var(--accent-ink);
 }
 
 .pw-art__node--emerald {
@@ -243,7 +243,7 @@
 }
 
 .pw-art__node--violet {
-  stroke: var(--accent);
+  stroke: var(--accent-ink);
 }
 
 .pw-art__label,
@@ -288,7 +288,7 @@
 }
 
 .pw-art__bar--sky {
-  fill: var(--accent);
+  fill: var(--accent-ink);
 }
 
 .pw-art__bar--gold {
@@ -296,11 +296,11 @@
 }
 
 .pw-art__bar--violet {
-  fill: var(--accent);
+  fill: var(--accent-ink);
 }
 
 .pw-art__bar--emerald {
-  fill: var(--accent);
+  fill: var(--accent-ink);
 }
 
 .pw-art__bar--active {
@@ -335,7 +335,7 @@
 }
 
 .pw-back:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--accent-soft);
   color: var(--white);
 }
@@ -362,9 +362,9 @@
 }
 
 .pw-switcher__pill--active {
-  border-color: var(--border-accent);
+  border-color: var(--accent-ink);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .pw-hero {
@@ -474,9 +474,9 @@
   width: 26px;
   height: 26px;
   transform: translate(-50%, -50%);
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--accent-ink);
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-ink);
   box-shadow: 0 0 0 3px var(--maroon-soft), var(--shadow-card);
 }
 
@@ -488,7 +488,7 @@
 
 .pw-envelope:hover .pw-envelope__label,
 .pw-envelope:focus-visible .pw-envelope__label {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ------------------------------------------------------------------ */
@@ -623,10 +623,11 @@
   font-size: 11px;
 }
 
+/* Chips sit on the light paper, so they use paper ink (7:1+ contrast). */
 .pw-letter__chip {
-  border: 1px solid var(--coral-border);
-  background: var(--coral-soft);
-  color: var(--coral-deep);
+  border: 1px solid var(--paper-accent);
+  background: transparent;
+  color: var(--paper-accent);
   font-weight: 700;
 }
 

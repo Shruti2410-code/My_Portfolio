@@ -15,60 +15,65 @@
 .contact-view__copy-email,
 .contact-view__primary,
 .contact-view__secondary,
+.workspace-empty__action,
 .topbar__availability,
 .topbar__resume,
-.explorer__social,
-.workspace-empty__action {
+.explorer__social {
   transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease,
     background-color 160ms ease, color 160ms ease;
 }
 
-.hero__cta:hover,
-.hero__stat:hover,
-.run-code__run:hover:not(:disabled),
-.run-code__replay:hover:not(:disabled),
-.run-code__chip:hover,
-.skills-view__filter:hover,
-.pw-btn:hover,
-.pw-card:hover,
-.contact-view__copy:hover,
-.contact-view__copy-email:hover,
-.contact-view__primary:hover,
-.contact-view__secondary:hover,
-.topbar__availability:hover,
-.topbar__resume:hover,
-.explorer__social:hover,
-.workspace-empty__action:hover {
+/* Body controls sit on dark panes; chrome controls sit on the light desk. */
+:is(
+  .hero__cta,
+  .hero__stat,
+  .run-code__run,
+  .run-code__replay,
+  .run-code__chip,
+  .skills-view__filter,
+  .pw-btn,
+  .pw-card,
+  .contact-view__copy,
+  .contact-view__copy-email,
+  .contact-view__primary,
+  .contact-view__secondary,
+  .workspace-empty__action
+):hover {
   transform: translateY(-3px);
-  border-color: var(--maroon);
+  border-color: var(--accent-ink);
+  box-shadow: var(--shadow-warm);
+}
+
+:is(.topbar__availability, .topbar__resume, .explorer__social):hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-line);
   box-shadow: var(--shadow-warm);
 }
 
 .pw-envelope:hover .pw-envelope__body,
 .pw-envelope:focus-visible .pw-envelope__body {
   transform: translateY(-3px);
-  border-color: var(--maroon);
+  border-color: var(--accent-ink);
   box-shadow: var(--shadow-warm);
 }
 
-/* One visible focus ring for every interactive element. */
+/* One visible focus ring: theme-aware on the desk, accent ink on dark panes. */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--maroon);
-  outline-offset: 2px;
-}
-
+[tabindex]:focus-visible,
 .topbar__menu:focus-visible,
 .skills-view__entry:focus-visible {
-  outline: 2px solid var(--maroon);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
+.editor-canvas :focus-visible,
+.boot-intro :focus-visible,
+.crash-404 :focus-visible,
+.palette :focus-visible,
 .palette__search input:focus-visible {
-  outline: 2px solid var(--maroon);
-  outline-offset: 2px;
+  outline-color: var(--accent-ink);
 }
 
 .crash-404__cta:focus-visible {
@@ -84,7 +89,7 @@ input:focus-visible,
   z-index: 1200;
   transform: translateX(-50%);
   padding: 8px 16px;
-  border: 1px solid var(--maroon);
+  border: 1px solid var(--accent-ink);
   border-radius: var(--radius-pill);
   background: var(--bg-card);
   color: var(--text);

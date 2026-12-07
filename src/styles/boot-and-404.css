@@ -10,7 +10,7 @@
   place-items: center;
   padding: 24px;
   overflow-y: auto;
-  background: var(--bg-editor);
+  background: var(--bg-window);
   color: var(--text);
 }
 
@@ -30,7 +30,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
-  background: var(--maroon);
+  background: var(--accent-ink);
 }
 
 .boot-intro__card--fadeout {
@@ -53,11 +53,11 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--accent-ink);
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
   box-shadow: 0 0 18px var(--accent-glow);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 800;
@@ -88,13 +88,13 @@
 }
 
 .boot-intro__skip:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--accent-soft);
   color: var(--white);
 }
 
 .boot-intro__skip:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
   color: var(--white);
 }
@@ -137,7 +137,7 @@
 
 .boot-intro__tag {
   flex: 0 0 auto;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .boot-intro__progress {
@@ -151,7 +151,7 @@
 .boot-intro__progress-bar {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: var(--maroon);
+  background: var(--accent-ink);
   transition: width 220ms ease;
 }
 
@@ -187,8 +187,7 @@
   margin: 16px 0 0;
   padding: 4px 16px 8px;
   border-radius: var(--radius-md);
-  /* background: var(--maroon); */
-  color: var(--maroon);
+  color: var(--accent-ink);
   font-family: var(--font-sans);
   font-size: clamp(2rem, 5.6vw, 2.75rem);
   font-weight: 800;
@@ -207,7 +206,7 @@
   place-items: center;
   padding: 24px;
   overflow-y: auto;
-  background: var(--bg-editor);
+  background: var(--bg-window);
   color: var(--text);
 }
 
@@ -226,7 +225,7 @@
   gap: 14px;
   padding: 10px 14px;
   background: var(--bg-titlebar);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-chrome);
 }
 
 .crash-404__dots {
@@ -247,7 +246,7 @@
 }
 
 .crash-404__dot--amber {
-  background: var(--accent);
+  background: var(--accent-ink);
 }
 
 .crash-404__dot--green {
@@ -256,11 +255,11 @@
 
 .crash-404__tab {
   padding: 4px 10px;
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--accent);
+  border: 1px solid var(--border-chrome);
+  border-top: 2px solid var(--accent-line);
   border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  color: var(--white);
+  background: var(--bg-chrome-card);
+  color: var(--chrome-text);
   font-family: var(--font-mono);
   font-size: 12px;
 }
@@ -304,7 +303,7 @@
   padding: 10px 18px;
   border-radius: var(--radius-md);
   background: var(--accent);
-  color: var(--bg-page);
+  color: var(--on-accent);
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;

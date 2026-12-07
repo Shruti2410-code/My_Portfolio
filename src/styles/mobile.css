@@ -79,8 +79,8 @@
     min-height: 36px;
     margin-left: auto;
     border: 2px solid var(--mobile-ink);
-    background: var(--green-bg);
-    color: var(--green-text);
+    background: var(--green-chrome-bg);
+    color: var(--green-chrome-text);
     box-shadow: var(--mobile-btn-shadow);
     font-size: 13px;
     font-weight: 800;
@@ -113,7 +113,7 @@
     bottom: -2px;
     width: 9px;
     height: 9px;
-    border: 2px solid var(--bg-header);
+    border: 2px solid var(--bg-titlebar);
     border-radius: 50%;
     background: var(--green);
   }
@@ -136,7 +136,7 @@
 
   .topbar__role {
     overflow: hidden;
-    color: var(--text-3);
+    color: var(--chrome-text-3);
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 700;
@@ -154,7 +154,7 @@
     padding: 0 12px;
     border: 2px solid var(--mobile-ink);
     border-radius: 12px;
-    background: var(--bg-card);
+    background: var(--bg-chrome-card);
     box-shadow: var(--mobile-btn-shadow);
     color: var(--mobile-ink);
     font-family: var(--font-sans);
@@ -207,7 +207,7 @@
     flex-direction: column;
     gap: 16px;
     width: 100%;
-    color: var(--mobile-ink);
+    color: var(--text);
     font-weight: 600;
   }
 
@@ -215,7 +215,7 @@
     width: 100%;
     overflow: visible;
     scroll-margin-top: 100px;
-    border: 2px solid var(--mobile-ink);
+    border: 2px solid var(--border-strong);
     border-radius: 12px;
     background: var(--bg-card);
     box-shadow: var(--mobile-card-shadow);
@@ -227,9 +227,10 @@
     gap: 8px;
     min-height: 40px;
     padding: 0 12px;
-    border-bottom: 2px solid var(--mobile-ink);
+    border-bottom: 2px solid var(--border-strong);
     border-radius: 10px 10px 0 0;
-    background: var(--bg-header);
+    background: var(--bg-titlebar);
+    color: var(--chrome-text);
     font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 700;
@@ -237,7 +238,7 @@
 
   .mobile-file__folder {
     margin-left: auto;
-    color: var(--text-3);
+    color: var(--chrome-text-3);
     font-size: 11px;
     text-transform: uppercase;
   }
@@ -254,13 +255,13 @@
   .mobile-layout .contests-view__card,
   .mobile-layout .contests-view__stat,
   .mobile-layout .contact-view__card {
-    border: 2px solid var(--mobile-ink);
+    border: 2px solid var(--border-strong);
     border-radius: 12px;
     box-shadow: var(--mobile-card-shadow);
   }
 
   .mobile-layout .hero__stat {
-    border: 2px solid var(--mobile-ink);
+    border: 2px solid var(--border-strong);
     border-radius: 12px;
     box-shadow: var(--mobile-card-shadow);
   }
@@ -345,7 +346,7 @@
   }
 
   .mobile-layout :is(.hero__tagline, .pw-subtitle, .contact-view__banner-note, .hero__stat__label) {
-    color: var(--mobile-ink);
+    color: var(--text-2);
     font-size: 16px;
   }
 
@@ -378,7 +379,7 @@
       .contact-view__secondary
     ) {
     min-height: 44px;
-    border: 2px solid var(--mobile-ink);
+    border: 2px solid var(--border-strong);
     border-radius: 12px;
     box-shadow: var(--mobile-btn-shadow);
     font-weight: 800;
@@ -418,8 +419,8 @@
     place-items: center;
     height: 30px;
     padding: 0 10px;
-    background: var(--maroon);
-    color: var(--on-maroon);
+    background: var(--accent-line);
+    color: var(--on-accent-line);
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 800;

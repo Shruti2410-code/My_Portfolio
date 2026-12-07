@@ -1,63 +1,146 @@
-/* Single source of truth for every color in the portfolio.
-   Canonical tokens first; the aliases below keep existing components on the
-   same palette while they are migrated to the canonical names. */
+/* Single source of truth for every colour in the portfolio.
+   Two themes share one dark editor pane palette; only the "desk" (title bars,
+   explorer, tab strip) changes between Parchment and Midnight. Components must
+   use these tokens — no hard-coded hex values outside this file.
+
+   Token map:
+   - --chrome-* / --bg-header / --bg-sidebar / --bg-editor : light desk (Parchment)
+   - --bg-window / --bg-surface / --bg-card / --text*      : dark editor panes
+   - --accent-ink / --accent-line                          : readable maroon relatives
+     (brand --maroon itself never changes)
+*/
 :root {
-  /* --- Canonical palette (do not change values outside this block) --- */
+  color-scheme: light;
+
+  /* --- Brand constants: never change between themes --- */
+  --maroon: #8B1E2D;
+  --maroon-hover: #741824;
+  --on-maroon: #F7F1E1;
+  --paper-bg: #F6F0DF;
+  --paper-border: #C9B98F;
+  --paper-ink: #1A1714;
+  --paper-muted: #4A4233;
+  --paper-accent: #8B1E2D;
+
+  /* --- Parchment desk (light chrome) --- */
   --bg-editor: #EDE4CC;
   --bg-header: #DDD0AE;
   --bg-tabs: #D9CBA3;
   --bg-sidebar: #E6DBBF;
   --bg-sidebar-active: #D9CDA9;
-  --bg-card: #F6F0DF;
-  --bg-stat: #EFE7D0;
-  --bg-input: #F3ECD8;
-  --border: #C9B98F;
+  --bg-chrome-card: #F6F0DF;
+  --border-chrome: #C9B98F;
+  --chrome-text: #1A1714;
+  --chrome-text-2: #2E281C;
+  --chrome-text-3: #3B3426;
+  --chrome-text-muted: #6F6547;
+  --green-chrome-bg: #E7EFD8;
+  --green-chrome-text: #1B6B3E;
+  --teal-chrome: #17595A;
+  --mobile-ink: #1A120B;
 
-  --text: #1A1714;
-  --text-2: #2E281C;
-  --text-3: #3B3426;
-  --text-muted: #6F6547;
-  --text-faint: #A89B73; /* line numbers only */
+  /* --- Dark editor panes (shared by both themes) --- */
+  --bg-window: #1E1F26;
+  --bg-panel: #191A20;
+  --bg-surface: #1E1F26;
+  --bg-surface-hover: #2A2D38;
+  --bg-card: #23252D;
+  --bg-stat: #282A33;
+  --bg-input: #24262F;
+  --bg-terminal: #15161C;
+  --border: #3A3D48;
+  --border-strong: #5B6070;
 
-  --maroon: #8B1E2D;
-  --maroon-hover: #741824;
-  --on-maroon: #F7F1E1;
-  --teal: #17595A; /* strings and types in code */
+  --text: #E8EAF0;
+  --text-2: #CDD3DE;
+  --text-3: #AEB6C4;
+  --text-muted: #9DA6B5;
+  --text-dim: #909AA9;
+  --text-faint: #8892A1; /* line numbers only */
+  --white: #FFFFFF;
 
-  --green: #2E9E5B;
-  --green-text: #1B6B3E;
-  --green-bg: #E7EFD8;
+  /* --- Semantic accents. --accent stays the brand maroon; the *ink tokens
+         are the contrast-safe variants used for text and thin lines on dark. --- */
+  --accent: var(--maroon);
+  --accent-ink: #F2A6AD;
+  --accent-line: var(--maroon);
+  --on-accent-line: var(--on-maroon);
+  --accent-soft: rgba(139, 30, 45, 0.20);
+  --accent-glow: rgba(242, 166, 173, 0.28);
+  --on-accent: #FFF6EE;
+  --focus-ring: var(--accent-line);
 
+  --coral: var(--maroon);
+  --coral-deep: var(--accent-ink);
+  --coral-soft: var(--accent-soft);
+  --coral-border: var(--accent-ink);
+
+  --teal: var(--teal-chrome);
+  --teal-ink: #7FD8CE;
+  --teal-soft: rgba(127, 216, 206, 0.12);
+
+  --green: #35C46F;
+  --green-text: #7BE3A2;
+  --green-bg: rgba(53, 196, 111, 0.12);
+  --green-soft: rgba(53, 196, 111, 0.16);
+
+  --number: #D19A66;
+  --keyword: var(--accent-ink);
+  --type: var(--teal-ink);
+  --string: var(--teal-ink);
+  --info: var(--teal-ink);
+  --info-soft: var(--teal-soft);
+  --run: var(--green);
+  --run-soft: var(--green-bg);
+  --danger: #F06A63;
+  --danger-bg: #B33236;
+
+  --progress-fg: var(--accent-ink);
+  --progress-bg: rgba(139, 30, 45, 0.18);
+  --progress-border: var(--accent-ink);
+  --complete-fg: var(--green-text);
+  --complete-bg: var(--green-bg);
+  --complete-border: var(--green);
+
+  /* --- Status bar stays dark in both themes --- */
   --status-bg: #2B2220;
   --status-text: #EDE4CC;
   --status-border: #6B5A4E;
-
-  /* --- Derived values: translucency, elevation, geometry, type --- */
-  --maroon-soft: rgba(139, 30, 45, 0.09);
-  --maroon-glow: rgba(139, 30, 45, 0.22);
-  --teal-soft: rgba(23, 89, 90, 0.10);
-  --green-soft: rgba(46, 158, 91, 0.14);
   --status-soft: rgba(237, 228, 204, 0.09);
-  --backdrop: rgba(43, 34, 32, 0.55);
-  --hit-area: transparent; /* invisible SVG hit target, not a visible color */
-  --shadow-warm: 0 6px 16px rgba(139, 30, 45, 0.12);
-  --shadow-card: 0 6px 18px rgba(43, 34, 32, 0.10);
-  --shadow-modal: 0 20px 48px rgba(43, 34, 32, 0.28);
+  --statusbar-fg: var(--status-text);
+  --statusbar-pill: var(--status-soft);
+  --statusbar-border: var(--status-border);
 
-  /* Mobile-only bold treatment (used inside the <=768px media query). */
-  --mobile-ink: #1A120B;
-  --mobile-keyword: #6A1220;
-  --mobile-type: #0E4A4B;
-  --mobile-string: #0E4A4B;
-  --mobile-comment: #4A3B27;
+  /* --- Envelopes / papers / elevation --- */
+  --env-body: #2A2D38;
+  --env-flap: #22242C;
+  --backdrop: rgba(8, 8, 12, 0.62);
+  --hit-area: transparent; /* invisible SVG hit target, not a visible colour */
+  --shadow-warm: 0 6px 16px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.30);
+  --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.55);
+
+  /* --- Theme-picker swatches (theme independent) --- */
+  --swatch-parchment: #EDE4CC;
+  --swatch-parchment-accent: #8B1E2D;
+  --swatch-midnight: #101116;
+  --swatch-midnight-accent: #F2A6AD;
+
+  /* --- Mobile-only bold treatment --- */
+  --mobile-keyword: var(--accent-ink);
+  --mobile-type: var(--teal-ink);
+  --mobile-string: var(--teal-ink);
+  --mobile-comment: var(--text-muted);
   --mobile-card-shadow: 4px 4px 0 var(--mobile-ink);
   --mobile-btn-shadow: 3px 3px 0 var(--mobile-ink);
   --reveal-delay: 0ms; /* set per card by useRevealCards */
 
+  /* --- Geometry, type, timing --- */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 12px;
   --radius-pill: 999px;
+  --theme-duration: 300ms;
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -69,53 +152,61 @@
 
   /* --- Compatibility aliases for existing components --- */
   --bg-page: var(--bg-editor);
-  --bg-window: var(--bg-card);
-  --bg-panel: var(--bg-card);
   --bg-titlebar: var(--bg-header);
-  --bg-surface: var(--bg-card);
-  --bg-surface-hover: var(--bg-sidebar-active);
-  --bg-terminal: var(--bg-input);
   --bg-statusbar: var(--status-bg);
-  --border-strong: var(--text-muted);
-  --border-accent: var(--maroon);
-  --white: var(--text);
-  --text-dim: var(--text-muted);
+  --border-accent: var(--accent-line);
+  --maroon-soft: var(--accent-soft);
+  --maroon-glow: var(--accent-glow);
+  --i: 0; /* per-row stagger index, set by SkillsWindow */
+}
 
-  --accent: var(--maroon);
-  --accent-soft: var(--maroon-soft);
-  --accent-glow: var(--maroon-glow);
-  --on-accent: var(--on-maroon);
-  --coral: var(--maroon);
-  --coral-deep: var(--maroon-hover);
-  --coral-soft: var(--maroon-soft);
-  --coral-border: var(--maroon);
+/* Midnight only darkens the desk; editor panes and brand maroon are unchanged. */
+[data-theme='midnight'] {
+  color-scheme: dark;
+  --bg-editor: #101116;
+  --bg-header: #1A1C24;
+  --bg-tabs: #16181F;
+  --bg-sidebar: #14161D;
+  --bg-sidebar-active: #22252F;
+  --bg-chrome-card: #242731;
+  --border-chrome: #343844;
+  --chrome-text: #E8EAF0;
+  --chrome-text-2: #CDD3DE;
+  --chrome-text-3: #AEB6C4;
+  --chrome-text-muted: #9DA6B5;
+  --green-chrome-bg: rgba(53, 196, 111, 0.14);
+  --green-chrome-text: #7BE3A2;
+  --teal-chrome: #7FD8CE;
+  --mobile-ink: #E8EAF0;
 
-  --run: var(--green);
-  --run-soft: var(--green-bg);
-  --info: var(--teal);
-  --info-soft: var(--teal-soft);
-  --progress-fg: var(--maroon);
-  --progress-bg: var(--bg-stat);
-  --progress-border: var(--maroon);
-  --complete-fg: var(--green-text);
-  --complete-bg: var(--green-bg);
-  --complete-border: var(--green);
-  --statusbar-fg: var(--status-text);
-  --statusbar-pill: var(--status-soft);
-  --statusbar-border: var(--status-border);
+  --accent-line: var(--accent-ink);
+  --on-accent-line: #101116;
+  --status-bg: #0C0D10;
+  --status-border: #2E323C;
+  --backdrop: rgba(0, 0, 0, 0.72);
+}
 
-  --keyword: var(--maroon);
-  --type: var(--teal);
-  --string: var(--teal);
-  --number: var(--text-2);
-  --danger: var(--maroon);
-  --danger-bg: var(--maroon-hover);
+/* Theme switch: 300ms colour crossfade, applied only while the class is set
+   by useTheme so normal hover transitions keep their own timings. */
+html.theme-animate *,
+html.theme-animate *::before,
+html.theme-animate *::after {
+  transition:
+    background-color var(--theme-duration) ease,
+    border-color var(--theme-duration) ease,
+    color var(--theme-duration) ease,
+    fill var(--theme-duration) ease,
+    stroke var(--theme-duration) ease,
+    box-shadow var(--theme-duration) ease,
+    outline-color var(--theme-duration) ease,
+    transform var(--theme-duration) ease,
+    opacity var(--theme-duration) ease;
+}
 
-  --env-body: var(--bg-sidebar);
-  --env-flap: var(--bg-sidebar-active);
-  --paper-bg: var(--bg-card);
-  --paper-border: var(--border);
-  --paper-ink: var(--text);
-  --paper-muted: var(--text-2);
-  --paper-accent: var(--maroon);
+@media (prefers-reduced-motion: reduce) {
+  html.theme-animate *,
+  html.theme-animate *::before,
+  html.theme-animate *::after {
+    transition: none !important;
+  }
 }

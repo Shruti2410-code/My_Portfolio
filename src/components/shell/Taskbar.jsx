@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import contest from '../../data/contest';
 import { BranchIcon } from './Explorer';
+import ThemePicker from './ThemePicker';
 
 const BRANCH_LABEL = 'main';
 const STACK_LABEL = 'Java 21 · Spring Boot 3';
@@ -14,7 +15,7 @@ function formatTime(date) {
   });
 }
 
-export default function Taskbar({ activeTab, onOpenTab }) {
+export default function Taskbar({ activeTab, onOpenTab, theme, onThemeChange }) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -33,6 +34,7 @@ export default function Taskbar({ activeTab, onOpenTab }) {
           <span>{BRANCH_LABEL}</span>
         </span>
         <span className="taskbar__stack">{STACK_LABEL}</span>
+        <ThemePicker theme={theme} onChange={onThemeChange} />
       </div>
 
       <div className="taskbar__right">

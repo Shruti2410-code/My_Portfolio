@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#EDE4CC" />
+    <script>
+      // Apply the saved IDE theme before first paint so there is no flash.
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'midnight') {
+          document.documentElement.dataset.theme = 'midnight';
+        }
+      } catch (error) {
+        // Storage may be blocked; Parchment remains the default.
+      }
+    </script>
     <link rel="preload" as="image" href="/images/profile.webp" />
     <title>Shruti Prajapati · Java Backend Developer</title>
     <meta
