@@ -1,13 +1,15 @@
 /* Single source of truth for every colour in the portfolio.
-   Two themes share one dark editor pane palette; only the "desk" (title bars,
-   explorer, tab strip) changes between Parchment and Midnight. Components must
-   use these tokens — no hard-coded hex values outside this file.
+   Two complete themes share one layout: Parchment is a light IDE (light desk
+   and light editor panes), Midnight is a dark IDE (dark desk and dark panes).
+   Components must use these tokens — no hard-coded hex values outside this file.
 
    Token map:
-   - --chrome-* / --bg-header / --bg-sidebar / --bg-editor : light desk (Parchment)
-   - --bg-window / --bg-surface / --bg-card / --text*      : dark editor panes
+   - --chrome-* / --bg-header / --bg-sidebar / --bg-editor : the "desk"
+   - --bg-window / --bg-surface / --bg-card / --text*      : editor panes
    - --accent-ink / --accent-line                          : readable maroon relatives
      (brand --maroon itself never changes)
+   Both palettes live here; [data-theme='midnight'] overrides the light root
+   values so switching the attribute flips the whole IDE at once.
 */
 :root {
   color-scheme: light;
@@ -39,34 +41,34 @@
   --teal-chrome: #17595A;
   --mobile-ink: #1A120B;
 
-  /* --- Dark editor panes (shared by both themes) --- */
-  --bg-window: #1E1F26;
-  --bg-panel: #191A20;
-  --bg-surface: #1E1F26;
-  --bg-surface-hover: #2A2D38;
-  --bg-card: #23252D;
-  --bg-stat: #282A33;
-  --bg-input: #24262F;
-  --bg-terminal: #15161C;
-  --border: #3A3D48;
-  --border-strong: #5B6070;
+  /* --- Parchment editor panes (light) --- */
+  --bg-window: #FBF7EC;
+  --bg-panel: #F5EEDC;
+  --bg-surface: #FBF7EC;
+  --bg-surface-hover: #F0E7D0;
+  --bg-card: #F7F1E3;
+  --bg-stat: #F1E8D2;
+  --bg-input: #FDFAF2;
+  --bg-terminal: #F3EBD6;
+  --border: #C9B98F;
+  --border-strong: #A8946A;
 
-  --text: #E8EAF0;
-  --text-2: #CDD3DE;
-  --text-3: #AEB6C4;
-  --text-muted: #9DA6B5;
-  --text-dim: #909AA9;
-  --text-faint: #8892A1; /* line numbers only */
-  --white: #FFFFFF;
+  --text: #1A1714;
+  --text-2: #2E281C;
+  --text-3: #3B3426;
+  --text-muted: #6F6547;
+  --text-dim: #766C50;
+  --text-faint: #8A7F60; /* line numbers only */
+  --white: #1A1714; /* heading ink on light panes */
 
   /* --- Semantic accents. --accent stays the brand maroon; the *ink tokens
-         are the contrast-safe variants used for text and thin lines on dark. --- */
+          are the contrast-safe variants for text and thin lines. --- */
   --accent: var(--maroon);
-  --accent-ink: #F2A6AD;
+  --accent-ink: #8B1E2D;
   --accent-line: var(--maroon);
   --on-accent-line: var(--on-maroon);
-  --accent-soft: rgba(139, 30, 45, 0.20);
-  --accent-glow: rgba(242, 166, 173, 0.28);
+  --accent-soft: rgba(139, 30, 45, 0.12);
+  --accent-glow: rgba(139, 30, 45, 0.22);
   --on-accent: #FFF6EE;
   --focus-ring: var(--accent-line);
 
@@ -76,15 +78,15 @@
   --coral-border: var(--accent-ink);
 
   --teal: var(--teal-chrome);
-  --teal-ink: #7FD8CE;
-  --teal-soft: rgba(127, 216, 206, 0.12);
+  --teal-ink: #17595A;
+  --teal-soft: rgba(23, 89, 90, 0.10);
 
-  --green: #35C46F;
-  --green-text: #7BE3A2;
-  --green-bg: rgba(53, 196, 111, 0.12);
-  --green-soft: rgba(53, 196, 111, 0.16);
+  --green: #1B6B3E;
+  --green-text: #1B6B3E;
+  --green-bg: rgba(27, 107, 62, 0.10);
+  --green-soft: rgba(27, 107, 62, 0.14);
 
-  --number: #D19A66;
+  --number: #8A5A1E;
   --keyword: var(--accent-ink);
   --type: var(--teal-ink);
   --string: var(--teal-ink);
@@ -92,17 +94,17 @@
   --info-soft: var(--teal-soft);
   --run: var(--green);
   --run-soft: var(--green-bg);
-  --danger: #F06A63;
+  --danger: #B3261E;
   --danger-bg: #B33236;
 
   --progress-fg: var(--accent-ink);
-  --progress-bg: rgba(139, 30, 45, 0.18);
+  --progress-bg: rgba(139, 30, 45, 0.14);
   --progress-border: var(--accent-ink);
   --complete-fg: var(--green-text);
   --complete-bg: var(--green-bg);
   --complete-border: var(--green);
 
-  /* --- Status bar stays dark in both themes --- */
+  /* --- Status bar stays a dark brand strip in both themes --- */
   --status-bg: #2B2220;
   --status-text: #EDE4CC;
   --status-border: #6B5A4E;
@@ -112,13 +114,13 @@
   --statusbar-border: var(--status-border);
 
   /* --- Envelopes / papers / elevation --- */
-  --env-body: #2A2D38;
-  --env-flap: #22242C;
-  --backdrop: rgba(8, 8, 12, 0.62);
+  --env-body: #EDE4CC;
+  --env-flap: #E2D6B8;
+  --backdrop: rgba(26, 23, 20, 0.45);
   --hit-area: transparent; /* invisible SVG hit target, not a visible colour */
-  --shadow-warm: 0 6px 16px rgba(0, 0, 0, 0.28);
-  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.30);
-  --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.55);
+  --shadow-warm: 0 6px 16px rgba(74, 66, 51, 0.18);
+  --shadow-card: 0 6px 18px rgba(74, 66, 51, 0.20);
+  --shadow-modal: 0 20px 48px rgba(26, 23, 20, 0.28);
 
   /* --- Theme-picker swatches (theme independent) --- */
   --swatch-parchment: #EDE4CC;
@@ -160,7 +162,8 @@
   --i: 0; /* per-row stagger index, set by SkillsWindow */
 }
 
-/* Midnight only darkens the desk; editor panes and brand maroon are unchanged. */
+/* Midnight darkens the whole IDE: desk, panes, text and semantic accents.
+   Aliases such as --keyword / --run / --progress-fg follow these tokens. */
 [data-theme='midnight'] {
   color-scheme: dark;
   --bg-editor: #101116;
@@ -179,8 +182,49 @@
   --teal-chrome: #7FD8CE;
   --mobile-ink: #E8EAF0;
 
+  --bg-window: #1E1F26;
+  --bg-panel: #191A20;
+  --bg-surface: #1E1F26;
+  --bg-surface-hover: #2A2D38;
+  --bg-card: #23252D;
+  --bg-stat: #282A33;
+  --bg-input: #24262F;
+  --bg-terminal: #15161C;
+  --border: #3A3D48;
+  --border-strong: #5B6070;
+
+  --text: #E8EAF0;
+  --text-2: #CDD3DE;
+  --text-3: #AEB6C4;
+  --text-muted: #9DA6B5;
+  --text-dim: #909AA9;
+  --text-faint: #8892A1;
+  --white: #FFFFFF;
+
+  --accent-ink: #F2A6AD;
   --accent-line: var(--accent-ink);
   --on-accent-line: #101116;
+  --accent-soft: rgba(139, 30, 45, 0.20);
+  --accent-glow: rgba(242, 166, 173, 0.28);
+
+  --teal-ink: #7FD8CE;
+  --teal-soft: rgba(127, 216, 206, 0.12);
+
+  --green: #35C46F;
+  --green-text: #7BE3A2;
+  --green-bg: rgba(53, 196, 111, 0.12);
+  --green-soft: rgba(53, 196, 111, 0.16);
+
+  --number: #D19A66;
+  --danger: #F06A63;
+  --progress-bg: rgba(139, 30, 45, 0.18);
+
+  --env-body: #2A2D38;
+  --env-flap: #22242C;
+  --shadow-warm: 0 6px 16px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.30);
+  --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.55);
+
   --status-bg: #0C0D10;
   --status-border: #2E323C;
   --backdrop: rgba(0, 0, 0, 0.72);
