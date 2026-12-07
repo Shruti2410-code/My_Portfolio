@@ -117,6 +117,19 @@ export const SKILLS = {
   ],
 };
 
+// Home hero headline. The proof line is built from values already in this file,
+// so no new number or claim is introduced.
+const problemsProof = ABOUT.summary.match(/\d+\+ LeetCode problems/)?.[0] ?? '';
+const proofStack = SKILLS.groups
+  .flatMap((group) => group.values)
+  .filter((value) => value === 'Java' || value === 'Spring Boot');
+
+export const HERO_HEADLINE = {
+  lines: ['Fresher on paper.', 'Not on problems.'],
+  accentWord: 'problems',
+  proof: [problemsProof, ...proofStack].join(' · '),
+};
+
 // No view exists for these two sections yet; the content is ready when one is built.
 // GeeksforGeeks Institute Rank is intentionally omitted until Shruti confirms it.
 export const ACHIEVEMENTS = {

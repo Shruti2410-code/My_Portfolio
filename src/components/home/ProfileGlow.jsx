@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import heroStats from '../../data/stats';
-import { ABOUT, CONTACT } from '../../data/site';
+import { ABOUT, CONTACT, HERO_HEADLINE } from '../../data/site';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
 const TYPE_MS = 70;
@@ -13,6 +13,19 @@ const ROLES = ABOUT.roles?.length ? ABOUT.roles : [ABOUT.role];
 // easeOutCubic: quick at the start, gently settling on the exact final number.
 function easeOutCubic(progress) {
   return 1 - (1 - progress) ** 3;
+}
+
+// Splits a headline line so only the accent word is italic and colour-tinted.
+function HeadlineLine({ text, accentWord }) {
+  const parts = text.split(accentWord);
+  if (parts.length === 1) return text;
+  return (
+    <>
+      {parts[0]}
+      <em className="hero__headline-accent">{accentWord}</em>
+      {parts[1]}
+    </>
+  );
 }
 
 export default function ProfileGlow({ onNavigate }) {
@@ -139,6 +152,18 @@ export default function ProfileGlow({ onNavigate }) {
               <span className="hero__cursor">|</span>
             </span>
           </p>
+          <h2 className="hero__headline">
+            {HERO_HEADLINE.lines.map((line, index) => (
+              <span
+                key={line}
+                className="hero__headline-line"
+                style={{ animationDelay: index === 0 ? '0ms' : '400ms' }}
+              >
+                <HeadlineLine text={line} accentWord={HERO_HEADLINE.accentWord} />
+              </span>
+            ))}
+          </h2>
+          <p className="hero__proof">{HERO_HEADLINE.proof}</p>
           <p className="hero__tagline">{ABOUT.summary}</p>
           <p className="hero__tagline">{ABOUT.educationLine}</p>
 
