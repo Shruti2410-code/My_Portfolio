@@ -730,6 +730,132 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* Gatekeeper request-path diagram (dark pane inside the paper letter)  */
+/* ------------------------------------------------------------------ */
+
+.gk-diagram__frame {
+  margin-top: 18px;
+  padding: 12px 14px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-terminal);
+}
+
+.gk-diagram__title {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gk-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* One SVG per layout; CSS decides which one the visitor sees. */
+.gk-diagram--tall {
+  display: none;
+}
+
+.gk-diagram__arrow {
+  fill: var(--accent-ink);
+}
+
+.gk-diagram__flow {
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.gk-diagram__feed {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 5;
+}
+
+.gk-diagram__label {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.gk-diagram__dot {
+  fill: var(--run);
+}
+
+.gk-diagram__node rect {
+  fill: var(--bg-card);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  transition: fill 160ms ease, stroke 160ms ease, stroke-width 160ms ease;
+}
+
+.gk-diagram__node--service rect {
+  stroke: var(--accent-ink);
+}
+
+.gk-diagram__node text {
+  fill: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.gk-diagram__node:hover rect,
+.gk-diagram__node:focus rect,
+.gk-diagram__node.is-active rect {
+  fill: var(--bg-surface-hover);
+  stroke: var(--accent-ink);
+  stroke-width: 2.5;
+}
+
+.gk-diagram__caption {
+  min-height: 1.5em;
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .gk-diagram--wide {
+    display: none;
+  }
+
+  .gk-diagram--tall {
+    display: block;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .gk-diagram__frame {
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Belt and braces: the component also omits the dot entirely. */
+  .gk-diagram__dot {
+    display: none;
+  }
+
+  .gk-diagram__node rect {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Responsive                                                          */
 /* ------------------------------------------------------------------ */
 

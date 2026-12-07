@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import projects from '../../data/projects';
+import GatekeeperDiagram from './GatekeeperDiagram';
 
 const ENVELOPE_ORDER = ['what', 'how', 'tech'];
 
@@ -187,15 +188,18 @@ function LetterBody({ project, type }) {
 
   if (type === 'how') {
     return (
-      <div className="pw-letter__blueprint" aria-label="System components">
-        {project.services.map((service, index) => (
-          <div key={`${service.name}-${index}`} className="pw-letter__bp-row">
-            <span className="pw-letter__bp-index">{String(index + 1).padStart(2, '0')}</span>
-            <span className="pw-letter__bp-name">{service.name}</span>
-            <span className="pw-letter__bp-role">{service.role}</span>
-          </div>
-        ))}
-      </div>
+      <>
+        <div className="pw-letter__blueprint" aria-label="System components">
+          {project.services.map((service, index) => (
+            <div key={`${service.name}-${index}`} className="pw-letter__bp-row">
+              <span className="pw-letter__bp-index">{String(index + 1).padStart(2, '0')}</span>
+              <span className="pw-letter__bp-name">{service.name}</span>
+              <span className="pw-letter__bp-role">{service.role}</span>
+            </div>
+          ))}
+        </div>
+        {project.id === 'gatekeeper' && <GatekeeperDiagram />}
+      </>
     );
   }
 
