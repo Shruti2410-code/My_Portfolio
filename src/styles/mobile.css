@@ -265,13 +265,15 @@
     box-shadow: var(--mobile-card-shadow);
   }
 
-  /* ---------- One-time 3D card reveals ---------- */
-  .mobile-layout :is(
+  /* ---------- One-time 3D card reveals ----------
+     Progressive enhancement: cards are visible by default. Only JS, once the
+     observer exists, adds html.js-reveal and allows these hidden states. */
+  .js-reveal .mobile-layout :is(
       .hero,
       .hero__stat,
       .run-code__editor,
       .run-code__output,
-      .skills-view__editor,
+      .skills-view__entry,
       .pw-card,
       .contests-view__card,
       .contests-view__stat,
@@ -284,12 +286,12 @@
     transition-delay: var(--reveal-delay, 0ms);
   }
 
-  .mobile-layout :is(
+  .js-reveal .mobile-layout :is(
       .hero,
       .hero__stat,
       .run-code__editor,
       .run-code__output,
-      .skills-view__editor,
+      .skills-view__entry,
       .pw-card,
       .contests-view__card,
       .contests-view__stat,
@@ -299,17 +301,17 @@
     transform: perspective(600px) rotateX(0) translateY(0) scale(1);
   }
 
-  .mobile-layout .pw-card:not(.reveal-in) {
+  .js-reveal .mobile-layout .pw-card:not(.reveal-in) {
     transform: perspective(600px) rotateY(-32deg) translateY(26px) scale(0.92);
     transform-origin: left center;
   }
 
-  .mobile-layout .pw-card:nth-child(even):not(.reveal-in) {
+  .js-reveal .mobile-layout .pw-card:nth-child(even):not(.reveal-in) {
     transform: perspective(600px) rotateY(32deg) translateY(26px) scale(0.92);
     transform-origin: right center;
   }
 
-  .mobile-layout .pw-card.reveal-in {
+  .js-reveal .mobile-layout .pw-card.reveal-in {
     transform: perspective(600px) rotateY(0) translateY(0) scale(1);
   }
 
@@ -455,7 +457,7 @@
       .hero__stat,
       .run-code__editor,
       .run-code__output,
-      .skills-view__editor,
+      .skills-view__entry,
       .pw-card,
       .contests-view__card,
       .contests-view__stat,

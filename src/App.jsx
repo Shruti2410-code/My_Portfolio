@@ -81,7 +81,7 @@ export default function App() {
     ['about', 'projects'],
     'about',
   );
-  useRevealCards(mobileRef);
+  useRevealCards(mobileRef, isMobile && introDone && !isNotFound);
 
   // Ctrl+K / Cmd+K opens the quick-jump palette; Escape also closes the mobile drawer.
   useEffect(() => {
