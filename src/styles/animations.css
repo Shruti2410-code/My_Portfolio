@@ -80,15 +80,6 @@
   }
 }
 
-@keyframes ticker-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* Global accessibility baseline: reduced motion stops all animation/transition. */
 @media (prefers-reduced-motion: reduce) {
   *,

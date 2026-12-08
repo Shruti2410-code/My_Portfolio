@@ -1,5 +1,3 @@
-import contest from './contest';
-
 // Production origin for absolute Open Graph / Twitter image URLs.
 export const SITE_URL = 'https://shrutiprajapati.vercel.app';
 
@@ -211,15 +209,4 @@ export const RUN_CODE = {
   success: '[INFO] BUILD SUCCESS',
 };
 
-// Mobile bottom-bar ticker. Skill names mirror src/data/profile.js.
-export const TICKER_ITEMS = [
-  'JAVA 21',
-  'SPRING BOOT',
-  'SPRING SECURITY',
-  'JWT',
-  'REST APIS',
-  'MYSQL',
-  'FLYWAY',
-  'DSA',
-  `LC ${contest.rating}`,
-];
+// Mobile bottom bar labels live in src/data/workspace.js (status bar).

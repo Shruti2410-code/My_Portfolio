@@ -66,6 +66,14 @@ export const DIVIDER_PREFIX = '//';
 // Mobile button at the end of every window that jumps to the next file.
 export const NEXT_FILE_LABEL = 'Next:';
 
+// Mobile status bar: the cursor line follows the active Explorer file, and the
+// column is the start of that file because the stacked layout has one cursor.
+export const STATUS_BAR = {
+  lineLabel: 'Ln',
+  columnLabel: 'Col',
+  column: 1,
+};
+
 export const EXPLORER_GROUPS = [
   { label: 'src', ids: ['about', 'skills', 'contact'] },
   { label: 'workspace', ids: ['projects'] },

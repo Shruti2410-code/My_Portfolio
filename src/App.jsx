@@ -5,13 +5,12 @@ import { assembleEmail, copyText } from './utils/clipboard';
 import BootIntro, { hasSeenIntro } from './components/boot/BootIntro';
 import ProfileGlow from './components/home/ProfileGlow';
 import RunCodeBlock from './components/home/RunCodeBlock';
-import MobileTicker from './components/mobile/MobileTicker';
+import MobileStatusBar from './components/mobile/MobileStatusBar';
 import MobileWorkspace from './components/mobile/MobileWorkspace';
 import Explorer from './components/shell/Explorer';
 import TopBar from './components/shell/TopBar';
 import EditorTabs from './components/shell/EditorTabs';
 import Taskbar from './components/shell/Taskbar';
-import ThemePicker from './components/shell/ThemePicker';
 import CommandPalette from './components/shell/CommandPalette';
 import ContactWindow from './components/windows/ContactWindow';
 import ContestsWindow from './components/windows/ContestsWindow';
@@ -201,6 +200,10 @@ export default function App() {
   const activeTab = useMemo(() => tabs.find((tab) => tab.id === activeId) ?? null, [tabs, activeId]);
   const visibleTabId = isMobile ? activeSection : activeId;
   const visibleOpenIds = isMobile ? WORKSPACE_FILES.map((file) => file.id) : openIds;
+  const activeFile = useMemo(
+    () => WORKSPACE_FILES.find((file) => file.id === activeSection) ?? WORKSPACE_FILES[0],
+    [activeSection],
+  );
 
   if (!isNotFound && !introDone) {
     return <BootIntro onComplete={() => setIntroDone(true)} />;
@@ -240,14 +243,11 @@ export default function App() {
             {isNotFound ? (
               <NotFound />
             ) : (
-              <>
-                <ThemePicker theme={theme} onChange={setTheme} variant="inline" />
-                <MobileWorkspace
-                  containerRef={mobileRef}
-                  onNavigate={handleNavigate}
-                  onCopied={showCopied}
-                />
-              </>
+              <MobileWorkspace
+                containerRef={mobileRef}
+                onNavigate={handleNavigate}
+                onCopied={showCopied}
+              />
             )}
           </div>
         ) : (
@@ -268,7 +268,9 @@ export default function App() {
         theme={theme}
         onThemeChange={setTheme}
       />
-      {isMobile && <MobileTicker />}
+      {isMobile && (
+        <MobileStatusBar file={activeFile} theme={theme} onThemeChange={setTheme} />
+      )}
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}

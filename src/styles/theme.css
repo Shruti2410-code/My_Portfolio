@@ -156,6 +156,7 @@
   --topbar-h: 44px;
   --tabs-h: 40px;
   --statusbar-h: 30px;
+  --mobile-statusbar-h: 56px;
   --sidebar-w: 240px;
 
   /* --- Compatibility aliases for existing components --- */
