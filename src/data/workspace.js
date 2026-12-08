@@ -60,6 +60,9 @@ export const RESUME_FILE = {
 
 export const EXPLORER_FILES = [...WORKSPACE_FILES, RESUME_FILE];
 
+// Mobile section divider, e.g. "// Skills.java" above the Skills window.
+export const DIVIDER_PREFIX = '//';
+
 export const EXPLORER_GROUPS = [
   { label: 'src', ids: ['about', 'skills', 'contact'] },
   { label: 'workspace', ids: ['projects'] },
