@@ -63,6 +63,9 @@ export const EXPLORER_FILES = [...WORKSPACE_FILES, RESUME_FILE];
 // Mobile section divider, e.g. "// Skills.java" above the Skills window.
 export const DIVIDER_PREFIX = '//';
 
+// Mobile button at the end of every window that jumps to the next file.
+export const NEXT_FILE_LABEL = 'Next:';
+
 export const EXPLORER_GROUPS = [
   { label: 'src', ids: ['about', 'skills', 'contact'] },
   { label: 'workspace', ids: ['projects'] },

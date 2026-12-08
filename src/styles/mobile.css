@@ -458,6 +458,7 @@
       .run-code__chip,
       .skills-view__filter,
       .pw-btn,
+      .mobile-next,
       .contact-view__copy,
       .contact-view__copy-email,
       .contact-view__primary,
@@ -468,6 +469,32 @@
     border-radius: 12px;
     box-shadow: var(--mobile-btn-shadow);
     font-weight: 800;
+  }
+
+  /* End-of-window jump button. */
+  .mobile-file__footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mobile-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 14px;
+    background: var(--bg-chrome-card);
+    color: var(--chrome-text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .mobile-next:hover {
+    border-color: var(--accent-ink);
+    color: var(--accent-ink);
   }
 
   .mobile-layout :is(button, .hero__cta):active,
