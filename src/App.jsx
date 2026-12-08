@@ -5,6 +5,7 @@ import { assembleEmail, copyText } from './utils/clipboard';
 import BootIntro, { hasSeenIntro } from './components/boot/BootIntro';
 import ProfileGlow from './components/home/ProfileGlow';
 import RunCodeBlock from './components/home/RunCodeBlock';
+import MobileExplorer from './components/mobile/MobileExplorer';
 import MobileStatusBar from './components/mobile/MobileStatusBar';
 import MobileWorkspace from './components/mobile/MobileWorkspace';
 import Explorer from './components/shell/Explorer';
@@ -23,6 +24,26 @@ import { useTheme } from './hooks/useTheme';
 import { useWorkspaceTabs } from './hooks/useWorkspaceTabs';
 
 const isNotFound = !['/', '/index.html'].includes(window.location.pathname);
+
+// The folder button pulses until the Explorer drawer has been opened once.
+const FOLDER_HINT_KEY = 'shruti-portfolio:mobile-folder-seen';
+
+function hasSeenFolderHint() {
+  try {
+    return window.localStorage.getItem(FOLDER_HINT_KEY) === '1';
+  } catch {
+    // Storage may be blocked; keep the hint available rather than guessing.
+    return false;
+  }
+}
+
+function markFolderHintSeen() {
+  try {
+    window.localStorage.setItem(FOLDER_HINT_KEY, '1');
+  } catch {
+    // Storage blocked: the hint simply shows again next visit.
+  }
+}
 
 function EmptyWorkspace({ onOpen, onSearch }) {
   return (
@@ -72,6 +93,7 @@ export default function App() {
   const [introDone, setIntroDone] = useState(() => hasSeenIntro());
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [folderHintSeen, setFolderHintSeen] = useState(hasSeenFolderHint);
   const [toast, setToast] = useState('');
   const [topbarCondensed, setTopbarCondensed] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
@@ -131,6 +153,14 @@ export default function App() {
     window.clearTimeout(toastTimer.current);
     toastTimer.current = window.setTimeout(() => setToast(''), 2000);
   }, []);
+
+  const openExplorer = useCallback(() => {
+    setMobileMenuOpen(true);
+    if (!folderHintSeen) {
+      markFolderHintSeen();
+      setFolderHintSeen(true);
+    }
+  }, [folderHintSeen]);
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -216,18 +246,18 @@ export default function App() {
         mobileOpen={mobileMenuOpen}
         onOpenPalette={() => setPaletteOpen(true)}
         onOpenTab={handleNavigate}
+        onOpenFiles={openExplorer}
         activeTab={activeTab}
         theme={theme}
         onThemeChange={setTheme}
         condensed={topbarCondensed}
+        folderPulse={isMobile && !folderHintSeen}
       />
       <Explorer
         tabs={tabs}
         activeId={visibleTabId}
         openIds={visibleOpenIds}
         onSelect={handleNavigate}
-        mobileOpen={mobileMenuOpen}
-        onCloseMobile={() => setMobileMenuOpen(false)}
       />
       <main className="workspace">
         <EditorTabs
@@ -268,6 +298,14 @@ export default function App() {
         theme={theme}
         onThemeChange={setTheme}
       />
+      {isMobile && !isNotFound && (
+        <MobileExplorer
+          open={mobileMenuOpen}
+          activeId={activeSection}
+          onSelect={handleNavigate}
+          onClose={() => setMobileMenuOpen(false)}
+        />
+      )}
       {isMobile && (
         <MobileStatusBar file={activeFile} theme={theme} onThemeChange={setTheme} />
       )}

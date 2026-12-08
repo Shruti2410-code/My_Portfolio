@@ -76,6 +76,15 @@ export function MenuIcon() {
   );
 }
 
+export function FolderIcon() {
+  return (
+    <svg {...svg} viewBox="0 0 20 20" width="20" height="20">
+      <path d="M2.5 5.8h5.2l1.5 1.9h8.3v6.6a1.4 1.4 0 0 1-1.4 1.4H3.9a1.4 1.4 0 0 1-1.4-1.4V5.8Z" />
+      <path d="M2.5 9.2h15" />
+    </svg>
+  );
+}
+
 export function ChevronDownIcon() {
   return (
     <svg {...svg}>

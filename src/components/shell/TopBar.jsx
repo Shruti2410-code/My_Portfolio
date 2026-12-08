@@ -1,5 +1,6 @@
 import profile from '../../data/profile';
-import { FileIcon, MenuIcon, SearchIcon } from './Explorer';
+import { MOBILE_EXPLORER } from '../../data/workspace';
+import { FileIcon, FolderIcon, MenuIcon, SearchIcon } from './Explorer';
 import ThemeToggle from './ThemeToggle';
 
 const RESUME_LABEL = 'Resume.pdf';
@@ -14,11 +15,15 @@ export default function TopBar({
   mobileOpen,
   onOpenPalette,
   onOpenTab,
+  onOpenFiles,
   activeTab,
   theme,
   onThemeChange,
   condensed = false,
+  folderPulse = false,
 }) {
+  const folderClassName = `topbar__folder${folderPulse ? ' is-pulsing' : ''}`;
+
   return (
     <header className="topbar">
       <div className="topbar__left">
@@ -72,6 +77,16 @@ export default function TopBar({
 
       {/* Mobile-only states: CSS swaps these at <=768px. */}
       <div className="topbar__mobile topbar__mobile--initial" aria-hidden={condensed}>
+        <button
+          type="button"
+          className={folderClassName}
+          onClick={onOpenFiles}
+          aria-label={MOBILE_EXPLORER.openLabel}
+          aria-expanded={mobileOpen}
+          tabIndex={condensed ? -1 : 0}
+        >
+          <FolderIcon />
+        </button>
         <span className="topbar__monogram" aria-hidden="true">{profile.name.charAt(0)}</span>
         <span className="topbar__workspace">{workspaceTitle}</span>
         <button
@@ -95,6 +110,16 @@ export default function TopBar({
         className={`topbar__mobile topbar__mobile--condensed${condensed ? ' is-visible' : ''}`}
         aria-hidden={!condensed}
       >
+        <button
+          type="button"
+          className={folderClassName}
+          onClick={onOpenFiles}
+          aria-label={MOBILE_EXPLORER.openLabel}
+          aria-expanded={mobileOpen}
+          tabIndex={condensed ? 0 : -1}
+        >
+          <FolderIcon />
+        </button>
         <span className="topbar__avatar-wrap">
           <img
             className="topbar__avatar"

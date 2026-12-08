@@ -9,6 +9,7 @@ export const WORKSPACE_FILES = [
     ext: 'java',
     icon: 'java',
     number: 1,
+    hint: 'Who I am and what I am looking for',
   },
   {
     id: 'skills',
@@ -18,6 +19,7 @@ export const WORKSPACE_FILES = [
     ext: 'java',
     icon: 'bolt',
     number: 2,
+    hint: 'Languages, backend stack and tools',
   },
   {
     id: 'contact',
@@ -27,6 +29,7 @@ export const WORKSPACE_FILES = [
     ext: 'java',
     icon: 'mail',
     number: 3,
+    hint: 'Email, LinkedIn, GitHub and resume',
   },
   {
     id: 'projects',
@@ -36,6 +39,7 @@ export const WORKSPACE_FILES = [
     ext: 'md',
     icon: 'folder',
     number: 4,
+    hint: 'Gatekeeper, Eventify and Sorting Visualizer',
   },
   {
     id: 'contests',
@@ -45,6 +49,7 @@ export const WORKSPACE_FILES = [
     ext: 'json',
     icon: 'trophy',
     number: 5,
+    hint: 'LeetCode rating, rank, solved and streak',
   },
 ];
 
@@ -56,6 +61,7 @@ export const RESUME_FILE = {
   folder: 'public',
   ext: 'pdf',
   icon: 'pdf',
+  hint: 'Download the PDF resume',
 };
 
 export const EXPLORER_FILES = [...WORKSPACE_FILES, RESUME_FILE];
@@ -65,6 +71,13 @@ export const DIVIDER_PREFIX = '//';
 
 // Mobile button at the end of every window that jumps to the next file.
 export const NEXT_FILE_LABEL = 'Next:';
+
+// Mobile Explorer drawer.
+export const MOBILE_EXPLORER = {
+  title: 'Explorer',
+  openLabel: 'Open Explorer: all files',
+  closeLabel: 'Close Explorer',
+};
 
 // Mobile status bar: the cursor line follows the active Explorer file, and the
 // column is the start of that file because the stacked layout has one cursor.

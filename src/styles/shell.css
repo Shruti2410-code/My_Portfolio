@@ -121,6 +121,11 @@ a {
   min-width: 0;
 }
 
+/* Mobile-only header states; the <=768px block swaps them in. */
+.topbar__mobile {
+  display: none;
+}
+
 .topbar__left {
   gap: 8px;
 }
