@@ -112,6 +112,12 @@
   --statusbar-fg: var(--status-text);
   --statusbar-pill: var(--status-soft);
   --statusbar-border: var(--status-border);
+  /* Mobile title bars are always dark ink, so file-icon hues are lifted here
+     to stay legible on --status-bg (the icon colour stays the same hue). */
+  --bar-accent-java: #E68A93;
+  --bar-accent-md: #7FD8CE;
+  --bar-accent-json: #7BE3A2;
+  --bar-text-muted: #B9AD97;
 
   /* --- Envelopes / papers / elevation --- */
   --env-body: #EDE4CC;

@@ -227,6 +227,7 @@
   }
 
   .mobile-file {
+    --file-accent: var(--bar-accent-java);
     width: 100%;
     overflow: visible;
     scroll-margin-top: 100px;
@@ -236,26 +237,57 @@
     box-shadow: var(--mobile-card-shadow);
   }
 
+  .mobile-file[data-ext='md'] {
+    --file-accent: var(--bar-accent-md);
+  }
+
+  .mobile-file[data-ext='json'] {
+    --file-accent: var(--bar-accent-json);
+  }
+
   .mobile-file__bar {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 40px;
+    gap: 9px;
+    min-height: 44px;
     padding: 0 12px;
-    border-bottom: 2px solid var(--border-strong);
-    border-radius: 10px 10px 0 0;
-    background: var(--bg-titlebar);
-    color: var(--chrome-text);
+    border-top: 4px solid var(--file-accent);
+    border-bottom: 1px solid var(--status-border);
+    border-radius: 9px 9px 0 0;
+    background: var(--status-bg);
+    color: var(--status-text);
     font-family: var(--font-mono);
     font-size: 13px;
     font-weight: 700;
   }
 
+  /* Title-bar icons take the file accent so the 4px strip matches its icon. */
+  .mobile-file__bar .file-icon {
+    color: var(--file-accent);
+  }
+
+  .mobile-file__name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .mobile-file__folder {
     margin-left: auto;
-    color: var(--chrome-text-3);
-    font-size: 11px;
+    color: var(--bar-text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  .mobile-file__counter {
+    flex: 0 0 auto;
+    color: var(--bar-text-muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
   }
 
   .mobile-file__body {

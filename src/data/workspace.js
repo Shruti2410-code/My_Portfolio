@@ -48,6 +48,18 @@ export const WORKSPACE_FILES = [
   },
 ];
 
+// Resume.pdf is the sixth Explorer entry. It opens the PDF, not a window, so
+// it is kept apart from WORKSPACE_FILES but still counts as a file.
+export const RESUME_FILE = {
+  id: 'resume',
+  title: 'Resume.pdf',
+  folder: 'public',
+  ext: 'pdf',
+  icon: 'pdf',
+};
+
+export const EXPLORER_FILES = [...WORKSPACE_FILES, RESUME_FILE];
+
 export const EXPLORER_GROUPS = [
   { label: 'src', ids: ['about', 'skills', 'contact'] },
   { label: 'workspace', ids: ['projects'] },

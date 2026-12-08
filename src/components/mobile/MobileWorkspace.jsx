@@ -5,7 +5,9 @@ import ContestsWindow from '../windows/ContestsWindow';
 import ProjectsWindow from '../windows/ProjectsWindow';
 import SkillsWindow from '../windows/SkillsWindow';
 import { FileIcon } from '../shell/Explorer';
-import { WORKSPACE_FILES } from '../../data/workspace';
+import { EXPLORER_FILES, WORKSPACE_FILES } from '../../data/workspace';
+
+const pad = (value) => String(value).padStart(2, '0');
 
 // Mobile shows every "file" as a stacked window; the tab strip scrolls between them.
 export default function MobileWorkspace({ containerRef, onNavigate, onCopied }) {
@@ -30,12 +32,16 @@ export default function MobileWorkspace({ containerRef, onNavigate, onCopied }) 
           id={`file-${file.id}`}
           className="mobile-file"
           data-file={file.id}
+          data-ext={file.ext}
           aria-label={file.title}
         >
           <header className="mobile-file__bar">
             <FileIcon icon={file.icon} ext={file.ext} />
             <span className="mobile-file__name">{file.title}</span>
             <span className="mobile-file__folder">{file.folder}</span>
+            <span className="mobile-file__counter" aria-hidden="true">
+              {pad(file.number)} / {pad(EXPLORER_FILES.length)}
+            </span>
           </header>
           <div className="mobile-file__body">{views[file.id]}</div>
         </section>
