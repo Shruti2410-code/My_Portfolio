@@ -79,6 +79,11 @@ export const MOBILE_EXPLORER = {
   closeLabel: 'Close Explorer',
 };
 
+// First-visit hint on the stacked mobile layout.
+export const MOBILE_HINT = {
+  text: 'Swipe tabs · tap the folder for all files',
+};
+
 // Mobile status bar: the cursor line follows the active Explorer file, and the
 // column is the start of that file because the stacked layout has one cursor.
 export const STATUS_BAR = {

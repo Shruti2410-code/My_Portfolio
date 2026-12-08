@@ -6,6 +6,7 @@ import BootIntro, { hasSeenIntro } from './components/boot/BootIntro';
 import ProfileGlow from './components/home/ProfileGlow';
 import RunCodeBlock from './components/home/RunCodeBlock';
 import MobileExplorer from './components/mobile/MobileExplorer';
+import MobileHint from './components/mobile/MobileHint';
 import MobileStatusBar from './components/mobile/MobileStatusBar';
 import MobileWorkspace from './components/mobile/MobileWorkspace';
 import Explorer from './components/shell/Explorer';
@@ -25,21 +26,22 @@ import { useWorkspaceTabs } from './hooks/useWorkspaceTabs';
 
 const isNotFound = !['/', '/index.html'].includes(window.location.pathname);
 
-// The folder button pulses until the Explorer drawer has been opened once.
+// One-time mobile hints. Each flag is written the first time its hint is used.
 const FOLDER_HINT_KEY = 'shruti-portfolio:mobile-folder-seen';
+const MOBILE_HINT_KEY = 'shruti-portfolio:mobile-hint-seen';
 
-function hasSeenFolderHint() {
+function readStoredFlag(key) {
   try {
-    return window.localStorage.getItem(FOLDER_HINT_KEY) === '1';
+    return window.localStorage.getItem(key) === '1';
   } catch {
     // Storage may be blocked; keep the hint available rather than guessing.
     return false;
   }
 }
 
-function markFolderHintSeen() {
+function storeFlag(key) {
   try {
-    window.localStorage.setItem(FOLDER_HINT_KEY, '1');
+    window.localStorage.setItem(key, '1');
   } catch {
     // Storage blocked: the hint simply shows again next visit.
   }
@@ -93,7 +95,8 @@ export default function App() {
   const [introDone, setIntroDone] = useState(() => hasSeenIntro());
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [folderHintSeen, setFolderHintSeen] = useState(hasSeenFolderHint);
+  const [folderHintSeen, setFolderHintSeen] = useState(() => readStoredFlag(FOLDER_HINT_KEY));
+  const [mobileHintSeen, setMobileHintSeen] = useState(() => readStoredFlag(MOBILE_HINT_KEY));
   const [toast, setToast] = useState('');
   const [topbarCondensed, setTopbarCondensed] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
@@ -157,10 +160,16 @@ export default function App() {
   const openExplorer = useCallback(() => {
     setMobileMenuOpen(true);
     if (!folderHintSeen) {
-      markFolderHintSeen();
+      storeFlag(FOLDER_HINT_KEY);
       setFolderHintSeen(true);
     }
   }, [folderHintSeen]);
+
+  // The first pointer, wheel or key event dismisses the one-time hint.
+  const dismissMobileHint = useCallback(() => {
+    setMobileHintSeen(true);
+    storeFlag(MOBILE_HINT_KEY);
+  }, []);
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -305,6 +314,9 @@ export default function App() {
           onSelect={handleNavigate}
           onClose={() => setMobileMenuOpen(false)}
         />
+      )}
+      {isMobile && !isNotFound && !mobileHintSeen && (
+        <MobileHint onDismiss={dismissMobileHint} />
       )}
       {isMobile && (
         <MobileStatusBar file={activeFile} theme={theme} onThemeChange={setTheme} />
