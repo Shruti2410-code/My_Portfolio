@@ -211,6 +211,21 @@
     display: none;
   }
 
+  /* One pulse when the scroll-spy activates a tab. */
+  @keyframes mobile-tab-pulse {
+    0%,
+    100% {
+      box-shadow: inset 0 0 0 0 var(--accent-line);
+    }
+    35% {
+      box-shadow: inset 0 0 0 2px var(--accent-line);
+    }
+  }
+
+  .editor-tab--pulse {
+    animation: mobile-tab-pulse 620ms ease-out;
+  }
+
   .editor-canvas--mobile {
     overflow: visible;
     padding: 12px 12px calc(30px + env(safe-area-inset-bottom) + 24px);
@@ -553,6 +568,10 @@
   .topbar__mobile--condensed.is-visible .topbar__avatar {
     animation: none !important;
     transform: none !important;
+  }
+
+  .editor-tab--pulse {
+    animation: none !important;
   }
 
   .mobile-layout :is(button, .hero__cta):active,

@@ -144,24 +144,34 @@ export default function App() {
 
   useEffect(() => () => window.clearTimeout(toastTimer.current), []);
 
-  // Condensed header after ~90px and scroll-spy for the sticky file tabs.
+  // Condensed header after ~90px. Tab activation is the scroll-spy below.
   useEffect(() => {
     if (!isMobile || isNotFound || !introDone) return undefined;
-    const onScroll = () => {
-      setTopbarCondensed(window.scrollY > 90);
-      const marker = window.scrollY + 120;
-      let current = WORKSPACE_FILES[0].id;
-      for (const file of WORKSPACE_FILES) {
-        const section = document.getElementById(`file-${file.id}`);
-        if (!section) continue;
-        if (section.getBoundingClientRect().top + window.scrollY <= marker) current = file.id;
-      }
-      setActiveSection(current);
-    };
+    const onScroll = () => setTopbarCondensed(window.scrollY > 90);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [introDone, isMobile]);
+  }, [introDone, isMobile, isNotFound]);
+
+  // Scroll-spy: a file becomes active once its title bar has crossed the 40%
+  // viewport line. The two root margins collapse the observer root to a
+  // zero-height band on that line: whichever window contains the band has had
+  // its title bar cross it, so the browser does the position math for us.
+  useEffect(() => {
+    if (!isMobile || isNotFound || !introDone) return undefined;
+    const files = Array.from(document.querySelectorAll('.mobile-file[data-file]'));
+    if (!files.length || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const crossed = entries.find((entry) => entry.isIntersecting);
+        if (crossed) setActiveSection(crossed.target.dataset.file);
+      },
+      { rootMargin: '-40% 0px -60% 0px', threshold: 0 },
+    );
+    files.forEach((file) => observer.observe(file));
+    return () => observer.disconnect();
+  }, [introDone, isMobile, isNotFound]);
 
   // Number keys jump to files in explorer order, but never while typing or in a modal.
   useEffect(() => {
@@ -223,6 +233,7 @@ export default function App() {
           activeId={visibleTabId}
           onSelect={isMobile ? scrollToFile : handleNavigate}
           onClose={isMobile ? undefined : closeTab}
+          mobile={isMobile}
         />
         {isMobile ? (
           <div className="editor-canvas editor-canvas--mobile">

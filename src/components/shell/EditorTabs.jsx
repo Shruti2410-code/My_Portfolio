@@ -1,7 +1,35 @@
+import { useEffect, useRef, useState } from 'react';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { FileIcon } from './Explorer';
 
-export default function EditorTabs({ tabs = [], openIds = [], activeId, onSelect, onClose }) {
+const PULSE_MS = 700;
+
+export default function EditorTabs({ tabs = [], openIds = [], activeId, onSelect, onClose, mobile = false }) {
   const byId = new Map(tabs.map((tab) => [tab.id, tab]));
+  const stripRef = useRef(null);
+  const [pulseId, setPulseId] = useState(null);
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+
+  // Mobile only: keep the active tab centred in the scroller and pulse it once
+  // so the scroll-spy change is visible without a scrollbar. Desktop is untouched.
+  useEffect(() => {
+    if (!mobile || !activeId) return undefined;
+
+    const strip = stripRef.current;
+    const tab = strip
+      ? Array.from(strip.querySelectorAll('.editor-tab')).find(
+          (item) => item.dataset.tabId === activeId,
+        )
+      : null;
+    if (!strip || !tab) return undefined;
+
+    const left = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+    strip.scrollTo({ left: Math.max(0, left), behavior: reducedMotion ? 'auto' : 'smooth' });
+    setPulseId(activeId);
+
+    const timer = window.setTimeout(() => setPulseId(null), PULSE_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeId, mobile, reducedMotion]);
 
   const handleKeyDown = (event, id) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -11,7 +39,7 @@ export default function EditorTabs({ tabs = [], openIds = [], activeId, onSelect
   };
 
   return (
-    <div className="editor-tabs" role="tablist" aria-label="Open files">
+    <div className="editor-tabs" role="tablist" aria-label="Open files" ref={stripRef}>
       {openIds.map((id) => {
         const tab = byId.get(id);
         if (!tab) return null;
@@ -24,7 +52,10 @@ export default function EditorTabs({ tabs = [], openIds = [], activeId, onSelect
             role="tab"
             aria-selected={isActive}
             tabIndex={isActive ? 0 : -1}
-            className={`editor-tab${isActive ? ' editor-tab--active' : ''}`}
+            data-tab-id={id}
+            className={`editor-tab${isActive ? ' editor-tab--active' : ''}${
+              mobile && pulseId === id ? ' editor-tab--pulse' : ''
+            }`}
             onClick={() => onSelect?.(id)}
             onAuxClick={(event) => {
               if (event.button === 1) {
