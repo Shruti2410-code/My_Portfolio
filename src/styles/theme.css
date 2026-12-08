@@ -139,7 +139,7 @@
   --mobile-type: var(--teal-ink);
   --mobile-string: var(--teal-ink);
   --mobile-comment: var(--text-muted);
-  --mobile-card-shadow: 4px 4px 0 var(--mobile-ink);
+  --mobile-window-shadow: 4px 4px 0 var(--mobile-ink);
   --mobile-btn-shadow: 3px 3px 0 var(--mobile-ink);
   --reveal-delay: 0ms; /* set per card by useRevealCards */
 
