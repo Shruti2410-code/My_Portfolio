@@ -1,5 +1,5 @@
 // Production origin for absolute Open Graph / Twitter image URLs.
-export const SITE_URL = 'https://shrutiprajapati.vercel.app';
+export const SITE_URL = 'https://shrutiprajapati-dev.vercel.app';
 
 // IDE colour-theme picker. The first entry is the default theme.
 export const THEME_LABEL = 'Colour theme';
