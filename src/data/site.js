@@ -1,7 +1,7 @@
 import contest from './contest';
 
 // Production origin for absolute Open Graph / Twitter image URLs.
-export const SITE_URL = 'https://shrutiprajapati.vercel.app';
+export const SITE_URL = 'https://shrutiprajapati-dev.vercel.app';
 
 // Mobile bottom-bar ticker. Skill names mirror src/data/profile.js.
 export const TICKER_ITEMS = [
