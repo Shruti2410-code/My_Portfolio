@@ -141,6 +141,9 @@
   --mobile-comment: var(--text-muted);
   --mobile-window-shadow: 4px 4px 0 var(--mobile-ink);
   --mobile-btn-shadow: 3px 3px 0 var(--mobile-ink);
+  --tab-fade-size: 32px;
+  --mask-solid: #000; /* opaque stop for alpha-only CSS masks */
+  --mask-clear: transparent;
   --reveal-delay: 0ms; /* set per card by useRevealCards */
 
   /* --- Geometry, type, timing --- */

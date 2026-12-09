@@ -8,6 +8,7 @@ export default function EditorTabs({ tabs = [], openIds = [], activeId, onSelect
   const byId = new Map(tabs.map((tab) => [tab.id, tab]));
   const stripRef = useRef(null);
   const [pulseId, setPulseId] = useState(null);
+  const [fadeRight, setFadeRight] = useState(false);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   // Mobile only: keep the active tab centred in the scroller and pulse it once
@@ -31,6 +32,36 @@ export default function EditorTabs({ tabs = [], openIds = [], activeId, onSelect
     return () => window.clearTimeout(timer);
   }, [activeId, mobile, reducedMotion]);
 
+  // Mobile only: fade the right edge while more tabs are off-screen, and take
+  // the mask away at the end so the last file stays fully readable.
+  useEffect(() => {
+    if (!mobile) {
+      setFadeRight(false);
+      return undefined;
+    }
+
+    const strip = stripRef.current;
+    if (!strip) return undefined;
+
+    let alive = true;
+    const update = () => {
+      if (!alive) return;
+      const max = strip.scrollWidth - strip.clientWidth;
+      setFadeRight(max > 1 && strip.scrollLeft < max - 1);
+    };
+
+    update();
+    strip.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    document.fonts?.ready.then(update);
+
+    return () => {
+      alive = false;
+      strip.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [mobile]);
+
   const handleKeyDown = (event, id) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
@@ -39,7 +70,12 @@ export default function EditorTabs({ tabs = [], openIds = [], activeId, onSelect
   };
 
   return (
-    <div className="editor-tabs" role="tablist" aria-label="Open files" ref={stripRef}>
+    <div
+      className={`editor-tabs${mobile && fadeRight ? ' editor-tabs--fade-right' : ''}`}
+      role="tablist"
+      aria-label="Open files"
+      ref={stripRef}
+    >
       {openIds.map((id) => {
         const tab = byId.get(id);
         if (!tab) return null;

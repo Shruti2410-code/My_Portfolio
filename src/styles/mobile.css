@@ -253,6 +253,22 @@
     animation: mobile-tab-pulse 620ms ease-out;
   }
 
+  /* Only while tabs remain off-screen to the right (class set in EditorTabs). */
+  .editor-tabs--fade-right {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      var(--mask-solid) 0,
+      var(--mask-solid) calc(100% - var(--tab-fade-size)),
+      var(--mask-clear) 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      var(--mask-solid) 0,
+      var(--mask-solid) calc(100% - var(--tab-fade-size)),
+      var(--mask-clear) 100%
+    );
+  }
+
   .editor-canvas--mobile {
     overflow: visible;
     padding: 12px 12px calc(var(--mobile-statusbar-h) + env(safe-area-inset-bottom) + 24px);
